@@ -1,0 +1,22 @@
+  /* ---------------- safe areas (notch, home bar) ---------------- */
+  function safe(side) { var p = el('safeProbe'); return p ? parseFloat(getComputedStyle(p)['padding' + side]) || 0 : 0; }
+
+  /* ---------------- pictures below the first screen: held back at first, then fetched and decoded one by one, in page order ---------------- */
+  var warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    var ims = Array.prototype.slice.call(document.querySelectorAll('img[data-src]'));
+    (function next(i) {
+      var im = ims[i]; if (!im) return;
+      var go = function () { if (im.decode) im.decode().then(function () { next(i + 1); }, function () { next(i + 1); }); else next(i + 1); };
+      im.loading = 'eager';
+      if (im.hasAttribute('data-srcset')) im.srcset = im.getAttribute('data-srcset');
+      im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+      if (im.complete && im.naturalWidth) go(); else { im.addEventListener('load', go, { once: true }); im.addEventListener('error', function () { next(i + 1); }, { once: true }); }
+    })(0);
+  }
+  if (document.readyState === 'complete') setTimeout(warm, 1200); else window.addEventListener('load', function () { setTimeout(warm, 1200); });
+  if ('IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); warm(); } }, { rootMargin: '60% 0px' });
+    near.observe(el('story'));
+  } else warm();

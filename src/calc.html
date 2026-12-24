@@ -1,0 +1,47 @@
+<section class="cx" id="calc" aria-label="Savings calculator">
+  <div class="cx-in">
+    <div class="cx-head">
+      <p class="eb">Savings calculator</p>
+      <h2 class="h2n">What solar saves on your&nbsp;bill.</h2>
+    </div>
+    <div class="cx-card">
+      <form class="cx-form" id="calcForm" novalidate>
+        <fieldset class="seg">
+          <legend class="sr">Where the plant goes</legend>
+          <label><input type="radio" name="kind" id="calcHome" value="home" checked><span>Home</span></label>
+          <label><input type="radio" name="kind" id="calcBiz" value="biz"><span>Business</span></label>
+        </fieldset>
+        <label class="cx-type" id="calcTypeRow" hidden>
+          <span class="cx-lab">Type of business</span>
+          <select id="calcType">
+            <option value="shop">Shop, office or hotel</option>
+            <option value="school">School or college</option>
+            <option value="hosp">Hospital or clinic</option>
+            <option value="mill">Factory or workshop</option>
+          </select>
+        </label>
+        <label class="cx-lab" for="calcBill">Monthly electricity bill</label>
+        <div class="cx-amt"><span aria-hidden="true">₹</span><input id="calcBill" type="text" inputmode="numeric" autocomplete="off" value="3,000" aria-describedby="calcUnits"></div>
+        <p class="cx-units" id="calcUnits"></p>
+        <input id="calcRange" type="range" min="500" max="15000" step="100" value="3000" aria-label="Monthly electricity bill in rupees">
+        <div class="cx-scale" aria-hidden="true"><span id="calcMin">₹500</span><span id="calcMax">₹15,000</span></div>
+        <div class="cx-picks" id="calcPicks" role="group" aria-label="Common bill amounts"></div>
+      </form>
+      <div class="cx-out">
+        <p class="cx-lab">Your plant</p>
+        <div class="cx-top">
+          <p class="cx-size"><b id="cxSize"></b>kW</p>
+          <div class="cx-grid" id="cxGrid" aria-hidden="true"></div>
+        </div>
+        <p class="cx-meta" id="cxMeta"></p>
+        <dl class="cx-nums">
+          <div class="big"><dt>You save every month</dt><dd id="cxMonth" aria-live="polite"></dd></div>
+          <div><dt>Every year</dt><dd id="cxYear"></dd></div>
+          <div><dt>Over 25 years</dt><dd id="cxLife"></dd></div>
+          <div class="wide" id="cxSubRow"><dt>Government subsidy</dt><dd id="cxSub"></dd><small id="cxSubNote"></small></div>
+        </dl>
+        <button class="bt bt-gold bt-lg" type="button" id="calcBook">Book a free site visit</button>
+      </div>
+    </div>
+  </div>
+</section>
