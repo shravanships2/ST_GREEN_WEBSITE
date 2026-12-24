@@ -124,7 +124,7 @@ head = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%(t)s</title>
-<meta name="claude:search" content="Website of ST Green Energy, a rooftop solar installer in Agra and Mathura. A visitor scrolls through the five parts of a solar plant (panels, JSW Magsure structure, Fischer anchoring, copper wire, Sungrow inverter) with a film of two steels ageing that the scroll plays, sees how the plant is designed in 3D before the work starts, slides to the savings on a monthly bill, looks through past work, reads common questions and books a free site visit. Ivory page in deep green and gold with realistic 3D renders. A solar company home page or landing page.">
+<meta name="claude:search" content="Website of ST Green Energy, a rooftop solar installer in Agra and Mathura. A visitor scrolls through the five parts of a solar plant, with a film of two steels ageing that the scroll plays, sees how a plant is designed in 3D before the work starts, slides to the savings on a monthly bill, looks through past work, reads common questions and books a free site visit. Ivory page in deep green and gold with realistic 3D renders. A solar company home page or landing page.">
 <meta name="description" content="%(d)s">
 <link rel="canonical" href="%(s)s">
 <meta property="og:type" content="website">

@@ -142,9 +142,9 @@ html,body{background:var(--ivory)}
 .fx-all > img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 /* the pillar fades out upwards, where the words stand; on wide screens the slab fades out to both sides as well */
 .fx-foot > img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 19%,#000 39%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 19%,#000 39%);mask-composite:intersect}
-.say{position:absolute;left:50%;top:-2.5%;z-index:2;transform:translateX(-50%);margin:0;text-align:center;white-space:nowrap;color:var(--text);font:500 clamp(14px,1.35vw,20px)/1.2 var(--disp);letter-spacing:-.01em}
+.say{position:absolute;left:50%;top:-3.6%;z-index:2;transform:translateX(-50%);margin:0;text-align:center;white-space:nowrap;color:var(--text);font:500 clamp(14px,1.35vw,20px)/1.2 var(--disp);letter-spacing:-.01em}
 .say span,.say b{display:block}
-.say b{margin:2px 0 3px;font:600 clamp(38px,4.6vw,68px)/1.02 var(--disp);letter-spacing:-.045em;color:var(--deep)}
+.say b{margin:2px 0 .13em;font:600 clamp(38px,4.6vw,68px)/1.02 var(--disp);letter-spacing:-.045em;color:var(--deep)}
 
 /* ---------------- the story: five parts ---------------- */
 .stry{position:relative;background:var(--ivory)}
