@@ -3,7 +3,8 @@
 The website of ST Green Energy, rooftop solar in Agra and Mathura: https://stgreenenergy.in
 
 - `public/` is the website itself. Only this folder goes on the web.
-- `src/` holds the page in parts: one file per section, the scripts in `src/js/`, small data in `src/data/`.
+- `src/` holds the page in parts: one file per section, the scripts in `src/js/`, small data in `src/data/`. `src/lib/` holds the scroll scripts (GSAP,
+  ScrollTrigger, Lenis). The build puts them inside the page, so the scroll story never waits for a file.
 - `tools/` holds the script that puts the parts together, and what the pictures were made with.
 
 ## Changing something
@@ -32,6 +33,9 @@ The website of ST Green Energy, rooftop solar in Agra and Mathura: https://stgre
 
 With `FORM_ENDPOINT` empty in `src/js/_head.js`, the last tap of the form opens WhatsApp with the whole booking written out, to 97626 69501.
 Put a Make.com webhook link there and bookings go to Make.com instead. `tools/form-to-sheet.gs` is a ready script for a Google Sheet.
+
+The popup form never scrolls: `src/js/_popup.js` packs it tighter until it fits the screen. After changing the form, run
+`node tools/tests/popup.cjs` (with `python3 -m http.server 8791 --directory public` running): it tries 19 screen sizes.
 
 ## Cloudflare Pages
 

@@ -46,30 +46,10 @@ def fill(t, more=None):
     return t.rstrip()
 
 
-# ---- 3D design: the frames of 21 December, and the plan of the sample roof drawn from the sizes of its 3D model
+# ---- 3D design: the frames of 21 December
 TIMES = ['0900', '0930', '1000', '1030', '1100', '1130', '1200', '1230', '1300', '1330', '1400', '1430', '1500']
 frames = '\n'.join('                <img class="fr%s" src="img/sun-%s.webp" width="1000" height="750" alt="%s" loading="lazy" decoding="async">' % (
     ' rest' if t == '1200' else '', t, 'The roof with its panels on 21 December, shadows moving from morning to afternoon' if t == '0900' else '') for t in TIMES)
-
-
-def plan_svg(G):
-    k = 1 / 40.0; LX, LY, PT = G['LX'], G['LY'], G['PT']
-    X = lambda x: round(38 + (x + LX + PT) * k, 1); Y = lambda y: round(40 + (LY + PT - y) * k, 1)
-    def rect(cls, x0, y0, x1, y1): return '<rect class="%s" x="%s" y="%s" width="%s" height="%s"/>' % (cls, X(x0), Y(y1), round((x1 - x0) * k, 1), round((y1 - y0) * k, 1))
-    o = ['<svg class="plan" viewBox="0 0 400 330" role="img" aria-label="Plan of the sample roof with ten panels in its north-east part">']
-    o.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#D6D1C2"/>' % (X(-LX - PT), Y(LY + PT), round(2 * (LX + PT) * k, 1), round(2 * (LY + PT) * k, 1)))
-    o.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#F7F4EC"/>' % (X(-LX), Y(LY), round(2 * LX * k, 1), round(2 * LY * k, 1)))
-    o.append(rect('wall', -LX - PT, -LY - PT, LX + PT, LY + PT)); o.append(rect('thin', -LX, -LY, LX, LY))
-    o.append(rect('room', -LX - PT, -LY - PT, -LX + G['MW'], -LY + G['MD']))
-    o.append('<circle class="thin" cx="%s" cy="%s" r="%s"/>' % (X(G['tank'][0]), Y(G['tank'][1]), round(G['tank'][2] * k, 1)))
-    for r in G['panels']: o.append(rect('pv', r[0], r[1], r[2], r[3]))
-    yb = Y(-LY - PT) + 22; xr = X(LX + PT) + 22
-    o.append('<path class="dimn" d="M%s %sH%sM%s %sv8M%s %sv8"/>' % (X(-LX), yb, X(LX), X(-LX), yb - 4, X(LX), yb - 4))
-    o.append('<text x="%s" y="%s" text-anchor="middle">12,000</text>' % (X(0), yb + 16))
-    o.append('<path class="dimn" d="M%s %sV%sM%s %sh8M%s %sh8"/>' % (xr, Y(LY), Y(-LY), xr - 4, Y(LY), xr - 4, Y(-LY)))
-    o.append('<text x="%s" y="%s" text-anchor="middle" transform="rotate(90 %s %s)">9,000</text>' % (xr + 14, Y(0), xr + 14, Y(0)))
-    o.append('<path class="dimn" d="M18 62V30M18 30l-5 9M18 30l5 9"/><text x="18" y="24" text-anchor="middle">N</text></svg>')
-    return ''.join(o)
 
 
 # ---- our work: one card a client. A picture is a sample until the site photo replaces it: put the photo in img/, name it here
@@ -89,7 +69,7 @@ faq = '\n'.join('      <details class="qa" name="qa"><summary>%s<i aria-hidden="
 
 parts = [
     fill(read('top.html'), {'LOGO_SYMBOL': sym}),
-    fill(read('app.html'), {'FRAMES': frames, 'PLAN_SVG': plan_svg(data('plan'))}),
+    fill(read('app.html'), {'FRAMES': frames}),
     fill(read('calc.html')),
     fill(read('work.html'), {'CARDS': '\n'.join(card(i, *c) for i, c in enumerate(CLIENTS)), 'RAIL': '\n'.join('        <li><i><b></b></i></li>' for _ in CLIENTS), 'COUNT': '%02d' % N, 'N': str(N)}),
     fill(read('faq.html'), {'FAQ': faq}),
@@ -141,13 +121,18 @@ head = """<!DOCTYPE html>
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/poppins-latin-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/poppins-latin-400.woff2" crossorigin>
-<link rel="preload" as="image" href="img/plant-1200.webp" imagesrcset="img/plant-800.webp 800w, img/plant-1200.webp 1200w, img/plant-1600.webp 1600w" imagesizes="(max-width:1023px) 100vw, 58vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1200.webp" imagesrcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1600.webp 1600w" imagesizes="(max-width:1023px) 100vw, 58vw" fetchpriority="high">
 <script type="application/ld+json">%(ld)s</script>
 <style>
 """ % {'t': H.escape(TITLE), 'd': H.escape(DESC), 's': SITE, 'ld': json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}
-libs = """<script src="js/gsap-3.12.5.min.js"></script>
-<script src="js/ScrollTrigger-3.12.5.min.js"></script>
-<script src="js/lenis-1.1.13.min.js"></script>"""
+# the scroll scripts stand inside the page: as files of their own they could arrive late or not at all, and the story and its film would stand still
+def lib(n):
+    s = re.sub(r'\n?//# sourceMappingURL=\S+\s*$', '', read('lib', n + '.min.js').rstrip())
+    assert '</script' not in s.lower() and '<!--' not in s
+    return '<script>' + s + '</script>'
+
+
+libs = '\n'.join(lib(n) for n in ('gsap-3.12.5', 'ScrollTrigger-3.12.5', 'lenis-1.1.13'))
 
 page = head + css + '\n</style>\n</head>\n<body>\n' + body + '\n\n' + libs + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n'
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
@@ -156,7 +141,7 @@ open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
 used = set(re.findall(r'[A-Za-z_][\w-]*', ' '.join(re.findall(r'class="([^"]*)"', body + js))))
 ruled = set(re.findall(r'\.([A-Za-z_][\w-]*)', re.sub(r'\{[^}]*\}', '{}', css))) | set(re.findall(r"['\" .]\.?([a-z][\w-]*)", js))
 print('classes in the markup with no style rule:', sorted(c for c in used if c not in ruled and not re.search(r"['\.]%s\b" % re.escape(c), js)))
-refs = set(r for r in re.findall(r'(?:img|js|fonts)/[\w./-]+\.\w+', page)) | {'img/film/%03d.webp' % i for i in range(len(film['cam']))}
+refs = set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + body + js)) | {'img/film/%03d.webp' % i for i in range(len(film['cam']))}
 have = {os.path.relpath(os.path.join(d, f), PUB) for d, _, fs in os.walk(PUB) for f in fs} - {'index.html', '_headers', 'robots.txt', 'sitemap.xml'}
 print('files missing:', sorted(refs - have), '| not used:', sorted(have - refs))
 words = re.sub(r'<(script|style)[\s\S]*?</\1>', ' ', body); words = re.sub(r'<[^>]+>', ' ', words)

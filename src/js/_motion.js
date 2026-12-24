@@ -9,7 +9,8 @@
     gsap.from('#syList li', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '#syList', start: 'top 86%', once: true } });
   }
 
-  /* ---------------- stories: parts that play through one screen (what we fit, then the 3D design) ---------------- */
+  /* ---------------- stories: parts that play through one screen (the system, then the 3D design) ----------------
+     They play on every screen. Where the device asks for less motion the same pictures fade into each other and nothing flies about. */
   function list(root, q) { return Array.prototype.slice.call(root.querySelectorAll(q)); }
   var STORIES = Array.prototype.map.call(document.querySelectorAll('.stry'), function (root) {
     return { root: root, rail: list(root, '.stry-rail li'), go: null,
@@ -17,9 +18,9 @@
         return { el: ch, steady: ch.hasAttribute('data-steady'), copy: ch.querySelector('.ch-copy'), words: list(ch, '.ch-copy > *'),
           shots: list(ch, '.shot').map(function (s) {
             var b = s.querySelector('.shot-box'), z = (s.getAttribute('data-zoom') || '').split(' ').map(Number);
-            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), rise: list(b, '[data-rise]'), say: list(b, '.say > *'),
+            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), say: list(b, '.say > *'),
               film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
-              ar: +b.getAttribute('data-ar'), arS: +b.getAttribute('data-ar-s') || 0, bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0, ar0: b.style.getPropertyValue('--ar') };
+              ar: +b.getAttribute('data-ar'), bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0 };
           }) };
       }) };
   });
@@ -28,10 +29,9 @@
     if (swap) { S.root.style.removeProperty('--cph'); S.chs.forEach(function (c) { most = Math.max(most, c.copy.offsetHeight); }); S.root.style.setProperty('--cph', most + 'px'); }
     S.chs.forEach(function (c) {
       c.shots.forEach(function (s) {
-        var w = s.el.clientWidth, h = s.el.clientHeight, ar = (swap && s.arS) || s.ar, bw, bh;
-        if (s.arS) s.box.style.setProperty('--ar', ar);
+        var w = s.el.clientWidth, h = s.el.clientHeight, ar = s.ar, bw, bh;
         if (s.film) {                             // the film takes the whole stage, between tall and nearly square
-          bw = Math.floor(Math.min(w, h * (swap ? 1.12 : 1))); bh = Math.floor(Math.min(h, bw / s.ar));
+          bw = Math.floor(Math.min(w, h * (swap ? 1.12 : h < 420 ? 0.88 : 1))); bh = Math.floor(Math.min(h, bw / s.ar));
           s.el.classList.toggle('is-inset', bw < w - 1);      // not as wide as its place: its sides melt too
           s.el.style.setProperty('--bw', bw + 'px'); s.el.style.setProperty('--bh', bh + 'px'); film.size(bw, bh); return;
         }
@@ -53,6 +53,7 @@
       if (s.n) tl.to(s.box, lines(s.n, 0, 0.14), at);
       if (s.say.length) tl.to(s.say, { autoAlpha: 0, duration: 0.16, ease: 'none' }, at);
       if (s.film) tl.to(s.film, { autoAlpha: 0, duration: 0.16, ease: 'none' }, at);
+      if (REDUCE) { tl.to(s.el, { autoAlpha: 0, duration: 0.3, ease: 'none' }, at + 0.1); return 0.26; }
       if (s.zoom) {
         gsap.set(s.box, { transformOrigin: s.zoom[0] * 100 + '% ' + s.zoom[1] * 100 + '%' });
         tl.to(s.box, { scale: s.zoom[2], duration: 0.62, ease: 'power2.in' }, at + 0.06).to(s.el, { autoAlpha: 0, duration: 0.3, ease: 'none' }, at + 0.36);
@@ -63,6 +64,7 @@
     }
     function arrive(s, at, after) {               // the next picture comes: still settling when the one before came in close
       gsap.set(s.el, { autoAlpha: 0 });
+      if (REDUCE) { tl.to(s.el, { autoAlpha: 1, duration: 0.3, ease: 'none' }, at); return; }
       if (after) { gsap.set(s.box, { scale: 0.9 }); tl.to(s.el, { autoAlpha: 1, duration: 0.28, ease: 'none' }, at).to(s.box, { scale: 1, duration: 0.6 }, at); }
       else { gsap.set(s.el, { scale: 1.05, y: 30 }); tl.to(s.el, { autoAlpha: 1, scale: 1, y: 0, duration: 0.52 }, at); }
     }
@@ -70,7 +72,6 @@
       var t0 = t;
       c.shots.forEach(function (s) {
         gsap.set(s.box, vars(s.n, 0));
-        if (s.rise.length) gsap.set(s.rise, { autoAlpha: 0, y: 46 });
         if (s.say.length) gsap.set(s.say, { autoAlpha: 0, y: 16 });
         if (s.lift) gsap.set(s.lift, { autoAlpha: 0 });
         s.frames.forEach(function (f, i) { if (i) gsap.set(f, { autoAlpha: 0 }); });
@@ -92,6 +93,7 @@
         }
       }
       marks.push(t);
+      if (!ci && c.shots[0].over.length) t += 0.4;      // a story that opens on a covered picture shows it for a moment first
       c.shots.forEach(function (s, si) {
         var day = { v: 0.5 }, tick = function () { setClock(s.clock, day.v); };
         if (si) {                                 // the next picture of the same part
@@ -101,7 +103,7 @@
         }
         if (s.lift) {                             // the panels lift off their structure
           tl.set(s.lift, { autoAlpha: 1 }, t + 0.1).to(s.over[0], { autoAlpha: 0, duration: 0.5, ease: 'none' }, t + 0.16)
-            .to(s.lift, { yPercent: -15, duration: 0.95, ease: 'power1.inOut' }, t + 0.12).to(s.lift, { autoAlpha: 0, duration: 0.42, ease: 'none' }, t + 0.66);
+            .to(s.lift, { yPercent: REDUCE ? 0 : -15, duration: 0.95, ease: 'power1.inOut' }, t + 0.12).to(s.lift, { autoAlpha: 0, duration: 0.42, ease: 'none' }, t + 0.66);
           t += 0.95;
         } else if (s.over.length) {
           tl.to(s.over, { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, t + 0.12);
@@ -115,14 +117,13 @@
           if (s.clock) tl.to(day, { v: 1, duration: span, ease: 'none', onUpdate: tick }, t + 0.1);
           t += span + 0.1;
         }
-        if (s.rise.length) { tl.to(s.rise, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.14 }, t + 0.05); t += 0.4; }
         if (s.say.length) { tl.to(s.say, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.1 }, t + 0.02); t += 0.35; }
         for (var i = 0; i < s.n; i++) { var o = {}; o['--a' + i] = 1; o.duration = 0.42; tl.to(s.box, o, t + 0.05 + i * 0.16); }
         if (!si) rests.push(s.frames.length > 1 ? marks[ci] + 1 : t + 0.5);      // where a link to this part stops: its first picture, label drawn
         t += 0.9 + (s.n ? 0.25 : 0) + (c.shots.length === 1 ? 0.35 : 0);
       });
-      var bar = S.rail[ci].querySelector('b'); gsap.set(bar, { scaleX: 0 });
-      tl.to(bar, { scaleX: 1, duration: t - t0, ease: 'none' }, t0);
+      var bar = S.rail[ci] && S.rail[ci].querySelector('b');
+      if (bar) { gsap.set(bar, { scaleX: 0 }); tl.to(bar, { scaleX: 1, duration: t - t0, ease: 'none' }, t0); }
     });
     function roll(s, t) {                         // the film: it eases into every calm moment and rests there, so the scroll comes to a stop on a picture worth looking at
       var f = { p: 0 }, w1 = s.film[0], w2 = s.film[1], cap = s.film[2];
@@ -153,12 +154,12 @@
       window.removeEventListener('resize', onResize);
       root.classList.remove('is-live', 'is-swap'); root.style.removeProperty('--len'); root.style.removeProperty('--cph'); S.go = null;
       S.rail.forEach(function (li) { li.classList.remove('on'); });
-      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
+      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.clock) setClock(s.clock, 0.5); }); });
     };
   }
+  // the words stand beside the picture on wide screens and on low ones (a phone held sideways), and under it everywhere else
   var mm = gsap.matchMedia();
-  mm.add({ live: '(prefers-reduced-motion: no-preference) and (min-height: 540px)', swap: '(max-width: 900px)' }, function (ctx) {
-    if (!ctx.conditions.live) return;             // short or reduced-motion screens read the parts as plain sections
+  mm.add({ all: 'all', swap: '(max-width: 599px), (max-width: 900px) and (min-height: 541px)' }, function (ctx) {
     var undo = STORIES.map(function (S) { return play(S, ctx.conditions.swap); });
     return function () { undo.forEach(function (f) { f(); }); };
   });

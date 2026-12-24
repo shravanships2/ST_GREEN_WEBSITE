@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'); const SHOTS = process.env.SHOT
 async function open(url, W, H, opts) {
   opts = opts || {};
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--force-color-profile=srgb'] }), mobile = W <= 760;
-  const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: opts.dpr || 1, reducedMotion: opts.reduce ? 'reduce' : 'no-preference' });
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: opts.touch !== undefined ? opts.touch : mobile, hasTouch: opts.touch !== undefined ? opts.touch : mobile, deviceScaleFactor: opts.dpr || 1, reducedMotion: opts.reduce ? 'reduce' : 'no-preference' });
   const pg = await ctx.newPage(), errs = [];
   pg.on('pageerror', (e) => errs.push(e.message)); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
   await pg.goto(url, { waitUntil: 'load' }); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(opts.wait || 900);

@@ -6,7 +6,7 @@
     var box = el('film'); if (!box) return null;
     var cv = box.querySelector('canvas'), g = cv.getContext('2d', { alpha: false });
     var M = {{FILM}}, N = M.cam.length, K = M.h / M.w;
-    var file = new Array(N), pic = new Array(N), busy = {}, pos = 0, way = 1, started = false, queued = 0, W = 0, H = 0, viaImg = !(window.fetch && window.createImageBitmap);
+    var file = new Array(N), pic = new Array(N), busy = {}, asked = {}, lost = 0, pos = 0, way = 1, started = false, queued = 0, W = 0, H = 0, viaImg = !(window.fetch && window.createImageBitmap);
     function name(i) { return 'img/film/' + ('00' + i).slice(-3) + '.webp'; }
     function lerp(a, b, f) { return a + (b - a) * f; }
 
@@ -24,13 +24,16 @@
         while (live < 10 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); }
       })();
     }
+    function first() { if (!started) one(0, function () {}); }      // its opening picture comes early, so the place is never empty
     function one(i, done) {
+      if (asked[i]) return done(); asked[i] = 1;
       if (viaImg) return byImg(i, done);
       fetch(name(i)).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { file[i] = b; if (Math.abs(i - pos) < 10 || i % 16 === 0) unpack(i); done(); }, function () { viaImg = true; byImg(i, done); });
     }
     function byImg(i, done) {                     // where fetch is not allowed: ordinary images
       var im = new Image(); im.decoding = 'async';
-      im.onload = function () { pic[i] = im; again(i); done(); }; im.onerror = done; im.src = name(i);
+      im.onload = function () { pic[i] = im; again(i); done(); }; im.src = name(i);
+      im.onerror = function () { if (++lost > 20 && !pic.some(Boolean)) box.classList.add('is-still'); done(); };
     }
     function unpack(i) {
       if (pic[i] || busy[i] || !file[i]) return; busy[i] = 1;
@@ -77,5 +80,5 @@
       for (var i = 1; i < N; i++) if (M.t[i] >= t) return i - 1 + (t - M.t[i - 1]) / (M.t[i] - M.t[i - 1]);
       return N - 1;
     }
-    return { load: load, show: show, size: size, at: at, last: N - 1 };
+    return { first: first, load: load, show: show, size: size, at: at, last: N - 1 };
   })();

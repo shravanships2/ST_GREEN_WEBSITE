@@ -5,6 +5,7 @@
   var warmed = false;
   function warm() {
     if (warmed) return; warmed = true;
+    if (film) film.first();
     var ims = Array.prototype.slice.call(document.querySelectorAll('img[data-src]'));
     (function next(i) {
       var im = ims[i]; if (!im) return;

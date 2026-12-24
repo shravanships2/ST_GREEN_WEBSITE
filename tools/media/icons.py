@@ -13,7 +13,7 @@ share = """<!DOCTYPE html><meta charset="utf-8"><style>
 body{margin:0;width:1200px;height:630px;background:#F4F0E5;color:#17231B;font-family:P;position:relative;overflow:hidden}
 h1{position:absolute;left:64px;top:218px;margin:0;font:600 82px/.99 P;letter-spacing:-.04em}p{position:absolute;left:66px;top:486px;margin:0;font:400 27px/1.4 P;color:#465349}
 i{position:absolute;right:120px;top:52px;width:210px;height:210px;border-radius:50%%;background:#F9B233}img{position:absolute;right:-34px;top:62px;width:740px}div{position:absolute;left:62px;top:52px}
-</style><i></i><img src="file://%(r)s/public/img/plant-1600.webp"><div>%(l)s</div><h1>Solar worth<br>showing off.</h1><p>Rooftop solar in Agra and Mathura</p>""" % {'r': ROOT, 'l': full}
+</style><i></i><img src="file://%(r)s/public/img/hero-1600.webp"><div>%(l)s</div><h1>Solar worth<br>showing off.</h1><p>Rooftop solar in Agra and Mathura</p>""" % {'r': ROOT, 'l': full}
 open('/tmp/share.html', 'w').write(share); open('/tmp/icon180.html', 'w').write('<style>body{margin:0}svg{display:block;width:180px}</style>' + icon(0))
 js = """const { chromium } = require('/opt/npm-tools/node_modules/playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--force-color-profile=srgb']});
 for(const [s,o,w,h,t] of [['/tmp/share.html','%(i)s/share.jpg',1200,630,'jpeg'],['/tmp/icon180.html','%(i)s/icon-180.png',180,180,'png']]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto('file://'+s);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot(t==='jpeg'?{path:o,type:t,quality:86}:{path:o});}await b.close();})();""" % {'i': IMG}
