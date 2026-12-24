@@ -19,7 +19,7 @@
           shots: list(ch, '.shot').map(function (s) {
             var b = s.querySelector('.shot-box'), z = (s.getAttribute('data-zoom') || '').split(' ').map(Number);
             return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), rise: list(b, '[data-rise]'), say: list(b, '.say > *'),
-              film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
+              film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap'), list(s, '.fl-n')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
               ar: +b.getAttribute('data-ar'), arS: +b.getAttribute('data-ar-s') || 0, bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0, ar0: b.style.getPropertyValue('--ar') };
           }) };
       }) };
@@ -28,16 +28,16 @@
     var most = 0;
     if (swap) { S.root.style.removeProperty('--cph'); S.chs.forEach(function (c) { most = Math.max(most, c.copy.offsetHeight); }); S.root.style.setProperty('--cph', most + 'px'); }
     S.chs.forEach(function (c) {
-      c.shots.forEach(function (s) {
+      c.shots.forEach(function (s, i) {
         var w = s.el.clientWidth, h = s.el.clientHeight, ar = (swap && s.arS) || s.ar, bw, bh;
         if (s.arS) s.box.style.setProperty('--ar', ar);
         if (s.film) {                             // the film takes the whole stage, between tall and nearly square
           bw = Math.floor(Math.min(w, h * (swap ? 1.12 : h < 420 ? 0.88 : 1))); bh = Math.floor(Math.min(h, bw / s.ar));
           s.el.classList.toggle('is-inset', bw < w - 1);      // not as wide as its place: its sides melt too
-          s.el.style.setProperty('--bw', bw + 'px'); s.el.style.setProperty('--bh', bh + 'px'); film.size(bw, bh); return;
+          s.el.style.setProperty('--bw', bw + 'px'); s.el.style.setProperty('--bh', bh + 'px'); film.size(bw, bh, i && c.shots[i - 1].w, i && c.shots[i - 1].y); return;
         }
-        bw = Math.floor(Math.min(w * (swap ? s.bleed || 0.92 : 1), h / (1 + s.top) * ar)); s.el.classList.toggle('is-inset', bw < w - 1);
-        s.box.style.setProperty('--bw', bw + 'px'); s.box.style.setProperty('--bx', bw > w ? Math.round((w - bw) / 2) + 'px' : '0px'); s.box.style.setProperty('--by', Math.round(bw / ar * s.top / 2) + 'px');
+        bw = Math.floor(Math.min(w * (swap ? s.bleed || 0.92 : 1), h / (1 + s.top) * ar)); s.el.classList.toggle('is-inset', bw < w - 1); s.w = bw; s.y = Math.round(bw / ar * s.top / 2);
+        s.box.style.setProperty('--bw', bw + 'px'); s.box.style.setProperty('--bx', bw > w ? Math.round((w - bw) / 2) + 'px' : '0px'); s.box.style.setProperty('--by', s.y + 'px');
       });
     });
   }
@@ -100,7 +100,11 @@
         var day = { v: 0.5 }, tick = function () { setClock(s.clock, day.v); };
         if (si) {                                 // the next picture of the same part
           var q = c.shots[si - 1];
-          if (s.over.length) { if (q.n) tl.to(q.box, lines(q.n, 0, 0.16), t); gsap.set(s.el, { autoAlpha: 0 }); tl.set(q.el, { autoAlpha: 0 }, t + 0.17).set(s.el, { autoAlpha: 1 }, t + 0.17); t += 0.2; }      // same camera: the picture stays and its outer layer goes
+          if (s.film) {                           // the film starts on this very picture: its label goes, the picture stays under it until the camera is on its way
+            if (q.n) tl.to(q.box, lines(q.n, 0, 0.16), t);
+            gsap.set(s.el, { autoAlpha: 0 }); tl.to(s.el, { autoAlpha: 1, duration: REDUCE ? 0.3 : 0.01, ease: 'none' }, t + 0.18).set(q.el, { autoAlpha: 0 }, t + (REDUCE ? 0.5 : 0.9)); t += REDUCE ? 0.5 : 0.2;
+          }
+          else if (s.over.length) { if (q.n) tl.to(q.box, lines(q.n, 0, 0.16), t); gsap.set(s.el, { autoAlpha: 0 }); tl.set(q.el, { autoAlpha: 0 }, t + 0.17).set(s.el, { autoAlpha: 1 }, t + 0.17); t += 0.2; }      // same camera: the picture stays and its outer layer goes
           else { var e = leave(q, t); arrive(s, t + e, !!q.zoom); t += e + 0.4; }
         }
         if (s.lift) {                             // the panels lift off their structure
@@ -129,11 +133,19 @@
       if (bar) { gsap.set(bar, { scaleX: 0 }); tl.to(bar, { scaleX: 1, duration: t - t0, ease: 'none' }, t0); }
     });
     function roll(s, t) {                         // the film: it eases into every calm moment and rests there, so the scroll comes to a stop on a picture worth looking at
-      var f = { p: 0 }, w1 = s.film[0], w2 = s.film[1], cap = s.film[2];
-      gsap.set([w1, w2], { autoAlpha: 0, y: 14 }); gsap.set(cap, { autoAlpha: 0 });
-      function to(m, d) { tl.to(f, { p: film.at(m), duration: d, ease: 'sine.inOut', onUpdate: function () { film.show(f.p); } }, t); t += d; }
-      tl.to([w1, cap], { autoAlpha: 1, y: 0, duration: 0.34 }, t - 0.1);
-      t += 0.22; to(3.0, 1.7); t += 0.16;         // rain on both: one rusts from its edge
+      var f = { p: REDUCE ? film.fly : 0, c: REDUCE ? 1 : 0 }, w1 = s.film[0], w2 = s.film[1], cap = s.film[2], pre = s.film[3], our = s.film[4];
+      gsap.set([w1, w2], { autoAlpha: 0, y: 14 }); gsap.set([cap, pre, our], { autoAlpha: 0 }); gsap.set(s.box, { '--melt': REDUCE ? 1 : 0 });
+      function draw() { film.show(f.p, f.c); }
+      function to(m, d) { tl.to(f, { p: film.at(m), duration: d, ease: 'sine.inOut', onUpdate: draw }, t); t += d; }
+      if (!REDUCE) {
+        tl.to(f, { p: film.fly, duration: 2.2, ease: 'sine.inOut', onUpdate: draw }, t).to(s.box, { '--melt': 1, duration: 0.45, ease: 'none' }, t + 0.08);      // from the structure to its own front pillar
+        t += 2.2;
+      } else tl.to(f, { p: film.fly, duration: 0.01, onUpdate: draw }, t);
+      tl.to(our, { autoAlpha: 1, duration: 0.24, ease: 'none' }, t - 0.12);
+      if (!REDUCE) { tl.to(f, { c: 1, duration: 0.95, ease: 'power2.out', onUpdate: draw }, t + 0.1); t += 0.85; }      // the other pillar comes in beside it
+      tl.to(pre, { autoAlpha: 1, duration: 0.24, ease: 'none' }, t); t += 0.42;
+      tl.to([w1, cap], { autoAlpha: 1, y: 0, duration: 0.34 }, t + 0.1);
+      t += 0.1; to(3.0, 1.8); t += 0.16;          // rain on both: one rusts from its edge
       tl.to(w1, { autoAlpha: 0, y: -12, duration: 0.2, ease: 'power2.in' }, t + 0.22).to(w2, { autoAlpha: 1, y: 0, duration: 0.32 }, t + 0.46);
       to(4.62, 1.55); t += 0.22;                  // the same scratch on both, and the camera goes in on it
       to(7.0, 1.6); t += 0.5;                     // one rusts, one closes
@@ -142,7 +154,7 @@
     }
     tl.to({}, { duration: 0.3 }, t);
     var W0 = window.innerWidth, H0 = window.innerHeight;
-    function size() { root.style.setProperty('--len', Math.round(tl.duration() * 0.45 * H0) + 'px'); }      // how much scrolling the story takes: 0.45 of a screen per second of the timeline
+    function size() { root.style.setProperty('--len', Math.round(tl.duration() * 0.42 * H0) + 'px'); }      // how much scrolling the story takes: 0.42 of a screen per second of the timeline
     size(); fit(S, swap);
     var trig = ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: tl,
       onUpdate: function (self) { var now = self.progress * tl.duration(), k = 0; marks.forEach(function (m, i) { if (now >= m - 0.5) k = i; }); S.rail.forEach(function (li, i) { li.classList.toggle('on', i === k); }); } });
@@ -157,7 +169,7 @@
       window.removeEventListener('resize', onResize);
       root.classList.remove('is-live', 'is-swap'); root.style.removeProperty('--len'); root.style.removeProperty('--cph'); S.go = null;
       S.rail.forEach(function (li) { li.classList.remove('on'); });
-      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
+      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by', '--melt'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
     };
   }
   // the words stand beside the picture on wide screens and on low ones (a phone held sideways), and under it everywhere else

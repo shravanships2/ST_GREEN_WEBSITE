@@ -161,9 +161,9 @@ open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
 used = set(re.findall(r'[A-Za-z_][\w-]*', ' '.join(re.findall(r'class="([^"]*)"', body + js))))
 ruled = set(re.findall(r'\.([A-Za-z_][\w-]*)', re.sub(r'\{[^}]*\}', '{}', css))) | set(re.findall(r"['\" .]\.?([a-z][\w-]*)", js))
 print('classes in the markup with no style rule:', sorted(c for c in used if c not in ruled and not re.search(r"['\.]%s\b" % re.escape(c), js)))
-refs = set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + body + js)) | {'img/film/%03d.webp' % i for i in range(len(film['cam']))}
+refs = set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + body + js)) | {'img/pillar/%03d.webp' % i for i in range(len(film['cam']))} | {'img/pillar/pre-gi.webp'}
 have = {os.path.relpath(os.path.join(d, f), PUB) for d, _, fs in os.walk(PUB) for f in fs} - {'index.html', '_headers', 'robots.txt', 'sitemap.xml'}
-print('files missing:', sorted(refs - have), '| not used:', sorted(have - refs))
+print('files missing:', sorted(refs - have)[:12], '| not used:', sorted(have - refs)[:12])
 words = re.sub(r'<(script|style)[\s\S]*?</\1>', ' ', body); words = re.sub(r'<[^>]+>', ' ', words)
 for bad in ('in writing', 'ordinary GI', 'hot dip', '10 years product', 'first wash', '—', '–', 'lorem'):
     if bad.lower() in (words + js).lower(): print('!! found on the page:', bad)

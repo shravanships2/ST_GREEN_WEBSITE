@@ -211,13 +211,17 @@ html,body{background:var(--ivory)}
 .fl .shot-box{overflow:hidden}
 .fl .rest{object-fit:cover;object-position:50% 75%}
 .fl canvas{position:absolute;left:0;top:2px;width:100%;height:calc(100% - 4px)}      /* its upper and lower edges lie under the melt */
-.fl .shot-box::after{content:"";position:absolute;inset:-1px;background:
+.fl .shot-box::after{content:"";position:absolute;inset:-1px;opacity:var(--melt,1);background:
   linear-gradient(180deg,var(--ivory) 5%,rgba(244,240,229,.86) 11%,rgba(244,240,229,.38) 18%,rgba(244,240,229,0) 26%),
   linear-gradient(0deg,var(--ivory) 0,rgba(244,240,229,.55) 3.5%,rgba(244,240,229,0) 9%),
   linear-gradient(90deg,var(--ivory) 0,rgba(244,240,229,.6) 3.5%,rgba(244,240,229,0) 10%),
   linear-gradient(270deg,var(--ivory) 0,rgba(244,240,229,.6) 3.5%,rgba(244,240,229,0) 10%)}
 .fl-w{margin:14px 0 0;font:600 clamp(24px,2.9vw,42px)/1.1 var(--disp);letter-spacing:-.035em;color:var(--text)}
 .fl-w span{display:block}
+/* the names of the two steels stand on their blocks; the script keeps them there while the camera moves */
+.fl-n{display:none;position:absolute;z-index:2;top:84%;left:27%;transform:translate(-50%,-50%);will-change:transform;margin:0;padding:8px 14px 9px;border-radius:10px;background:rgba(251,249,243,.97);box-shadow:0 10px 22px -14px rgba(23,35,27,.55);font:600 clamp(14px,1.15vw,17px)/1.15 var(--disp);letter-spacing:-.012em;color:var(--text2);white-space:nowrap}
+.fl-n.our{left:72%;color:var(--deep)}
+.stry.is-live .fl-n{display:block}
 @media (max-width:900px){
   .ch{grid-template-columns:minmax(0,1fr);gap:26px}
   .ch-copy{position:static}
@@ -264,6 +268,8 @@ html,body{background:var(--ivory)}
   .stry.is-live:not(.is-swap) .ch-stage .fl{bottom:14px}
   .stry.is-live:not(.is-swap) .fl .cap{bottom:calc((100% - var(--bh,100%)) / 2 - 12px);font-size:9.5px}
   .stry.is-live:not(.is-swap) .fl-w{font-size:clamp(18px,5.6vh,26px);top:calc((100% - var(--bh,100%)) / 2 + 4px)}
+  .stry.is-live:not(.is-swap) .fl-n{padding:6px 10px 7px;border-radius:8px;font-size:12.5px}
+  .stry.is-live:not(.is-swap) .fx-foot .lb{transform:translate(-50%,calc(-50% - 11px))}
   .stry.is-live .lb{padding:5px 9px 6px;border-radius:9px;font-size:14px}
   .stry.is-live .lb small{margin-top:1px;font-size:12px}
   .stry.is-live .say{font-size:12.5px}
@@ -886,7 +892,7 @@ html,body{background:var(--ivory)}
       <div class="ch-stage">
         <figure class="shot">
           <div class="shot-box" data-fig="panels" data-ar="1" data-top=".09" style="--ar:1">
-            <img class="base" src="img/kw3-full-640.webp" srcset="img/kw3-full-640.webp 640w, img/kw3-full-1000.webp 1000w, img/kw3-full-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="A 3 kW rooftop plant of five solar panels" loading="lazy" decoding="async">
+            <img class="base" src="img/kw3b-full-640.webp" srcset="img/kw3b-full-640.webp 640w, img/kw3b-full-1000.webp 1000w, img/kw3b-full-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="A 3 kW rooftop plant of five solar panels" loading="lazy" decoding="async">
           </div>
         </figure>
       </div>
@@ -899,17 +905,19 @@ html,body{background:var(--ivory)}
         <p class="ch-p">JSW Magsure ZAM closes its own scratches and withstands rust up to 5 times better than <span class="nb">Pre-GI</span>.</p>
       </div>
       <div class="ch-stage">
-        <figure class="shot" data-zoom=".33 .6 2.3">
+        <figure class="shot">
           <div class="shot-box" data-fig="structure" data-ar="1" data-top=".09" style="--ar:1">
-            <img class="base" src="img/kw3-bare-640.webp" srcset="img/kw3-bare-640.webp 640w, img/kw3-bare-1000.webp 1000w, img/kw3-bare-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="The steel structure of the same 3 kW plant, without its panels" loading="lazy" decoding="async">
-            <img class="over" src="img/kw3-full-640.webp" srcset="img/kw3-full-640.webp 640w, img/kw3-full-1000.webp 1000w, img/kw3-full-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="" loading="lazy" decoding="async">
-            <img class="over lift" src="img/kw3-panels-640.webp" srcset="img/kw3-panels-640.webp 640w, img/kw3-panels-1000.webp 1000w, img/kw3-panels-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="" loading="lazy" decoding="async">
+            <img class="base" src="img/kw3b-bare-640.webp" srcset="img/kw3b-bare-640.webp 640w, img/kw3b-bare-1000.webp 1000w, img/kw3b-bare-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="The steel structure of the same 3 kW plant, without its panels" loading="lazy" decoding="async">
+            <img class="over" src="img/kw3b-full-640.webp" srcset="img/kw3b-full-640.webp 640w, img/kw3b-full-1000.webp 1000w, img/kw3b-full-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="" loading="lazy" decoding="async">
+            <img class="over lift" src="img/kw3b-panels-640.webp" srcset="img/kw3b-panels-640.webp 640w, img/kw3b-panels-1000.webp 1000w, img/kw3b-panels-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="" loading="lazy" decoding="async">
           </div>
         </figure>
-        <figure class="shot fl" data-zoom=".7 .74 1.8">
+        <figure class="shot fl" data-zoom=".735 .74 1.9">
           <div class="shot-box" id="film" data-ar=".8636" style="--ar:760/880">
             <canvas aria-hidden="true"></canvas>
-            <img class="rest" src="img/film-still.webp" width="760" height="880" alt="Two pillars after the same rain and the same scratch: the Pre-GI one has rusted, the JSW Magsure one has healed" loading="lazy" decoding="async">
+            <img class="rest" src="img/pillar-still.webp" width="760" height="880" alt="Two steel pillars after the same rain and the same scratch: the Pre-GI one has rusted, the JSW Magsure ZAM one has healed" loading="lazy" decoding="async">
+            <p class="fl-n">Pre-GI</p>
+            <p class="fl-n our">JSW Magsure ZAM</p>
           </div>
           <p class="fl-w"><span>Same rain. One&nbsp;rusts.</span><span>Same scratch. One&nbsp;heals.</span></p>
           <figcaption class="cap">Illustration. Years pass in seconds.</figcaption>
@@ -1329,33 +1337,40 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   var figN = {};
   Array.prototype.forEach.call(document.querySelectorAll('[data-fig]'), function (b) { figN[b.getAttribute('data-fig')] = drawFig(b); });
   function vars(n, to) { var o = {}; for (var i = 0; i < n; i++) o['--a' + i] = to; return o; }
-  /* ---------------- the film: two pillars through the years, played by the scroll ----------------
-     A row of still pictures. Each one was taken with the camera a little closer or further; the page knows where it stood, lines the
-     two nearest pictures up and blends them, so the move is smooth however slowly the finger goes. Only the pictures near the one on
-     show are kept unpacked. */
+  /* ---------------- the film: one shot, played by the scroll ----------------
+     A row of still pictures. The camera flies from the structure to its front pillar, a Pre-GI pillar slides in beside it, then the weather
+     of some years goes over both. The page knows where the camera stood for each picture, lines the two nearest up on the pillar and blends
+     them, so the move is smooth however slowly the finger goes. Only the pictures near the one on show are kept unpacked. */
   var film = (function () {
     var box = el('film'); if (!box) return null;
     var cv = box.querySelector('canvas'), g = cv.getContext('2d', { alpha: false });
-    var M = {"w":760,"h":880,"cam":[[1.0,0.5,0.6667],[1.001,0.5,0.6665],[1.004,0.5,0.6657],[1.011,0.5,0.6644],[1.016,0.5,0.6632],[1.02,0.5,0.6626],[1.02,0.5,0.6625],[1.024,0.5,0.6609],[1.041,0.5001,0.6541],[1.056,0.5002,0.6479],[1.076,0.5004,0.6399],[1.101,0.5006,0.6304],[1.129,0.5007,0.6197],[1.161,0.5009,0.6083],[1.193,0.5011,0.5966],[1.226,0.5013,0.5851],[1.258,0.5015,0.5744],[1.287,0.5017,0.5648],[1.312,0.5018,0.5567],[1.332,0.5019,0.5504],[1.346,0.502,0.5459],[1.355,0.5021,0.5432],[1.359,0.5021,0.5419],[1.36,0.5021,0.5417],[1.36,0.5021,0.5417],[1.36,0.5021,0.5423],[1.36,0.5021,0.5437],[1.36,0.5021,0.5461],[1.36,0.5021,0.5493],[1.36,0.5021,0.553],[1.36,0.5021,0.5569],[1.36,0.5021,0.5606],[1.36,0.5021,0.5637],[1.36,0.5021,0.5659],[1.36,0.5021,0.5672],[1.36,0.5021,0.5677],[1.36,0.5021,0.5677],[1.358,0.502,0.5695],[1.35,0.5018,0.5752],[1.344,0.5016,0.5797],[1.338,0.5013,0.5848],[1.331,0.5011,0.5904],[1.323,0.5008,0.596],[1.317,0.5006,0.6013],[1.311,0.5004,0.6059],[1.306,0.5002,0.6097],[1.303,0.5001,0.6123],[1.301,0.5,0.6139],[1.3,0.5,0.6145],[1.3,0.5,0.6146],[1.3,0.5,0.6146],[1.298,0.5,0.6149],[1.295,0.4999,0.6154],[1.29,0.4998,0.6162],[1.283,0.4996,0.6174],[1.273,0.4994,0.6191],[1.261,0.4991,0.6211],[1.248,0.4987,0.6234],[1.232,0.4984,0.6261],[1.215,0.4979,0.629],[1.198,0.4975,0.6321],[1.18,0.497,0.6353],[1.162,0.4966,0.6386],[1.145,0.4961,0.6417],[1.129,0.4957,0.6448],[1.114,0.4953,0.6476],[1.101,0.4949,0.6502],[1.089,0.4946,0.6525],[1.08,0.4943,0.6544],[1.072,0.4941,0.6559],[1.067,0.4939,0.657],[1.063,0.4938,0.6577],[1.061,0.4938,0.6581],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6583],[1.06,0.4938,0.6584],[1.058,0.4939,0.6585],[1.057,0.4941,0.6588],[1.054,0.4944,0.6591],[1.051,0.4947,0.6596],[1.046,0.4951,0.6602],[1.042,0.4956,0.6608],[1.037,0.4961,0.6615],[1.031,0.4967,0.6623],[1.026,0.4973,0.663],[1.02,0.4978,0.6638],[1.016,0.4984,0.6645],[1.011,0.4988,0.6651],[1.007,0.4992,0.6656],[1.004,0.4995,0.666],[1.002,0.4998,0.6663],[1.001,0.4999,0.6665],[1.0,0.5,0.6666],[1.0,0.5,0.6667],[1.002,0.5001,0.6673],[1.006,0.5003,0.6688],[1.014,0.5006,0.6716],[1.025,0.5011,0.6754],[1.039,0.5017,0.68],[1.054,0.5023,0.6849],[1.068,0.5029,0.6897],[1.081,0.5034,0.6938],[1.091,0.5038,0.697],[1.097,0.504,0.699],[1.099,0.5041,0.6998],[1.1,0.5042,0.7]],"t":[0.36,0.5,0.63,0.77,0.91,1.04,1.18,1.31,1.45,1.52,1.59,1.67,1.74,1.81,1.88,1.96,2.03,2.1,2.17,2.25,2.32,2.39,2.46,2.54,2.61,2.68,2.75,2.82,2.9,2.97,3.04,3.11,3.19,3.26,3.33,3.4,3.48,3.55,3.62,3.66,3.69,3.73,3.77,3.8,3.84,3.88,3.91,3.95,3.99,4.02,4.06,4.09,4.12,4.15,4.18,4.21,4.25,4.28,4.31,4.34,4.37,4.4,4.43,4.46,4.49,4.52,4.55,4.58,4.62,4.65,4.68,4.71,4.74,4.77,4.8,4.89,4.97,5.06,5.14,5.23,5.31,5.4,5.48,5.57,5.65,5.74,5.82,5.91,5.99,6.08,6.16,6.25,6.33,6.42,6.5,6.59,6.67,6.76,6.84,6.93,7.01,7.1,7.13,7.16,7.19,7.23,7.26,7.29,7.32,7.35,7.38,7.42,7.45,7.48,7.51,7.54,7.57,7.61,7.64,7.67,7.7,7.84,7.98,8.12,8.25,8.39,8.53,8.67,8.81,8.95,9.08,9.22,9.36,9.5],"cut":[[52,73],[101,121]]}, N = M.cam.length, K = M.h / M.w;
+    var M = {"w":760,"h":880,"fly":54,"eye":[0.71438,0.64714],"names":[0.215,0.695,1.0333],"guest":[0.00729,0.35729,0.49271,0.8],"from":0.62,"cam":[[0.12326,-1.11015,-0.32813],[0.12824,-1.03919,-0.2891],[0.13342,-0.97087,-0.24949],[0.1388,-0.90509,-0.20958],[0.1444,-0.84177,-0.1696],[0.15023,-0.78082,-0.12975],[0.15629,-0.72217,-0.09024],[0.16258,-0.66573,-0.0512],[0.16913,-0.61142,-0.0128],[0.17595,-0.55918,0.02486],[0.18303,-0.50893,0.06166],[0.1904,-0.4606,0.09751],[0.19806,-0.41412,0.13234],[0.20603,-0.36942,0.16609],[0.21432,-0.32644,0.19871],[0.22295,-0.28513,0.23015],[0.23192,-0.24541,0.26039],[0.24125,-0.20723,0.28941],[0.25095,-0.17054,0.31718],[0.26105,-0.13528,0.34371],[0.27155,-0.1014,0.36899],[0.28248,-0.06885,0.39303],[0.29384,-0.03757,0.41584],[0.30567,-0.00753,0.43743],[0.31797,0.02132,0.45782],[0.33077,0.04904,0.47703],[0.34409,0.07565,0.49509],[0.35795,0.10121,0.51202],[0.37236,0.12574,0.52786],[0.38736,0.1493,0.54263],[0.40296,0.17191,0.55636],[0.4192,0.19361,0.5691],[0.43609,0.21444,0.58086],[0.45367,0.23443,0.5917],[0.47195,0.25361,0.60164],[0.49098,0.27202,0.61073],[0.51077,0.28967,0.61899],[0.53137,0.30661,0.62646],[0.55279,0.32286,0.63318],[0.57508,0.33845,0.63919],[0.59827,0.3534,0.64451],[0.6224,0.36774,0.6492],[0.6475,0.38149,0.65327],[0.67361,0.39467,0.65676],[0.70077,0.40731,0.65971],[0.72902,0.41943,0.66214],[0.75842,0.43105,0.66409],[0.78899,0.44219,0.66559],[0.82079,0.45287,0.66667],[0.85387,0.46311,0.66735],[0.88828,0.47293,0.66767],[0.92406,0.48234,0.66764],[0.96129,0.49136,0.6673],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0001,0.5,0.66665],[1.0037,0.5,0.66589],[1.0138,0.5,0.66375],[1.0269,0.5,0.66102],[1.0368,0.5,0.65898],[1.04,0.5,0.65834],[1.0414,0.50001,0.65774],[1.0472,0.50005,0.65535],[1.0591,0.50014,0.6504],[1.0781,0.50028,0.64269],[1.1039,0.50046,0.63239],[1.1357,0.50068,0.62003],[1.172,0.50093,0.60637],[1.2106,0.50118,0.59228],[1.249,0.50142,0.5787],[1.2845,0.50164,0.56651],[1.3146,0.50182,0.55645],[1.3373,0.50195,0.549],[1.3517,0.50204,0.54432],[1.3585,0.50207,0.54214],[1.36,0.50208,0.54167],[1.36,0.50208,0.54175],[1.36,0.50208,0.54243],[1.36,0.50208,0.54414],[1.36,0.50208,0.54692],[1.36,0.50208,0.55057],[1.36,0.50208,0.55469],[1.36,0.50208,0.55881],[1.36,0.50208,0.56246],[1.36,0.50208,0.56524],[1.36,0.50208,0.56694],[1.36,0.50208,0.56763],[1.36,0.50208,0.56772],[1.358,0.50201,0.56926],[1.3502,0.50175,0.57524],[1.3444,0.50155,0.57967],[1.3378,0.50132,0.58481],[1.3306,0.50108,0.59038],[1.3235,0.50083,0.59599],[1.3168,0.50059,0.60128],[1.3109,0.50038,0.60593],[1.3062,0.50022,0.60966],[1.3029,0.5001,0.61231],[1.3009,0.50003,0.61387],[1.3001,0.5,0.6145],[1.3,0.5,0.61458],[1.2997,0.49999,0.61464],[1.2983,0.49996,0.61487],[1.2952,0.49989,0.61537],[1.2901,0.49977,0.61622],[1.2828,0.49959,0.61744],[1.2731,0.49936,0.61906],[1.2613,0.49907,0.62107],[1.2475,0.49874,0.62342],[1.232,0.49836,0.62609],[1.2154,0.49794,0.62901],[1.198,0.4975,0.63211],[1.1801,0.49704,0.63532],[1.1624,0.49658,0.63856],[1.1453,0.49612,0.64174],[1.1291,0.49568,0.6448],[1.1142,0.49528,0.64765],[1.1009,0.49491,0.65023],[1.0893,0.49459,0.65249],[1.0798,0.49432,0.65438],[1.0722,0.4941,0.65588],[1.0667,0.49394,0.65699],[1.063,0.49384,0.65773],[1.0609,0.49378,0.65814],[1.0601,0.49375,0.65831],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.0599,0.49376,0.65834],[1.0595,0.4938,0.6584],[1.0585,0.4939,0.65854],[1.0567,0.49409,0.65878],[1.0541,0.49435,0.65913],[1.0506,0.4947,0.6596],[1.0465,0.49513,0.66017],[1.0418,0.49561,0.66082],[1.0366,0.49615,0.66153],[1.0312,0.49671,0.66228],[1.0257,0.49728,0.66304],[1.0204,0.49783,0.66377],[1.0155,0.49835,0.66446],[1.0112,0.49881,0.66508],[1.0074,0.49921,0.66561],[1.0045,0.49952,0.66603],[1.0023,0.49975,0.66633],[1.0009,0.4999,0.66653],[1.0002,0.49997,0.66663],[1.0001,0.5,0.66671],[1.0017,0.50007,0.66726],[1.0062,0.50027,0.66883],[1.0142,0.50061,0.67158],[1.0253,0.50109,0.67541],[1.0388,0.50167,0.67999],[1.0535,0.50228,0.68491],[1.068,0.50288,0.68967],[1.0807,0.50339,0.69382],[1.0905,0.50379,0.69698],[1.0968,0.50404,0.69897],[1.0995,0.50415,0.69985],[1.1,0.50417,0.7]],"t":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.11,0.244,0.378,0.512,0.646,0.78,0.914,1.048,1.182,1.316,1.45,1.5275,1.605,1.6825,1.76,1.8375,1.915,1.9925,2.07,2.1475,2.225,2.3025,2.38,2.4575,2.535,2.6125,2.69,2.7675,2.845,2.9225,3.0,3.0775,3.155,3.2325,3.31,3.3875,3.465,3.5425,3.62,3.6567,3.6933,3.73,3.7667,3.8033,3.84,3.8767,3.9133,3.95,3.9867,4.0233,4.06,4.0908,4.1217,4.1525,4.1833,4.2142,4.245,4.2758,4.3067,4.3375,4.3683,4.3992,4.43,4.4608,4.4917,4.5225,4.5533,4.5842,4.615,4.6458,4.6767,4.7075,4.7383,4.7692,4.8,4.8885,4.9769,5.0654,5.1538,5.2423,5.3308,5.4192,5.5077,5.5962,5.6846,5.7731,5.8615,5.95,6.0385,6.1269,6.2154,6.3038,6.3923,6.4808,6.5692,6.6577,6.7462,6.8346,6.9231,7.0115,7.1,7.1316,7.1632,7.1947,7.2263,7.2579,7.2895,7.3211,7.3526,7.3842,7.4158,7.4474,7.4789,7.5105,7.5421,7.5737,7.6053,7.6368,7.6684,7.7,7.8385,7.9769,8.1154,8.2538,8.3923,8.5308,8.6692,8.8077,8.9462,9.0846,9.2231,9.3615,9.5],"cut":[[106,127],[154,170],[171,174]]}, N = M.cam.length, F = M.fly, K = M.h / M.w, DIR = 'img/pillar/';
     var file = new Array(N), pic = new Array(N), busy = {}, asked = {}, lost = 0, pos = 0, way = 1, started = false, queued = 0, W = 0, H = 0, viaImg = !(window.fetch && window.createImageBitmap);
-    function name(i) { return 'img/film/' + ('00' + i).slice(-3) + '.webp'; }
+    var tags = Array.prototype.slice.call(box.querySelectorAll('.fl-n')), tagW = [[0, 0], [0, 0]], boxW = 0, boxH = 0;      // the two names, their size, and the box they stand in
+    var guest = null, come = 0, still = { b: 0, y: 0 }, resting = 0, seen = false;      // the second pillar and how far it has come; the picture on the page that the film starts from
+    function name(i) { return DIR + ('00' + i).slice(-3) + '.webp'; }
     function lerp(a, b, f) { return a + (b - a) * f; }
+    function soft(a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
 
-    // fetching: a few pictures over the whole length first, then the ones between them, so the film can be played from early on
+    // fetching: a few pictures over the whole length first, then the ones between them, the flight before the rest
     function order() {
-      var out = [], seen = {}, slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-      (slow ? [16, 8, 4] : [16, 8, 4, 2, 1]).forEach(function (s) { for (var i = 0; i < N; i += s) if (!seen[i]) { seen[i] = 1; out.push(i); } });
-      if (!seen[N - 1]) out.splice(8, 0, N - 1);
+      var out = [], had = {}, slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+      function add(a, b, s) { for (var i = a; i < b; i += s) if (!had[i]) { had[i] = 1; out.push(i); } }
+      add(F - 1, F + 1, 1); add(N - 1, N, 1); add(0, N, 16); add(0, F, 4); add(0, N, 8); add(0, F, 2); add(0, N, 4);
+      if (!slow) { add(0, F, 1); add(0, N, 2); add(0, N, 1); }
       return out;
     }
     function load() {
-      if (started) return; started = true;
+      if (started) return; started = true; first();
       var todo = order(), live = 0;
       (function more() {
         while (live < 10 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); }
       })();
     }
-    function first() { if (!started) one(0, function () {}); }      // its opening picture comes early, so the place is never empty
+    function first() {                            // its opening picture and the second pillar come early, so the place is never empty
+      if (guest) return;
+      one(0, function () {}); guest = new Image(); guest.decoding = 'async'; guest.onload = function () { guest.ok = true; again(pos); }; guest.src = DIR + 'pre-gi.webp';
+    }
     function one(i, done) {
       if (asked[i]) return done(); asked[i] = 1;
       if (viaImg) return byImg(i, done);
@@ -1377,41 +1392,75 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     }
     function again(i) { if (W && Math.abs(i - pos) < 17 && !queued) queued = requestAnimationFrame(function () { queued = 0; paint(); }); }
 
-    // drawing
-    function put(i, cam, alpha) {
-      var c = M.cam[i], bw = Math.max(W, H / K), r = cam[0] / c[0], w = bw * r, h = w * K;
-      var off = (1 - H / (bw * K)) * (0.45 - (cam[0] - 1) * 0.97) * bw * K;      // where the place is wide and low: from close by the tops of the pillars stay in, from further back the names on the blocks
-      var x = W / 2 + (c[1] - cam[1]) * cam[0] * bw - w / 2, y = H / 2 - off + (c[2] - cam[2]) * cam[0] * bw - h / 2;
-      g.globalAlpha = alpha; g.drawImage(pic[i], x, y, w, h);
+    // drawing. L: how wide the full picture stands on the canvas now, and how far below the middle
+    var L = { b: 0, y: 0 };
+    function put(im, c, cam, alpha) {
+      var w = L.b * cam[0] / c[0], h = w * K;
+      g.globalAlpha = alpha; g.drawImage(im, W / 2 + (c[1] - cam[1]) * cam[0] * L.b - w / 2, H / 2 + L.y + (c[2] - cam[2]) * cam[0] * L.b - h / 2, w, h);
     }
     function paint() {
       if (!W) return;
-      var i = Math.min(Math.floor(pos), N - 1), a = i, b = Math.min(i + 1, N - 1), f;
+      var i = Math.min(Math.floor(pos), N - 1), a = i, b = Math.min(i + 1, N - 1), f = pos - i;
       while (a >= 0 && !pic[a]) a--;
       while (b < N && !pic[b]) b++;
       if (a < 0 && b >= N) return;
       if (a < 0) a = b; if (b >= N) b = a;
-      f = pos - i; var c0 = M.cam[i], c1 = M.cam[Math.min(i + 1, N - 1)], cam = [lerp(c0[0], c1[0], f), lerp(c0[1], c1[1], f), lerp(c0[2], c1[2], f)];
-      put(a, cam, 1);
+      var c0 = M.cam[i], c1 = M.cam[Math.min(i + 1, N - 1)], z = Math.exp(lerp(Math.log(c0[0]), Math.log(c1[0]), f)), cam = [z, lerp(c0[1], c1[1], f), lerp(c0[2], c1[2], f)];
+      if (i < F - 1) { cam[1] = M.eye[0] - lerp((M.eye[0] - c0[1]) * c0[0], (M.eye[0] - c1[1]) * c1[0], f) / z; cam[2] = M.eye[1] - lerp((M.eye[1] - c0[2]) * c0[0], (M.eye[1] - c1[2]) * c1[0], f) / z; }      // in flight the pillar glides, whatever the zoom
+      // it starts exactly on the picture that stands on the page, and grows from there to fill its own place
+      var m = still.b ? soft(0, 7, pos) : 1, bw = Math.max(W, H / K), low = -(1 - H / (bw * K)) * (0.45 - (Math.max(1, z) - 1) * 0.97) * bw * K;
+      L.b = Math.exp(lerp(Math.log(still.b || bw), Math.log(bw), m)); L.y = lerp(still.y, low, m);
+      g.globalAlpha = 1; g.fillStyle = 'rgb(242,239,229)'; g.fillRect(0, 0, W, H);      // the page's ivory as the picture format gives it back
+      put(pic[a], M.cam[a], cam, 1);
+      if (come > 0 && pos >= F - 1.01 && pos < F && guest && guest.ok) {      // the second pillar, on its way or in its place
+        var q = M.guest, s = cam[0] * L.b; g.globalAlpha = 1; g.drawImage(guest, W / 2 + (q[0] - (1 - come) * M.from - cam[1]) * s, H / 2 + L.y + (q[1] - cam[2]) * s, q[2] * s, q[3] * s);
+      }
       if (b !== a) {
         var k = (pos - a) / (b - a);
         if (M.cut.some(function (c) { return i >= c[0] && i < c[1]; })) k = k < 0.5 ? 0 : 1;      // while the circles open and close: one picture at a time, or their rings show twice
-        if (k > 0.02) put(b, cam, Math.min(1, k));
+        else if (b < F && b - a === 1) k = soft(0.28, 0.72, k);                                  // in flight each picture stands clear for a moment
+        if (k > 0.02) put(pic[b], M.cam[b], cam, Math.min(1, k));
       }
       g.globalAlpha = 1;
+      if (pos < F + 5 || pos > N - 6) { g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgb(2,1,0)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }      // and what it lost, wherever the page shows behind the pillars: no edge then
+      if (!seen) { seen = true; cv.style.visibility = 'visible'; }
+      if (pos > F - 4) {
+        var y = Math.min(0.9, 0.5 + (L.y + (M.names[2] - cam[2]) * cam[0] * L.b) / H);      // on the block, or as low as the place allows
+        chip(0, M.names[0] - (pos < F ? (1 - come) * M.from : 0) - cam[1], cam[0], y); chip(1, M.names[1] - cam[1], cam[0], y);
+      }
     }
-    function show(p) { p = Math.max(0, Math.min(N - 1, p)); if (p !== pos) way = p > pos ? 1 : -1; pos = p; keep(); paint(); }
-    function size(w, h) {                         // the box on screen, in CSS pixels
-      var d = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(1, 1180 / (w * d));
-      W = Math.max(1, Math.round(w * d * k)); H = Math.max(1, Math.round(h * d * k));
-      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; g.fillStyle = '#F4F0E5'; g.fillRect(0, 0, W, H); }
+    function chip(i, x, z, y) {                   // a name stands under its pillar, on whole pixels so it reads sharp, and never runs over the side of the picture
+      var n = tags[i], q = tagW[i], d = window.devicePixelRatio || 1;
+      x = Math.max(8, Math.min(boxW - q[0] - 8, (0.5 + x * z * L.b / W) * boxW - q[0] / 2)); y = y * boxH - q[1] / 2;
+      n.style.left = n.style.top = '0'; n.style.transform = 'translate(' + Math.round(x * d) / d + 'px,' + Math.round(y * d) / d + 'px)';
+    }
+    function rest() {                             // the page has stopped in mid-flight: settle on the nearest whole picture
+      var from = pos, to = Math.round(pos), t0 = 0;
+      if (from >= F - 1 || Math.abs(to - from) < 0.02) return;
+      (function step(t) {
+        if (!t0) t0 = t; var u = Math.min(1, (t - t0) / 260); pos = from + (to - from) * u * (2 - u); paint();
+        if (u < 1) resting = -requestAnimationFrame(step); else resting = 0;
+      })(performance.now());
+    }
+    function show(p, c) {
+      p = Math.max(0, Math.min(N - 1, p)); if (p !== pos) way = p > pos ? 1 : -1; pos = p; if (c !== undefined) come = c;
+      if (resting < 0) cancelAnimationFrame(-resting); else clearTimeout(resting);
+      resting = p < F - 1 ? setTimeout(rest, 170) : 0;
       keep(); paint();
     }
-    function at(t) {                              // the picture nearest to a moment of the film (seconds)
-      for (var i = 1; i < N; i++) if (M.t[i] >= t) return i - 1 + (t - M.t[i - 1]) / (M.t[i] - M.t[i - 1]);
+    function size(w, h, sb, sy) {                 // the box on screen, in CSS pixels, and the picture the film starts from: its width and how far below the middle it stands
+      var d = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(1, 1180 / (w * d));
+      W = Math.max(1, Math.round(w * d * k)); H = Math.max(1, Math.round(h * d * k)); still.b = (sb || 0) * d * k; still.y = (sy || 0) * d * k;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      boxW = w; boxH = h; tagW = tags.map(function (n) { return [n.offsetWidth, n.offsetHeight]; });
+      keep(); paint();
+    }
+    function at(t) {                              // the picture nearest to a moment of the weather (seconds)
+      for (var i = F + 1; i < N; i++) if (M.t[i] >= t) return i - 1 + (t - M.t[i - 1]) / (M.t[i] - M.t[i - 1]);
       return N - 1;
     }
-    return { first: first, load: load, show: show, size: size, at: at, last: N - 1 };
+    cv.style.visibility = 'hidden';               // until it has something to show, the picture under it stays in sight
+    return { first: first, load: load, show: show, size: size, at: at, fly: F - 1, last: N - 1 };
   })();
   /* ---------------- booking form: one component, used in the page and in the popup ----------------
      Four short steps: bill and PIN code, house and roof, day and time, name and WhatsApp number.
@@ -1932,7 +1981,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
           shots: list(ch, '.shot').map(function (s) {
             var b = s.querySelector('.shot-box'), z = (s.getAttribute('data-zoom') || '').split(' ').map(Number);
             return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), rise: list(b, '[data-rise]'), say: list(b, '.say > *'),
-              film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
+              film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap'), list(s, '.fl-n')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
               ar: +b.getAttribute('data-ar'), arS: +b.getAttribute('data-ar-s') || 0, bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0, ar0: b.style.getPropertyValue('--ar') };
           }) };
       }) };
@@ -1941,16 +1990,16 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     var most = 0;
     if (swap) { S.root.style.removeProperty('--cph'); S.chs.forEach(function (c) { most = Math.max(most, c.copy.offsetHeight); }); S.root.style.setProperty('--cph', most + 'px'); }
     S.chs.forEach(function (c) {
-      c.shots.forEach(function (s) {
+      c.shots.forEach(function (s, i) {
         var w = s.el.clientWidth, h = s.el.clientHeight, ar = (swap && s.arS) || s.ar, bw, bh;
         if (s.arS) s.box.style.setProperty('--ar', ar);
         if (s.film) {                             // the film takes the whole stage, between tall and nearly square
           bw = Math.floor(Math.min(w, h * (swap ? 1.12 : h < 420 ? 0.88 : 1))); bh = Math.floor(Math.min(h, bw / s.ar));
           s.el.classList.toggle('is-inset', bw < w - 1);      // not as wide as its place: its sides melt too
-          s.el.style.setProperty('--bw', bw + 'px'); s.el.style.setProperty('--bh', bh + 'px'); film.size(bw, bh); return;
+          s.el.style.setProperty('--bw', bw + 'px'); s.el.style.setProperty('--bh', bh + 'px'); film.size(bw, bh, i && c.shots[i - 1].w, i && c.shots[i - 1].y); return;
         }
-        bw = Math.floor(Math.min(w * (swap ? s.bleed || 0.92 : 1), h / (1 + s.top) * ar)); s.el.classList.toggle('is-inset', bw < w - 1);
-        s.box.style.setProperty('--bw', bw + 'px'); s.box.style.setProperty('--bx', bw > w ? Math.round((w - bw) / 2) + 'px' : '0px'); s.box.style.setProperty('--by', Math.round(bw / ar * s.top / 2) + 'px');
+        bw = Math.floor(Math.min(w * (swap ? s.bleed || 0.92 : 1), h / (1 + s.top) * ar)); s.el.classList.toggle('is-inset', bw < w - 1); s.w = bw; s.y = Math.round(bw / ar * s.top / 2);
+        s.box.style.setProperty('--bw', bw + 'px'); s.box.style.setProperty('--bx', bw > w ? Math.round((w - bw) / 2) + 'px' : '0px'); s.box.style.setProperty('--by', s.y + 'px');
       });
     });
   }
@@ -2013,7 +2062,11 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
         var day = { v: 0.5 }, tick = function () { setClock(s.clock, day.v); };
         if (si) {                                 // the next picture of the same part
           var q = c.shots[si - 1];
-          if (s.over.length) { if (q.n) tl.to(q.box, lines(q.n, 0, 0.16), t); gsap.set(s.el, { autoAlpha: 0 }); tl.set(q.el, { autoAlpha: 0 }, t + 0.17).set(s.el, { autoAlpha: 1 }, t + 0.17); t += 0.2; }      // same camera: the picture stays and its outer layer goes
+          if (s.film) {                           // the film starts on this very picture: its label goes, the picture stays under it until the camera is on its way
+            if (q.n) tl.to(q.box, lines(q.n, 0, 0.16), t);
+            gsap.set(s.el, { autoAlpha: 0 }); tl.to(s.el, { autoAlpha: 1, duration: REDUCE ? 0.3 : 0.01, ease: 'none' }, t + 0.18).set(q.el, { autoAlpha: 0 }, t + (REDUCE ? 0.5 : 0.9)); t += REDUCE ? 0.5 : 0.2;
+          }
+          else if (s.over.length) { if (q.n) tl.to(q.box, lines(q.n, 0, 0.16), t); gsap.set(s.el, { autoAlpha: 0 }); tl.set(q.el, { autoAlpha: 0 }, t + 0.17).set(s.el, { autoAlpha: 1 }, t + 0.17); t += 0.2; }      // same camera: the picture stays and its outer layer goes
           else { var e = leave(q, t); arrive(s, t + e, !!q.zoom); t += e + 0.4; }
         }
         if (s.lift) {                             // the panels lift off their structure
@@ -2042,11 +2095,19 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       if (bar) { gsap.set(bar, { scaleX: 0 }); tl.to(bar, { scaleX: 1, duration: t - t0, ease: 'none' }, t0); }
     });
     function roll(s, t) {                         // the film: it eases into every calm moment and rests there, so the scroll comes to a stop on a picture worth looking at
-      var f = { p: 0 }, w1 = s.film[0], w2 = s.film[1], cap = s.film[2];
-      gsap.set([w1, w2], { autoAlpha: 0, y: 14 }); gsap.set(cap, { autoAlpha: 0 });
-      function to(m, d) { tl.to(f, { p: film.at(m), duration: d, ease: 'sine.inOut', onUpdate: function () { film.show(f.p); } }, t); t += d; }
-      tl.to([w1, cap], { autoAlpha: 1, y: 0, duration: 0.34 }, t - 0.1);
-      t += 0.22; to(3.0, 1.7); t += 0.16;         // rain on both: one rusts from its edge
+      var f = { p: REDUCE ? film.fly : 0, c: REDUCE ? 1 : 0 }, w1 = s.film[0], w2 = s.film[1], cap = s.film[2], pre = s.film[3], our = s.film[4];
+      gsap.set([w1, w2], { autoAlpha: 0, y: 14 }); gsap.set([cap, pre, our], { autoAlpha: 0 }); gsap.set(s.box, { '--melt': REDUCE ? 1 : 0 });
+      function draw() { film.show(f.p, f.c); }
+      function to(m, d) { tl.to(f, { p: film.at(m), duration: d, ease: 'sine.inOut', onUpdate: draw }, t); t += d; }
+      if (!REDUCE) {
+        tl.to(f, { p: film.fly, duration: 2.2, ease: 'sine.inOut', onUpdate: draw }, t).to(s.box, { '--melt': 1, duration: 0.45, ease: 'none' }, t + 0.08);      // from the structure to its own front pillar
+        t += 2.2;
+      } else tl.to(f, { p: film.fly, duration: 0.01, onUpdate: draw }, t);
+      tl.to(our, { autoAlpha: 1, duration: 0.24, ease: 'none' }, t - 0.12);
+      if (!REDUCE) { tl.to(f, { c: 1, duration: 0.95, ease: 'power2.out', onUpdate: draw }, t + 0.1); t += 0.85; }      // the other pillar comes in beside it
+      tl.to(pre, { autoAlpha: 1, duration: 0.24, ease: 'none' }, t); t += 0.42;
+      tl.to([w1, cap], { autoAlpha: 1, y: 0, duration: 0.34 }, t + 0.1);
+      t += 0.1; to(3.0, 1.8); t += 0.16;          // rain on both: one rusts from its edge
       tl.to(w1, { autoAlpha: 0, y: -12, duration: 0.2, ease: 'power2.in' }, t + 0.22).to(w2, { autoAlpha: 1, y: 0, duration: 0.32 }, t + 0.46);
       to(4.62, 1.55); t += 0.22;                  // the same scratch on both, and the camera goes in on it
       to(7.0, 1.6); t += 0.5;                     // one rusts, one closes
@@ -2055,7 +2116,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     }
     tl.to({}, { duration: 0.3 }, t);
     var W0 = window.innerWidth, H0 = window.innerHeight;
-    function size() { root.style.setProperty('--len', Math.round(tl.duration() * 0.45 * H0) + 'px'); }      // how much scrolling the story takes: 0.45 of a screen per second of the timeline
+    function size() { root.style.setProperty('--len', Math.round(tl.duration() * 0.42 * H0) + 'px'); }      // how much scrolling the story takes: 0.42 of a screen per second of the timeline
     size(); fit(S, swap);
     var trig = ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: tl,
       onUpdate: function (self) { var now = self.progress * tl.duration(), k = 0; marks.forEach(function (m, i) { if (now >= m - 0.5) k = i; }); S.rail.forEach(function (li, i) { li.classList.toggle('on', i === k); }); } });
@@ -2070,7 +2131,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       window.removeEventListener('resize', onResize);
       root.classList.remove('is-live', 'is-swap'); root.style.removeProperty('--len'); root.style.removeProperty('--cph'); S.go = null;
       S.rail.forEach(function (li) { li.classList.remove('on'); });
-      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
+      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by', '--melt'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
     };
   }
   // the words stand beside the picture on wide screens and on low ones (a phone held sideways), and under it everywhere else

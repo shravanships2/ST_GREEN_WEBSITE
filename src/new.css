@@ -162,13 +162,17 @@ html,body{background:var(--ivory)}
 .fl .shot-box{overflow:hidden}
 .fl .rest{object-fit:cover;object-position:50% 75%}
 .fl canvas{position:absolute;left:0;top:2px;width:100%;height:calc(100% - 4px)}      /* its upper and lower edges lie under the melt */
-.fl .shot-box::after{content:"";position:absolute;inset:-1px;background:
+.fl .shot-box::after{content:"";position:absolute;inset:-1px;opacity:var(--melt,1);background:
   linear-gradient(180deg,var(--ivory) 5%,rgba(244,240,229,.86) 11%,rgba(244,240,229,.38) 18%,rgba(244,240,229,0) 26%),
   linear-gradient(0deg,var(--ivory) 0,rgba(244,240,229,.55) 3.5%,rgba(244,240,229,0) 9%),
   linear-gradient(90deg,var(--ivory) 0,rgba(244,240,229,.6) 3.5%,rgba(244,240,229,0) 10%),
   linear-gradient(270deg,var(--ivory) 0,rgba(244,240,229,.6) 3.5%,rgba(244,240,229,0) 10%)}
 .fl-w{margin:14px 0 0;font:600 clamp(24px,2.9vw,42px)/1.1 var(--disp);letter-spacing:-.035em;color:var(--text)}
 .fl-w span{display:block}
+/* the names of the two steels stand on their blocks; the script keeps them there while the camera moves */
+.fl-n{display:none;position:absolute;z-index:2;top:84%;left:27%;transform:translate(-50%,-50%);will-change:transform;margin:0;padding:8px 14px 9px;border-radius:10px;background:rgba(251,249,243,.97);box-shadow:0 10px 22px -14px rgba(23,35,27,.55);font:600 clamp(14px,1.15vw,17px)/1.15 var(--disp);letter-spacing:-.012em;color:var(--text2);white-space:nowrap}
+.fl-n.our{left:72%;color:var(--deep)}
+.stry.is-live .fl-n{display:block}
 @media (max-width:900px){
   .ch{grid-template-columns:minmax(0,1fr);gap:26px}
   .ch-copy{position:static}
@@ -215,6 +219,8 @@ html,body{background:var(--ivory)}
   .stry.is-live:not(.is-swap) .ch-stage .fl{bottom:14px}
   .stry.is-live:not(.is-swap) .fl .cap{bottom:calc((100% - var(--bh,100%)) / 2 - 12px);font-size:9.5px}
   .stry.is-live:not(.is-swap) .fl-w{font-size:clamp(18px,5.6vh,26px);top:calc((100% - var(--bh,100%)) / 2 + 4px)}
+  .stry.is-live:not(.is-swap) .fl-n{padding:6px 10px 7px;border-radius:8px;font-size:12.5px}
+  .stry.is-live:not(.is-swap) .fx-foot .lb{transform:translate(-50%,calc(-50% - 11px))}
   .stry.is-live .lb{padding:5px 9px 6px;border-radius:9px;font-size:14px}
   .stry.is-live .lb small{margin-top:1px;font-size:12px}
   .stry.is-live .say{font-size:12.5px}

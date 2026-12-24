@@ -43,5 +43,8 @@ Production branch `main`, no framework, build command empty, build output direct
 
 ## The film of the two steels
 
-`public/img/film/` holds 134 pictures that the scroll plays. Where the camera stood in each one is in `src/data/film.json`.
-The scripts that drew them, and the 3D scenes of the other pictures, are in `tools/media/3d/`.
+`public/img/pillar/` holds the pictures that the scroll plays: the camera flies from the structure to its front pillar (54 pictures), the
+Pre-GI pillar slides in beside it (`pre-gi.webp`), then the weather of some years (133 pictures). Where the camera stood in each one is in
+`src/data/film.json`. It starts exactly on the picture before it, `kw3b-bare`, which comes from the same 3D scene: change one and the other
+has to be made again. The scripts are in `tools/media/3d/film/`: `one.py` is the scene, `render.sh` the order, `film6.py` mixes the weather,
+`export6.py` writes what the page needs. `node tools/tests/film.cjs 1440 900 d 0.1 0.6 16` shows the shot picture by picture.
