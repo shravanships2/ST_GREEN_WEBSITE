@@ -21,7 +21,7 @@
       if (started) return; started = true;
       var todo = order(), live = 0;
       (function more() {
-        while (live < 6 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); }
+        while (live < 10 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); }
       })();
     }
     function one(i, done) {
