@@ -1,7 +1,8 @@
 (function () {
   'use strict';
-  /* Set FORM_ENDPOINT to your Google Apps Script web app URL (see form-to-sheet.gs) or to a Make.com webhook to receive bookings. */
-  var CONFIG = { FORM_ENDPOINT: '' };
+  /* Bookings. With FORM_ENDPOINT empty, the last tap opens WhatsApp with the whole booking written out, ready to send to WHATSAPP.
+     Put a Make.com webhook link (or the web app link of tools/form-to-sheet.gs) in FORM_ENDPOINT and bookings go there instead. */
+  var CONFIG = { FORM_ENDPOINT: '', WHATSAPP: '919762669501', HELLO: 'Hello, I want solar on my roof.' };
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var el = function (i) { return document.getElementById(i); };
 

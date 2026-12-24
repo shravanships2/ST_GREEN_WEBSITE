@@ -30,19 +30,18 @@
     function render(dir) {
       var b = '', h = '';
       if (s.step === 1) {
-        b = group('bill', 'Monthly electricity bill', BILLS, 'c2') +
-          '<div class="fm-f"><label for="' + id + 'Pin">PIN code</label><input class="fm-in" id="' + id + 'Pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="postal-code" enterkeyhint="next" placeholder="e.g. 282005" value="' + esc(s.pin) + '">' +
+        b = group('bill', 'Your monthly electricity bill?', BILLS, 'c2') +
+          '<div class="fm-f"><label for="' + id + 'Pin">Your PIN code?</label><input class="fm-in" id="' + id + 'Pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="postal-code" enterkeyhint="next" placeholder="e.g. 282005" value="' + esc(s.pin) + '">' +
           '<p class="fm-msg" id="' + id + 'PinMsg" aria-live="polite"></p></div>';
       } else if (s.step === 2) {
-        b = group('house', 'Your house', HOUSES, 'c2 two') + group('roof', 'Roof type', ROOFS_SHOWN, 'c2 two');
+        b = group('house', 'Whose house is it?', HOUSES, 'c2 two') + group('roof', 'What is the roof made of?', ROOFS_SHOWN, 'c2 two');
       } else if (s.step === 3) {
-        b = group('day', 'Day', days.map(function (d) { return '<small>' + DOW[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + MON[d.getMonth()] + '</small>'; }), 'c5') +
-          group('time', 'Time', TIMES.map(function (t) { return '<b>' + t[0] + '</b><small>' + t[1] + '</small>'; }), 'c3') +
-          '<p class="fm-msg">Monday to Saturday. No same-day visits.</p>';
+        b = group('day', 'Which day suits you?', days.map(function (d) { return '<small>' + DOW[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + MON[d.getMonth()] + '</small>'; }), 'c5') +
+          group('time', 'What time?', TIMES.map(function (t) { return '<b>' + t[0] + '</b><small>' + t[1] + '</small>'; }), 'c3');
       } else if (s.step === 4) {
-        b = '<div class="fm-f"><label for="' + id + 'Name">Your name</label><input class="fm-in" id="' + id + 'Name" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="' + esc(s.name) + '">' +
+        b = '<div class="fm-f"><label for="' + id + 'Name">Who should we ask for?</label><input class="fm-in" id="' + id + 'Name" placeholder="Your name" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="' + esc(s.name) + '">' +
           '<p class="fm-msg err" id="' + id + 'NameMsg" aria-live="polite" hidden></p></div>' +
-          '<div class="fm-f"><label for="' + id + 'Wa">WhatsApp number</label><div class="fm-tel"><span>+91</span><input class="fm-in" id="' + id + 'Wa" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" enterkeyhint="done" placeholder="98765 43210" value="' + esc(s.wa) + '"></div>' +
+          '<div class="fm-f"><label for="' + id + 'Wa">Your WhatsApp number?</label><div class="fm-tel"><span>+91</span><input class="fm-in" id="' + id + 'Wa" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" enterkeyhint="done" placeholder="98765 43210" value="' + esc(s.wa) + '"></div>' +
           '<p class="fm-msg err" id="' + id + 'WaMsg" aria-live="polite" hidden></p></div>' +
           '<p class="fm-sum"><span>Visit</span><b>' + slot() + '</b><small>' + TIMES[s.time][1] + '</small></p>';
       }
@@ -50,16 +49,16 @@
         h = '<div class="fm-top"><span class="fm-count">Step ' + s.step + ' of ' + STEPS + '</span>' + (s.step > 1 ? '<button type="button" class="fm-back" data-back>' + I_BACK + 'Back</button>' : '') + '</div>' +
           '<div class="fm-bar" aria-hidden="true">' + [1, 2, 3, 4].map(function (k) { return '<i' + (k < s.step || (k === s.step && !(dir > 0)) ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
           '<div class="fm-body">' + b + '</div>' +
-          (s.step === STEPS ? '<p class="fm-note">Free visit, no obligation. We never share your number.</p>' : '') +
-          '<button type="button" class="bt bt-solid fm-go" data-next>' + (s.step < STEPS ? 'Continue' : 'Request visit') + I_NEXT + '</button>';
+          (s.step < STEPS || CONFIG.FORM_ENDPOINT ? '<button type="button" class="bt bt-solid fm-go" data-next>' + (s.step < STEPS ? 'Next' : 'Book my visit') + I_NEXT + '</button>' :
+            '<a class="bt bt-solid fm-go" href="#" target="_blank" rel="noopener" data-next>Book my visit' + I_NEXT + '</a>') +
+          (s.step === STEPS ? '<p class="fm-note">Free visit. We never share your number.</p>' : '');
       } else {
         var first = s.name.split(' ')[0];
-        h = '<div class="fm-done"><span class="fm-tick">' + I_TICK + '</span><h3>Visit requested</h3>' +
-          '<p class="fm-sum"><span>Visit</span><b>' + slot() + '</b><small>' + TIMES[s.time][1] + '</small></p>' +
-          '<p class="fm-say">' + (first ? esc(first) + ', we' : 'We') + ' will confirm it on WhatsApp at +91 ' + s.wa.replace(/(\d{5})(\d{5})/, '$1 $2') + '.</p>' +
-          '<ol class="fm-next"><li><span>1</span>WhatsApp confirmation</li><li><span>2</span>Engineer visits your roof</li><li><span>3</span>Design and quotation on WhatsApp</li></ol>' +
-          (CONFIG.FORM_ENDPOINT ? '' : '<p class="fm-proto">Prototype: nothing is sent from this page yet.</p>') + '</div>' +
-          (popup ? '<button type="button" class="bt bt-solid fm-go" data-close>Close</button>' : '');
+        h = '<div class="fm-done"><span class="fm-tick">' + I_TICK + '</span><h3>Thank you, ' + esc(first) + '.</h3>' +
+          '<p class="fm-say">' + (CONFIG.FORM_ENDPOINT ? 'We will confirm your visit on WhatsApp.' : 'Press send in WhatsApp. We will confirm your visit there.') + '</p>' +
+          '<p class="fm-sum"><span>Visit</span><b>' + slot() + '</b><small>' + TIMES[s.time][1] + '</small></p></div>' +
+          (CONFIG.FORM_ENDPOINT ? (popup ? '<button type="button" class="bt bt-solid fm-go" data-close>Close</button>' : '') :
+            '<a class="bt bt-solid fm-go" href="' + esc(chat()) + '" target="_blank" rel="noopener">Open WhatsApp again</a>');
       }
       var had = host.contains(document.activeElement);
       host.innerHTML = '<div class="fm' + (s.step > STEPS ? ' is-done' : '') + '" tabindex="-1" style="--dir:' + (dir < 0 ? -1 : 1) + '">' + h + '</div>';
@@ -93,18 +92,21 @@
       if (!ok) { var bad = $('.fm-in.err, .fm-tel.err .fm-in'); if (bad) bad.focus(); }
       return ok;
     }
-    function next() {
-      if (!check()) return;
-      if (s.step === STEPS) { s.name = s.name.trim(); send(); }
-      s.step += 1; render(1);
+    function next() {                           // true when the step was complete
+      if (!check()) return false;
+      if (s.step === STEPS) { s.name = s.name.trim(); if (CONFIG.FORM_ENDPOINT) send(); }
+      s.step += 1; render(1); return true;
+    }
+    function chat() {                           // the booking as a WhatsApp message to us
+      return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent([CONFIG.HELLO, '', 'Free site visit: ' + slot() + ' (' + TIMES[s.time][1] + ')', 'Name: ' + s.name.trim(), 'Monthly bill: ' + BILLS[s.bill],
+        'PIN code: ' + s.pin + ' (' + pinArea(s.pin) + ')', 'House: ' + HOUSES[s.house], 'Roof: ' + ROOFS[s.roof]].join('\n'));
     }
     function send() {
-      if (!CONFIG.FORM_ENDPOINT) return;
       var d = days[s.day], pad = function (n) { return (n < 10 ? '0' : '') + n; };
       var lead = { name: s.name, whatsapp: '91' + s.wa, pin: s.pin, area: pinArea(s.pin), bill: BILLS[s.bill], house: HOUSES[s.house] || '', roof: ROOFS[s.roof] || '',
         visit_date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), visit_slot: TIMES[s.time][0] + ' (' + TIMES[s.time][2] + ')',
         source: popup ? 'popup' : 'form', page: location.href, at: new Date().toISOString() };
-      try { fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); } catch (e) {}
+      try { fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); } catch (e) {}
     }
     host.addEventListener('click', function (e) {
       var o = e.target.closest('.fm-opt');
@@ -114,7 +116,12 @@
         msg(k, '');
         return;
       }
-      if (e.target.closest('[data-next]')) next();
+      var n = e.target.closest('[data-next]');
+      if (n && n.tagName === 'A') {             // the last step without an endpoint: this same tap opens WhatsApp with the booking
+        if (!check()) { e.preventDefault(); return; }
+        n.href = chat(); setTimeout(next, 60); return;
+      }
+      if (n) next();
       else if (e.target.closest('[data-back]')) { s.step -= 1; render(-1); }
     });
     host.addEventListener('input', function (e) {
@@ -126,7 +133,7 @@
     host.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || !e.target.classList.contains('fm-in')) return;
       e.preventDefault();
-      if (e.target.id === id + 'Name') $('#' + id + 'Wa').focus(); else next();
+      if (e.target.id === id + 'Name') $('#' + id + 'Wa').focus(); else $('[data-next]').click();
     });
     render(0);
     return {

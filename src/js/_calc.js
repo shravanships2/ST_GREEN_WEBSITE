@@ -8,7 +8,7 @@
       mill:   { duty: 0.075, fixed: 290, slabs: [[Infinity, 7.3]] }
     };
     var UNITS_KW_MONTH = 1310 / 12;               // a kW of panels makes 1,310 units a year here
-    var PANEL_W = 625, SQFT_KW = 100;
+    var PANEL_W = 625;
     var SIZES = { home: [2, 3, 4, 5, 6, 8, 10], biz: [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150] };
     var RANGE = { home: { min: 500, max: 15000, step: 100, start: 3000, picks: [1500, 3000, 5000, 8000] },
                   biz:  { min: 5000, max: 300000, step: 1000, start: 30000, picks: [15000, 30000, 60000, 120000] } };
@@ -55,14 +55,12 @@
     }
     function show() {
       var R = RANGE[S.kind], B = Math.max(R.min, Math.min(R.max, S.bill)), r = plantFor(B, S.kind, S.type), home = S.kind === 'home';
-      el('calcUnits').textContent = num(r.units) + ' units a month';
       roll('cxSize', r.kw, function (x) { return String(Math.round(x)); });
-      el('cxMeta').textContent = r.panels + ' panels of ' + PANEL_W + ' W. ' + num(r.kw * SQFT_KW) + ' sq ft of roof.';
       roll('cxMonth', r.monthly, function (x) { return rs(Math.round(x / 10) * 10); });
       roll('cxYear', r.yearly, function (x) { return rs(Math.round(x / 10) * 10); });
       el('cxLife').textContent = lakh(r.life);
       el('cxSubRow').hidden = !home;
-      if (home) { el('cxSub').textContent = rs(r.subsidy); el('cxSubNote').textContent = 'Central ' + rs(r.kw >= 3 ? 78000 : 60000) + ' and Uttar Pradesh ₹30,000'; }
+      if (home) el('cxSub').textContent = rs(r.subsidy);
       var n = r.panels <= 24 ? r.panels : 0;      // a small drawing of the panels, two or three rows
       if (grid.childElementCount !== n) { grid.innerHTML = new Array(n + 1).join('<i></i>'); grid.style.setProperty('--cols', Math.ceil(n / (n > 16 ? 3 : 2)) || 1); }
       range.style.setProperty('--p', ((B - R.min) / (R.max - R.min) * 100).toFixed(1) + '%');

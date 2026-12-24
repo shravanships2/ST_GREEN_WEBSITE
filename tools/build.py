@@ -1,0 +1,165 @@
+"""Puts the website together: python3 tools/build.py  ->  public/index.html
+Every section is a file in src/, every script block a file in src/js/, the styles are src/base.css and src/new.css."""
+import html as H, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import labels
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC, PUB = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'public')
+read = lambda *p: open(os.path.join(SRC, *p), encoding='utf-8').read()
+data = lambda n: json.loads(read('data', n + '.json'))
+
+SITE = 'https://stgreenenergy.in/'
+TITLE = 'Rooftop solar in Agra and Mathura | ST Green Energy'
+DESC = 'JSW Magsure steel that heals itself, leak-proof anchoring and 5 years of service by our own Agra team. Book a free site visit.'
+HELLO = 'Hello, I want solar on my roof.'
+WHATSAPP = 'https://wa.me/919762669501?text=' + HELLO.replace(',', '%2C').replace(' ', '%20')
+
+# ---- the logo: ST Green's own outlines, once, as a symbol that the loader, the header and the footer reuse
+logo = data('logo')
+vb = ' '.join(str(float(x)).rstrip('0').rstrip('.') for x in logo['viewBox'].split())
+sym = '<symbol id="s7" viewBox="%s"><circle class="l3" cx="231.35" cy="-118" r="40"/>' % vb
+for i, p in enumerate(logo['paths']):
+    sym += '<path class="%s" d="%s"%s/>' % ('l1' if i == 0 else 'l2', p['d'], (' transform="%s"' % p['transform']) if p.get('transform') else '')
+sym += '</symbol>'
+box = '0 0 ' + ' '.join(vb.split()[2:])
+
+svg = lambda w, sw, d: '<svg width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>' % (w, w, sw, d)
+ICON = {
+    'ICON_PHONE': svg(18, 2, 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'),
+    'ICON_DOWN': svg(16, 2, 'M12 5v14M6 13l6 6 6-6'),
+    'ICON_RIGHT': svg(20, 1.8, 'M5 12h14M13 6l6 6-6 6'),
+    'ICON_LEFT': svg(20, 1.8, 'M19 12H5M11 6l-6 6 6 6'),
+    'ICON_X': svg(20, 1.8, 'M6 6l12 12M18 6L6 18'),
+    'ICON_TOOL': svg(30, 1.5, 'M20 7.4a5 5 0 0 1-6.7 5.6L6.6 19.7a1.9 1.9 0 0 1-2.7-2.7L10.6 10.300A5 5 0 0 1 16.200 3.600L13.300 6.500L14 9.700L17.100 10.300Z'),
+    'ICON_PAPER': svg(30, 1.5, 'M14 3H7a1.500 1.500 0 0 0-1.500 1.500v15A1.500 1.500 0 0 0 7 21h10a1.500 1.500 0 0 0 1.500-1.500V7.500ZM14 3v4.500h4.500M9 14.200l2.200 2.200 4-4.400'),
+    'ICON_BANK': svg(30, 1.5, 'M4 9.500L12 4.500L20 9.500ZM6.500 12.500V17M10.200 12.500V17M13.800 12.500V17M17.500 12.500V17M4 20h16'),
+    'ICON_SHIELD': svg(30, 1.5, 'M12 3l7.500 2.800v5.400c0 4.700-3.100 8.100-7.500 9.800c-4.400-1.700-7.500-5.100-7.500-9.800V5.800ZM8.800 11.800l2.300 2.300 4.200-4.500'),
+    'WHATSAPP': WHATSAPP,
+}
+
+
+def fill(t, more=None):
+    for k, v in dict(ICON, LOGO_BOX=box, **(more or {})).items(): t = t.replace('{{%s}}' % k, v)
+    assert '{{' not in t, re.findall(r'\{\{\w+\}\}', t)
+    return t.rstrip()
+
+
+# ---- 3D design: the frames of 21 December, and the plan of the sample roof drawn from the sizes of its 3D model
+TIMES = ['0900', '0930', '1000', '1030', '1100', '1130', '1200', '1230', '1300', '1330', '1400', '1430', '1500']
+frames = '\n'.join('                <img class="fr%s" src="img/sun-%s.webp" width="1000" height="750" alt="%s" loading="lazy" decoding="async">' % (
+    ' rest' if t == '1200' else '', t, 'The roof with its panels on 21 December, shadows moving from morning to afternoon' if t == '0900' else '') for t in TIMES)
+
+
+def plan_svg(G):
+    k = 1 / 40.0; LX, LY, PT = G['LX'], G['LY'], G['PT']
+    X = lambda x: round(38 + (x + LX + PT) * k, 1); Y = lambda y: round(40 + (LY + PT - y) * k, 1)
+    def rect(cls, x0, y0, x1, y1): return '<rect class="%s" x="%s" y="%s" width="%s" height="%s"/>' % (cls, X(x0), Y(y1), round((x1 - x0) * k, 1), round((y1 - y0) * k, 1))
+    o = ['<svg class="plan" viewBox="0 0 400 330" role="img" aria-label="Plan of the sample roof with ten panels in its north-east part">']
+    o.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#D6D1C2"/>' % (X(-LX - PT), Y(LY + PT), round(2 * (LX + PT) * k, 1), round(2 * (LY + PT) * k, 1)))
+    o.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#F7F4EC"/>' % (X(-LX), Y(LY), round(2 * LX * k, 1), round(2 * LY * k, 1)))
+    o.append(rect('wall', -LX - PT, -LY - PT, LX + PT, LY + PT)); o.append(rect('thin', -LX, -LY, LX, LY))
+    o.append(rect('room', -LX - PT, -LY - PT, -LX + G['MW'], -LY + G['MD']))
+    o.append('<circle class="thin" cx="%s" cy="%s" r="%s"/>' % (X(G['tank'][0]), Y(G['tank'][1]), round(G['tank'][2] * k, 1)))
+    for r in G['panels']: o.append(rect('pv', r[0], r[1], r[2], r[3]))
+    yb = Y(-LY - PT) + 22; xr = X(LX + PT) + 22
+    o.append('<path class="dimn" d="M%s %sH%sM%s %sv8M%s %sv8"/>' % (X(-LX), yb, X(LX), X(-LX), yb - 4, X(LX), yb - 4))
+    o.append('<text x="%s" y="%s" text-anchor="middle">12,000</text>' % (X(0), yb + 16))
+    o.append('<path class="dimn" d="M%s %sV%sM%s %sh8M%s %sh8"/>' % (xr, Y(LY), Y(-LY), xr - 4, Y(LY), xr - 4, Y(-LY)))
+    o.append('<text x="%s" y="%s" text-anchor="middle" transform="rotate(90 %s %s)">9,000</text>' % (xr + 14, Y(0), xr + 14, Y(0)))
+    o.append('<path class="dimn" d="M18 62V30M18 30l-5 9M18 30l5 9"/><text x="18" y="24" text-anchor="middle">N</text></svg>')
+    return ''.join(o)
+
+
+# ---- our work: one card a client. A picture is a sample until the site photo replaces it: put the photo in img/, name it here
+CLIENTS = [('Spandan Hospital', None), ('Symbiosis School', None), ('RCS College', None), ('KM Public School', None), ('SB Public School', None), ('Royal Public School', None)]
+N = len(CLIENTS)
+
+
+def card(i, name, photo):
+    pic = '<img src="img/%s" width="1200" height="900" alt="%s, with our solar plant on its roof" loading="lazy" decoding="async" draggable="false">' % (photo, name) if photo else \
+        '<img src="img/client-%d.webp" width="480" height="480" alt="Sample image for %s; the site photo will replace it" loading="lazy" decoding="async" draggable="false"><span>Sample image</span>' % (i, name)
+    return ('        <li class="gl-card%s" aria-roledescription="slide" aria-label="%d of %d: %s"><figure><div class="gl-ph%s">%s</div><figcaption><span class="n">%02d</span><strong>%s</strong><i class="ln"><b></b></i></figcaption></figure></li>'
+            % (' on' if i == 0 else '', i + 1, N, name, '' if photo else ' sample', pic, i + 1, name))
+
+
+FAQ = data('faq')
+faq = '\n'.join('      <details class="qa" name="qa"><summary>%s<i aria-hidden="true"></i></summary><p>%s</p></details>' % (q, a.replace(' kW', '&nbsp;kW')) for q, a in FAQ)
+
+parts = [
+    fill(read('top.html'), {'LOGO_SYMBOL': sym}),
+    fill(read('app.html'), {'FRAMES': frames, 'PLAN_SVG': plan_svg(data('plan'))}),
+    fill(read('calc.html')),
+    fill(read('work.html'), {'CARDS': '\n'.join(card(i, *c) for i, c in enumerate(CLIENTS)), 'RAIL': '\n'.join('        <li><i><b></b></i></li>' for _ in CLIENTS), 'COUNT': '%02d' % N, 'N': str(N)}),
+    fill(read('faq.html'), {'FAQ': faq}),
+    fill(read('book.html')) + '\n</main>',
+    fill(read('footer.html')),
+    fill(read('pop.html'), {'DOCK': fill(read('dock.html'))}),
+]
+body = '\n\n'.join(parts)
+
+# ---- script: the blocks of src/js/, in page order
+ORDER = ['head', 'fig', 'film', 'form', 'popup', 'calc', 'hours', 'gallery', 'chrome', 'safe', 'hot', 'smooth', 'motion', 'enter', 'tail']
+js = ''.join(read('js', '_%s.js' % n) for n in ORDER).rstrip('\n') + '\n})();'
+film = data('film')
+assert js.count('{{FIG}}') == 1 and js.count('{{FILM}}') == 1
+js = js.replace('{{FIG}}', labels.js(labels.build())).replace('{{FILM}}', json.dumps(film, separators=(',', ':')))
+
+# ---- what search engines and link previews read
+ld = [{'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': 'ST Green Energy', 'url': SITE, 'image': SITE + 'img/share.jpg', 'telephone': '+91 97626 69501',
+       'description': DESC, 'address': {'@type': 'PostalAddress', 'streetAddress': 'HIG/B-175, Shastripuram', 'addressLocality': 'Agra', 'addressRegion': 'Uttar Pradesh', 'addressCountry': 'IN'},
+       'areaServed': ['Agra', 'Mathura'], 'openingHours': 'Mo-Sa 10:00-19:00'},
+      {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}]
+
+FONTS = ''
+for fam, f, w, ur in [('Poppins', 'poppins-latin-ext-%d', w, 'U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0') for w in (400, 500, 600)] + \
+        [('Poppins', 'poppins-latin-%d', w, 'U+0000-00FF,U+2000-206F,U+2122,U+2191,U+2193,U+2212') for w in (400, 500, 600)] + [('IBM Plex Mono', 'plex-mono-%d', w, 'U+0000-00FF,U+2000-206F') for w in (400, 500)]:
+    FONTS += "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(fonts/%s.woff2) format('woff2');unicode-range:%s}\n" % (fam, w, f % w, ur)
+
+css = FONTS + read('base.css') + read('new.css').rstrip()
+head = """<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%(t)s</title>
+<meta name="claude:search" content="Website of ST Green Energy, a rooftop solar installer in Agra and Mathura. A visitor scrolls through the five parts of a solar plant (panels, JSW Magsure structure, Fischer anchoring, copper wire, Sungrow inverter) with a film of two steels ageing that the scroll plays, sees how the plant is designed in 3D before the work starts, slides to the savings on a monthly bill, looks through past work, reads common questions and books a free site visit. Ivory page in deep green and gold with realistic 3D renders. A solar company home page or landing page.">
+<meta name="description" content="%(d)s">
+<link rel="canonical" href="%(s)s">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%(s)s">
+<meta property="og:site_name" content="ST Green Energy">
+<meta property="og:title" content="%(t)s">
+<meta property="og:description" content="%(d)s">
+<meta property="og:image" content="%(s)simg/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E5">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-latin-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-latin-400.woff2" crossorigin>
+<link rel="preload" as="image" href="img/plant-1200.webp" imagesrcset="img/plant-800.webp 800w, img/plant-1200.webp 1200w, img/plant-1600.webp 1600w" imagesizes="(max-width:1023px) 100vw, 58vw" fetchpriority="high">
+<script type="application/ld+json">%(ld)s</script>
+<style>
+""" % {'t': H.escape(TITLE), 'd': H.escape(DESC), 's': SITE, 'ld': json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}
+libs = """<script src="js/gsap-3.12.5.min.js"></script>
+<script src="js/ScrollTrigger-3.12.5.min.js"></script>
+<script src="js/lenis-1.1.13.min.js"></script>"""
+
+page = head + css + '\n</style>\n</head>\n<body>\n' + body + '\n\n' + libs + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n'
+open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
+
+# ---- checks: every class the markup uses has a rule or a script that reads it; every file is there; words that must not come back
+used = set(re.findall(r'[A-Za-z_][\w-]*', ' '.join(re.findall(r'class="([^"]*)"', body + js))))
+ruled = set(re.findall(r'\.([A-Za-z_][\w-]*)', re.sub(r'\{[^}]*\}', '{}', css))) | set(re.findall(r"['\" .]\.?([a-z][\w-]*)", js))
+print('classes in the markup with no style rule:', sorted(c for c in used if c not in ruled and not re.search(r"['\.]%s\b" % re.escape(c), js)))
+refs = set(r for r in re.findall(r'(?:img|js|fonts)/[\w./-]+\.\w+', page)) | {'img/film/%03d.webp' % i for i in range(len(film['cam']))}
+have = {os.path.relpath(os.path.join(d, f), PUB) for d, _, fs in os.walk(PUB) for f in fs} - {'index.html', '_headers', 'robots.txt', 'sitemap.xml'}
+print('files missing:', sorted(refs - have), '| not used:', sorted(have - refs))
+words = re.sub(r'<(script|style)[\s\S]*?</\1>', ' ', body); words = re.sub(r'<[^>]+>', ' ', words)
+for bad in ('ZAM', 'in writing', 'ordinary GI', 'hot dip', '10 years product', 'first wash', '—', '–', 'lorem'):
+    if bad.lower() in (words + js).lower(): print('!! found on the page:', bad)
+print('index.html %.1f KB (styles %.1f KB, script %.1f KB), %d files used' % (len(page.encode()) / 1024, len(css.encode()) / 1024, len(js.encode()) / 1024, len(refs)))

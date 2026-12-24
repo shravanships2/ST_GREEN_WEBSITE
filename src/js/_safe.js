@@ -19,4 +19,9 @@
   if ('IntersectionObserver' in window) {
     var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); warm(); } }, { rootMargin: '60% 0px' });
     near.observe(el('story'));
-  } else warm();
+    var film1 = new IntersectionObserver(function (es) {      // the film is fetched only when somebody is about to reach it
+      if (es.some(function (e) { return e.isIntersecting; }) && film && document.querySelector('.st5.is-live')) { film1.disconnect(); film.load(); }
+    }, { rootMargin: '10% 0px' });
+    film1.observe(el('system'));
+    film1.observe(el('story'));
+  } else { warm(); if (film) film.load(); }
