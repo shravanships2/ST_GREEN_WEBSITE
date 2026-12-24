@@ -450,8 +450,47 @@ html,body{background:var(--ivory)}
 .stry.is-live.is-swap .shot .clock output{grid-column:1 / -1;grid-row:1;min-width:0}
 .stry.is-live.is-swap .shot .clock > i{grid-column:2}
 .stry.is-live.is-swap .shot .clock > span:last-child{grid-column:3}
+/* pages of the design document, fanned like sheets on a table; --u is one hundredth of a page's width */
+.docs{position:absolute;inset:0;container-type:size}
+.pg{position:absolute;box-sizing:border-box;aspect-ratio:210 / 297;padding:calc(7 * var(--u)) calc(6.5 * var(--u));border-radius:calc(1.6 * var(--u));background:#FCFBF7;color:#17231B;display:flex;flex-direction:column;gap:calc(4 * var(--u));overflow:hidden;font-family:var(--disp);
+  box-shadow:0 2.6cqw 5cqw -2.2cqw rgba(0,0,0,.6),0 0 0 1px rgba(23,35,27,.08)}
+.pgF{--u:.44cqw;left:28%;top:6%;width:44%;z-index:2}
+.pgL{--u:.38cqw;left:.5%;top:13%;width:38%;transform:rotate(-5deg)}
+.pgR{--u:.38cqw;right:.5%;top:13%;width:38%;transform:rotate(5deg)}
+.pgL,.pgR{background:#F6F3EA}
+.pg-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:calc(3 * var(--u));border-bottom:1px solid rgba(23,35,27,.16)}
+.pg-top .lg{height:calc(9.5 * var(--u));width:auto;--lg1:#1B5E20;--lg2:#2E7D32}
+.pg-top span,.pg-no{font:500 calc(2.9 * var(--u))/1 var(--code);letter-spacing:.12em;text-transform:uppercase;color:#5F6B63}
+.pg h3{margin:0;font:600 calc(6 * var(--u))/1.15 var(--disp);letter-spacing:-.02em;color:#17231B}
+.pg-pic{position:relative;flex:none;aspect-ratio:4 / 3;border-radius:calc(1.2 * var(--u));background:#EFEBE0;overflow:hidden}
+.pg-pic img,.pg-pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pg-plan{aspect-ratio:400 / 330}
+.pg-tiles{display:grid;grid-template-columns:1fr 1fr;gap:calc(2.4 * var(--u))}
+.pg-tiles div{padding:calc(2.8 * var(--u)) calc(3 * var(--u));border-radius:calc(1.2 * var(--u));background:#EFEBE0}
+.pg-tiles small{display:block;font:500 calc(2.8 * var(--u))/1.2 var(--code);letter-spacing:.08em;text-transform:uppercase;color:#5F6B63}
+.pg-tiles b{display:block;margin-top:calc(1.4 * var(--u));font:600 calc(5 * var(--u))/1.1 var(--disp);letter-spacing:-.01em;color:#1B5E20}
+.pg-row{display:grid;gap:calc(3 * var(--u))}
+.pg-row figure{margin:0;display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:calc(4 * var(--u))}
+.pg-row .pg-pic img{object-fit:cover;object-position:60% 40%}
+.pg-row figcaption{font:500 calc(3.4 * var(--u))/1.3 var(--code);letter-spacing:.06em;text-transform:uppercase;color:#17231B}
+.pg-row figcaption small{display:block;margin-top:calc(1.2 * var(--u));font:400 calc(3.1 * var(--u))/1.3 var(--disp);letter-spacing:0;text-transform:none;color:#465349}
+.pg p{margin:0;font:400 calc(3.6 * var(--u))/1.45 var(--disp);color:#465349}
+.pg p b{font-weight:600;color:#1B5E20}
+.pg-no{margin-top:auto}
+.plan .wall{fill:none;stroke:#17231B;stroke-width:1.6}
+.plan .thin{fill:none;stroke:#17231B;stroke-width:.8}
+.plan .room{fill:#DDD9CC;stroke:#17231B;stroke-width:.8}
+.plan .pv{fill:#1F3F7A;stroke:#FCFBF7;stroke-width:.6}
+.plan .dimn{fill:none;stroke:#1B5E20;stroke-width:.8}
+.plan text{font:500 11px var(--code);fill:#17231B}
+@container (max-aspect-ratio:11/10){       /* where the figure stands taller than wide (small screens): the summary page large in front, the other two behind it */
+  .pgF{--u:.72cqw;left:14%;top:1.5%;width:72%}
+  .pgL{--u:.6cqw;left:1%;top:8%;width:60%}
+  .pgR{--u:.6cqw;right:1%;top:8%;width:60%}
+}
 @media (max-width:900px){
   .ap-in{grid-template-columns:minmax(0,1fr);align-items:start}
+  .shot-box[data-ar-s]{--ar:.95 !important}      /* the pages stand taller than wide on small screens */
 }
 
 /* ---------------- our work ---------------- */
@@ -813,12 +852,12 @@ html,body{background:var(--ivory)}
 <section class="sy" id="system" aria-label="The five parts of the system">
   <div class="sy-in">
     <div class="sy-lead">
-      <p class="eb">The system</p>
-      <h2 class="sy-st" id="syLine">Five things to check before you pay anyone, us included.</h2>
+      <p class="eb">Our system</p>
+      <h2 class="sy-st" id="syLine">Here’s what happens when your roof goes ST&nbsp;Green.</h2>
     </div>
     <ol class="sy-list" id="syList">
       <li><a href="#ch-panels" data-ch="0"><span class="n">01</span><span class="t">Panels</span><span class="s">TOPCon/HJT, from top brands like Adani/Waaree</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#ch-structure" data-ch="1"><span class="n">02</span><span class="t">Structure</span><span class="s">JSW Magsure, steel that heals itself</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#ch-structure" data-ch="1"><span class="n">02</span><span class="t">Structure</span><span class="s">JSW Magsure ZAM, steel that heals itself</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><a href="#ch-anchoring" data-ch="2"><span class="n">03</span><span class="t">Anchoring</span><span class="s">Leak-proof, with Fischer chemical</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><a href="#ch-wire" data-ch="3"><span class="n">04</span><span class="t">Wire</span><span class="s">Havells/Polycab copper, 4 sq mm minimum</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><a href="#ch-inverter" data-ch="4"><span class="n">05</span><span class="t">Inverter</span><span class="s">Sungrow, the world’s No.&nbsp;1</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -857,7 +896,7 @@ html,body{background:var(--ivory)}
       <div class="ch-copy">
         <p class="eb"><b>02</b>Structure</p>
         <h2 class="ch-h">Steel that heals&nbsp;itself.</h2>
-        <p class="ch-p">JSW Magsure closes its own scratches and withstands rust up to 5 times better than <span class="nb">Pre-GI</span>.</p>
+        <p class="ch-p">JSW Magsure ZAM closes its own scratches and withstands rust up to 5 times better than <span class="nb">Pre-GI</span>.</p>
       </div>
       <div class="ch-stage">
         <figure class="shot" data-zoom=".33 .6 2.3">
@@ -950,46 +989,19 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img'), function (
   </div>
 </section>
 
-<!-- 3D design: one scene that the scroll plays. The roof, the sun it gets in a year, the panels on the best spot, then the shadows of the worst day. -->
+<!-- 3D design: one scene that the scroll plays. The sun crosses the finished design from 9 to 3, then its PDF pages come in. -->
 <section class="ap" id="design" aria-label="3D design">
   <div class="ap-in">
     <div class="ap-lead">
       <p class="eb">3D design</p>
-      <h2 class="h2n">See it on your roof before it is on your&nbsp;roof.</h2>
+      <h2 class="h2n">Your rooftop system, designed in&nbsp;3D.</h2>
     </div>
-    <p class="ap-sub">Once you order, we measure your roof and build the plant in 3D. The design comes on WhatsApp, and work starts when you approve it.</p>
   </div>
   <div class="stry" id="plan">
     <div class="stry-pin">
-      <article class="ch" id="ds-spot">
+      <article class="ch" id="ds-day">
         <div class="ch-copy">
-          <h3 class="ch-h">The sunniest spot.</h3>
-          <p class="ch-p">SuryaX, our own software, goes through a full year of sun to find it.</p>
-        </div>
-        <div class="ch-stage">
-          <figure class="shot">
-            <div class="shot-box" data-fig="sunmap" data-ar="1.3333" style="--ar:4/3">
-              <div class="lay fx-roof">
-                <img class="base" src="img/roof-map-800.webp" srcset="img/roof-map-800.webp 800w, img/roof-map-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="A 3D model of a house roof coloured by the sun it gets over a year, with the sunniest spot marked" loading="lazy" decoding="async">
-                <img class="over" src="img/roof-bare-800.webp" srcset="img/roof-bare-800.webp 800w, img/roof-bare-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </figure>
-          <figure class="shot">
-            <div class="shot-box" data-ar="1.3333" style="--ar:4/3">
-              <div class="lay fx-roof">
-                <img class="base" src="img/roof-1200-800.webp" srcset="img/roof-1200-800.webp 800w, img/roof-1200-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="The roof with its panels standing in that spot" loading="lazy" decoding="async">
-                <img class="over" src="img/roof-map-800.webp" srcset="img/roof-map-800.webp 800w, img/roof-map-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </figure>
-        </div>
-      </article>
-
-      <article class="ch" id="ds-day" data-steady>
-        <div class="ch-copy">
-          <h3 class="ch-h">The worst day.</h3>
-          <p class="ch-p">Shadows are longest on 21&nbsp;December, so we test that day hour by hour.</p>
+          <h3 class="ch-h">Follow the sun across your&nbsp;roof.</h3>
         </div>
         <div class="ch-stage">
           <figure class="shot has-clock">
@@ -1012,6 +1024,47 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img'), function (
               </div>
             </div>
             <div class="clock" aria-hidden="true"><span>9 AM</span><output>12:00 PM<small>21 December</small></output><i><b></b></i><span>3 PM</span></div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="ch" id="ds-pdf">
+        <div class="ch-copy">
+          <h3 class="ch-h">Then it lands on your WhatsApp.</h3>
+        </div>
+        <div class="ch-stage">
+          <figure class="shot">
+            <div class="shot-box" data-ar="1.3333" data-ar-s="0.95" style="--ar:4/3">
+              <div class="docs" role="img" aria-label="Three pages of a design document for the sample roof: the design summary in front, with the sun and shade page and the top view behind it">
+                <div class="pg pgL" data-rise>
+                  <div class="pg-top"><svg class="lg" viewBox="0 0 323.1 204" aria-hidden="true"><use href="#s7"/></svg><span>Sun and shade</span></div>
+                  <h3>21 December</h3>
+                  <div class="pg-row">
+                    <figure><div class="pg-pic"><img src="img/sun-0900.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>9 AM<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/sun-1200.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>12 noon<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/sun-1500.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>3 PM<small>No panel in shade</small></figcaption></figure>
+                  </div>
+                  <span class="pg-no">Sun and shade</span>
+                </div>
+                <div class="pg pgR" data-rise>
+                  <div class="pg-top"><svg class="lg" viewBox="0 0 323.1 204" aria-hidden="true"><use href="#s7"/></svg><span>Top view</span></div>
+                  <div class="pg-pic pg-plan"><svg class="plan" viewBox="0 0 400 330" role="img" aria-label="Plan of the sample roof with ten panels in its north-east part"><rect x="38.0" y="40.0" width="311.5" height="236.5" fill="#D6D1C2"/><rect x="43.8" y="45.8" width="300.0" height="225.0" fill="#F7F4EC"/><rect class="wall" x="38.0" y="40.0" width="311.5" height="236.5"/><rect class="thin" x="43.8" y="45.8" width="300.0" height="225.0"/><rect class="room" x="38.0" y="180.8" width="80.8" height="95.8"/><circle class="thin" cx="75.0" cy="232.0" r="14.0"/><rect class="pv" x="189.1" y="111.7" width="28.4" height="58.2"/><rect class="pv" x="218.1" y="111.7" width="28.4" height="58.2"/><rect class="pv" x="247.1" y="111.7" width="28.4" height="58.2"/><rect class="pv" x="276.1" y="111.7" width="28.4" height="58.2"/><rect class="pv" x="305.0" y="111.7" width="28.4" height="58.2"/><rect class="pv" x="189.1" y="53.1" width="28.4" height="58.2"/><rect class="pv" x="218.1" y="53.1" width="28.4" height="58.2"/><rect class="pv" x="247.1" y="53.1" width="28.4" height="58.2"/><rect class="pv" x="276.1" y="53.1" width="28.4" height="58.2"/><rect class="pv" x="305.0" y="53.1" width="28.4" height="58.2"/><path class="dimn" d="M43.8 298.5H343.8M43.8 294.5v8M343.8 294.5v8"/><text x="193.8" y="314.5" text-anchor="middle">12,000</text><path class="dimn" d="M371.5 45.8V270.8M367.5 45.8h8M367.5 270.8h8"/><text x="385.5" y="158.2" text-anchor="middle" transform="rotate(90 385.5 158.2)">9,000</text><path class="dimn" d="M18 62V30M18 30l-5 9M18 30l5 9"/><text x="18" y="24" text-anchor="middle">N</text></svg></div>
+                  <p>Roof <b>12,000 × 9,000 mm</b>, inside the parapet.</p>
+                  <span class="pg-no">Top view</span>
+                </div>
+                <div class="pg pgF" data-rise>
+                  <div class="pg-top"><svg class="lg" viewBox="0 0 323.1 204" aria-hidden="true"><use href="#s7"/></svg><span>Solar design</span></div>
+                  <div class="pg-pic"><img src="img/roof-1200-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"></div>
+                  <div class="pg-tiles">
+                    <div><small>System size</small><b>6.25 kW</b></div>
+                    <div><small>Panels</small><b>10 × 625 W</b></div>
+                    <div><small>Facing</small><b>South</b></div>
+                    <div><small>Shade, 9 to 3</small><b>None</b></div>
+                  </div>
+                  <span class="pg-no">Design summary</span>
+                </div>
+              </div>
+            </div>
           </figure>
         </div>
       </article>
@@ -1196,7 +1249,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
         <a href="#book" data-go>Contact</a>
       </nav>
     </div>
-    <p class="ft-fine">Subsidy: ₹78,000 from the centre and ₹30,000 from UP on home plants of 3&nbsp;kW and above, as per eligibility. 2× stronger: pull-out load of a 12&nbsp;mm Fischer chemical anchor against a 12&nbsp;mm Fischer wedge anchor in the same concrete, from Fischer’s load tables. Rust: up to 5 times better than <span class="nb">Pre-GI</span>, as stated by JSW for Magsure. No.&nbsp;1 inverter: solar inverter shipments in 2025, S&amp;P Global. Pictures of the plant are 3D renders. © 2026 ST Green Energy</p>
+    <p class="ft-fine">Subsidy: ₹78,000 from the centre and ₹30,000 from UP on home plants of 3&nbsp;kW and above, as per eligibility. 2× stronger: pull-out load of a 12&nbsp;mm Fischer chemical anchor against a 12&nbsp;mm Fischer wedge anchor in the same concrete, from Fischer’s load tables. Rust: up to 5 times better than <span class="nb">Pre-GI</span>, as stated by JSW for Magsure. No.&nbsp;1 inverter: solar inverter shipments in 2025, S&amp;P Global. 3D designs are made after the order. Pictures of the plant are 3D renders. © 2026 ST Green Energy</p>
   </div>
 </footer>
 
@@ -1256,7 +1309,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
 
   /* ---------------- labels on the pictures ---------------- */
   // Every point is a share of its picture's width and height, taken from the 3D scene by the camera that made the picture.
-  var FIG = {"panels":[{"lines":[[0.8,0.3,0.865,0.0]],"at":[0.985,-0.075],"s":"bl","t":"600 W+","u":"30-year output warranty"}],"structure":[{"lines":[[0.768,0.261,0.865,0.0]],"at":[0.985,-0.075],"s":"bl","t":"JSW Magsure","u":"25-year design warranty"}],"anchor":[{"lines":[[0.367,0.785,0.43,0.9],[0.633,0.785,0.57,0.9]],"at":[0.5,0.955],"s":"","t":"Fischer chemical","u":"Leak-proof seal"}],"wire":[{"lines":[[0.2725,0.8543,0.47,0.905]],"at":[0.46,0.905],"s":"r","t":"4 sq mm minimum"}],"roof":[{"lines":[[0.1386,0.179,0.1586,0.079]],"at":[0.1586,0.079],"s":"t","t":"Tank"},{"lines":[[0.2947,0.3308,0.2747,0.6608]],"at":[0.2747,0.6608],"s":"b","t":"Stair room"},{"lines":[[0.3169,0.1235,0.4869,0.0935]],"at":[0.4869,0.0935],"s":"r","t":"House next door"}],"sunmap":[{"lines":[[0.698,0.4799,0.698,0.2299]],"at":[0.698,0.2299],"s":"t","t":"The sunniest spot","poly":[[0.4755,0.4692],[0.7611,0.6489],[0.9247,0.4909],[0.6489,0.3484]]}]};
+  var FIG = {"panels":[{"lines":[[0.8,0.3,0.865,0.0]],"at":[0.985,-0.075],"s":"bl","t":"600 W+","u":"30-year output warranty"}],"structure":[{"lines":[[0.768,0.261,0.865,0.0]],"at":[0.985,-0.075],"s":"bl","t":"JSW Magsure ZAM","u":"25-year design warranty"}],"anchor":[{"lines":[[0.367,0.785,0.43,0.9],[0.633,0.785,0.57,0.9]],"at":[0.5,0.955],"s":"","t":"Fischer chemical","u":"Leak-proof seal"}],"wire":[{"lines":[[0.2725,0.8543,0.47,0.905]],"at":[0.46,0.905],"s":"r","t":"4 sq mm minimum"}]};
   function pc(v) { return (v * 100).toFixed(2) + '%'; }
   function drawFig(box) {
     var items = FIG[box.getAttribute('data-fig')]; if (!items) return 0;
@@ -1878,9 +1931,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
         return { el: ch, steady: ch.hasAttribute('data-steady'), copy: ch.querySelector('.ch-copy'), words: list(ch, '.ch-copy > *'),
           shots: list(ch, '.shot').map(function (s) {
             var b = s.querySelector('.shot-box'), z = (s.getAttribute('data-zoom') || '').split(' ').map(Number);
-            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), say: list(b, '.say > *'),
+            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), rise: list(b, '[data-rise]'), say: list(b, '.say > *'),
               film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
-              ar: +b.getAttribute('data-ar'), bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0 };
+              ar: +b.getAttribute('data-ar'), arS: +b.getAttribute('data-ar-s') || 0, bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0, ar0: b.style.getPropertyValue('--ar') };
           }) };
       }) };
   });
@@ -1889,7 +1942,8 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     if (swap) { S.root.style.removeProperty('--cph'); S.chs.forEach(function (c) { most = Math.max(most, c.copy.offsetHeight); }); S.root.style.setProperty('--cph', most + 'px'); }
     S.chs.forEach(function (c) {
       c.shots.forEach(function (s) {
-        var w = s.el.clientWidth, h = s.el.clientHeight, ar = s.ar, bw, bh;
+        var w = s.el.clientWidth, h = s.el.clientHeight, ar = (swap && s.arS) || s.ar, bw, bh;
+        if (s.arS) s.box.style.setProperty('--ar', ar);
         if (s.film) {                             // the film takes the whole stage, between tall and nearly square
           bw = Math.floor(Math.min(w, h * (swap ? 1.12 : h < 420 ? 0.88 : 1))); bh = Math.floor(Math.min(h, bw / s.ar));
           s.el.classList.toggle('is-inset', bw < w - 1);      // not as wide as its place: its sides melt too
@@ -1932,6 +1986,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       var t0 = t;
       c.shots.forEach(function (s) {
         gsap.set(s.box, vars(s.n, 0));
+        if (s.rise.length) gsap.set(s.rise, { autoAlpha: 0, y: REDUCE ? 0 : 46 });
         if (s.say.length) gsap.set(s.say, { autoAlpha: 0, y: 16 });
         if (s.lift) gsap.set(s.lift, { autoAlpha: 0 });
         s.frames.forEach(function (f, i) { if (i) gsap.set(f, { autoAlpha: 0 }); });
@@ -1977,6 +2032,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
           if (s.clock) tl.to(day, { v: 1, duration: span, ease: 'none', onUpdate: tick }, t + 0.1);
           t += span + 0.1;
         }
+        if (s.rise.length) { tl.to(s.rise, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.14 }, t + 0.05); t += 0.4; }
         if (s.say.length) { tl.to(s.say, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.1 }, t + 0.02); t += 0.35; }
         for (var i = 0; i < s.n; i++) { var o = {}; o['--a' + i] = 1; o.duration = 0.42; tl.to(s.box, o, t + 0.05 + i * 0.16); }
         if (!si) rests.push(s.frames.length > 1 ? marks[ci] + 1 : t + 0.5);      // where a link to this part stops: its first picture, label drawn
@@ -2014,7 +2070,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       window.removeEventListener('resize', onResize);
       root.classList.remove('is-live', 'is-swap'); root.style.removeProperty('--len'); root.style.removeProperty('--cph'); S.go = null;
       S.rail.forEach(function (li) { li.classList.remove('on'); });
-      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.clock) setClock(s.clock, 0.5); }); });
+      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
     };
   }
   // the words stand beside the picture on wide screens and on low ones (a phone held sideways), and under it everywhere else

@@ -18,9 +18,9 @@
         return { el: ch, steady: ch.hasAttribute('data-steady'), copy: ch.querySelector('.ch-copy'), words: list(ch, '.ch-copy > *'),
           shots: list(ch, '.shot').map(function (s) {
             var b = s.querySelector('.shot-box'), z = (s.getAttribute('data-zoom') || '').split(' ').map(Number);
-            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), say: list(b, '.say > *'),
+            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), rise: list(b, '[data-rise]'), say: list(b, '.say > *'),
               film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
-              ar: +b.getAttribute('data-ar'), bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0 };
+              ar: +b.getAttribute('data-ar'), arS: +b.getAttribute('data-ar-s') || 0, bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0, ar0: b.style.getPropertyValue('--ar') };
           }) };
       }) };
   });
@@ -29,7 +29,8 @@
     if (swap) { S.root.style.removeProperty('--cph'); S.chs.forEach(function (c) { most = Math.max(most, c.copy.offsetHeight); }); S.root.style.setProperty('--cph', most + 'px'); }
     S.chs.forEach(function (c) {
       c.shots.forEach(function (s) {
-        var w = s.el.clientWidth, h = s.el.clientHeight, ar = s.ar, bw, bh;
+        var w = s.el.clientWidth, h = s.el.clientHeight, ar = (swap && s.arS) || s.ar, bw, bh;
+        if (s.arS) s.box.style.setProperty('--ar', ar);
         if (s.film) {                             // the film takes the whole stage, between tall and nearly square
           bw = Math.floor(Math.min(w, h * (swap ? 1.12 : h < 420 ? 0.88 : 1))); bh = Math.floor(Math.min(h, bw / s.ar));
           s.el.classList.toggle('is-inset', bw < w - 1);      // not as wide as its place: its sides melt too
@@ -72,6 +73,7 @@
       var t0 = t;
       c.shots.forEach(function (s) {
         gsap.set(s.box, vars(s.n, 0));
+        if (s.rise.length) gsap.set(s.rise, { autoAlpha: 0, y: REDUCE ? 0 : 46 });
         if (s.say.length) gsap.set(s.say, { autoAlpha: 0, y: 16 });
         if (s.lift) gsap.set(s.lift, { autoAlpha: 0 });
         s.frames.forEach(function (f, i) { if (i) gsap.set(f, { autoAlpha: 0 }); });
@@ -117,6 +119,7 @@
           if (s.clock) tl.to(day, { v: 1, duration: span, ease: 'none', onUpdate: tick }, t + 0.1);
           t += span + 0.1;
         }
+        if (s.rise.length) { tl.to(s.rise, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.14 }, t + 0.05); t += 0.4; }
         if (s.say.length) { tl.to(s.say, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.1 }, t + 0.02); t += 0.35; }
         for (var i = 0; i < s.n; i++) { var o = {}; o['--a' + i] = 1; o.duration = 0.42; tl.to(s.box, o, t + 0.05 + i * 0.16); }
         if (!si) rests.push(s.frames.length > 1 ? marks[ci] + 1 : t + 0.5);      // where a link to this part stops: its first picture, label drawn
@@ -154,7 +157,7 @@
       window.removeEventListener('resize', onResize);
       root.classList.remove('is-live', 'is-swap'); root.style.removeProperty('--len'); root.style.removeProperty('--cph'); S.go = null;
       S.rail.forEach(function (li) { li.classList.remove('on'); });
-      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.clock) setClock(s.clock, 0.5); }); });
+      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
     };
   }
   // the words stand beside the picture on wide screens and on low ones (a phone held sideways), and under it everywhere else

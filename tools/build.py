@@ -46,10 +46,30 @@ def fill(t, more=None):
     return t.rstrip()
 
 
-# ---- 3D design: the frames of 21 December
+# ---- 3D design: the frames of 21 December, and the plan of the sample roof drawn from the sizes of its 3D model
 TIMES = ['0900', '0930', '1000', '1030', '1100', '1130', '1200', '1230', '1300', '1330', '1400', '1430', '1500']
 frames = '\n'.join('                <img class="fr%s" src="img/sun-%s.webp" width="1000" height="750" alt="%s" loading="lazy" decoding="async">' % (
     ' rest' if t == '1200' else '', t, 'The roof with its panels on 21 December, shadows moving from morning to afternoon' if t == '0900' else '') for t in TIMES)
+
+
+def plan_svg(G):
+    k = 1 / 40.0; LX, LY, PT = G['LX'], G['LY'], G['PT']
+    X = lambda x: round(38 + (x + LX + PT) * k, 1); Y = lambda y: round(40 + (LY + PT - y) * k, 1)
+    def rect(cls, x0, y0, x1, y1): return '<rect class="%s" x="%s" y="%s" width="%s" height="%s"/>' % (cls, X(x0), Y(y1), round((x1 - x0) * k, 1), round((y1 - y0) * k, 1))
+    o = ['<svg class="plan" viewBox="0 0 400 330" role="img" aria-label="Plan of the sample roof with ten panels in its north-east part">']
+    o.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#D6D1C2"/>' % (X(-LX - PT), Y(LY + PT), round(2 * (LX + PT) * k, 1), round(2 * (LY + PT) * k, 1)))
+    o.append('<rect x="%s" y="%s" width="%s" height="%s" fill="#F7F4EC"/>' % (X(-LX), Y(LY), round(2 * LX * k, 1), round(2 * LY * k, 1)))
+    o.append(rect('wall', -LX - PT, -LY - PT, LX + PT, LY + PT)); o.append(rect('thin', -LX, -LY, LX, LY))
+    o.append(rect('room', -LX - PT, -LY - PT, -LX + G['MW'], -LY + G['MD']))
+    o.append('<circle class="thin" cx="%s" cy="%s" r="%s"/>' % (X(G['tank'][0]), Y(G['tank'][1]), round(G['tank'][2] * k, 1)))
+    for r in G['panels']: o.append(rect('pv', r[0], r[1], r[2], r[3]))
+    yb = Y(-LY - PT) + 22; xr = X(LX + PT) + 22
+    o.append('<path class="dimn" d="M%s %sH%sM%s %sv8M%s %sv8"/>' % (X(-LX), yb, X(LX), X(-LX), yb - 4, X(LX), yb - 4))
+    o.append('<text x="%s" y="%s" text-anchor="middle">12,000</text>' % (X(0), yb + 16))
+    o.append('<path class="dimn" d="M%s %sV%sM%s %sh8M%s %sh8"/>' % (xr, Y(LY), Y(-LY), xr - 4, Y(LY), xr - 4, Y(-LY)))
+    o.append('<text x="%s" y="%s" text-anchor="middle" transform="rotate(90 %s %s)">9,000</text>' % (xr + 14, Y(0), xr + 14, Y(0)))
+    o.append('<path class="dimn" d="M18 62V30M18 30l-5 9M18 30l5 9"/><text x="18" y="24" text-anchor="middle">N</text></svg>')
+    return ''.join(o)
 
 
 # ---- our work: one card a client. A picture is a sample until the site photo replaces it: put the photo in img/, name it here
@@ -69,7 +89,7 @@ faq = '\n'.join('      <details class="qa" name="qa"><summary>%s<i aria-hidden="
 
 parts = [
     fill(read('top.html'), {'LOGO_SYMBOL': sym}),
-    fill(read('app.html'), {'FRAMES': frames}),
+    fill(read('app.html'), {'FRAMES': frames, 'PLAN_SVG': plan_svg(data('plan'))}),
     fill(read('calc.html')),
     fill(read('work.html'), {'CARDS': '\n'.join(card(i, *c) for i, c in enumerate(CLIENTS)), 'RAIL': '\n'.join('        <li><i><b></b></i></li>' for _ in CLIENTS), 'COUNT': '%02d' % N, 'N': str(N)}),
     fill(read('faq.html'), {'FAQ': faq}),
@@ -145,6 +165,6 @@ refs = set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + bo
 have = {os.path.relpath(os.path.join(d, f), PUB) for d, _, fs in os.walk(PUB) for f in fs} - {'index.html', '_headers', 'robots.txt', 'sitemap.xml'}
 print('files missing:', sorted(refs - have), '| not used:', sorted(have - refs))
 words = re.sub(r'<(script|style)[\s\S]*?</\1>', ' ', body); words = re.sub(r'<[^>]+>', ' ', words)
-for bad in ('ZAM', 'in writing', 'ordinary GI', 'hot dip', '10 years product', 'first wash', '—', '–', 'lorem'):
+for bad in ('in writing', 'ordinary GI', 'hot dip', '10 years product', 'first wash', '—', '–', 'lorem'):
     if bad.lower() in (words + js).lower(): print('!! found on the page:', bad)
 print('index.html %.1f KB (styles %.1f KB, script %.1f KB), %d files used' % (len(page.encode()) / 1024, len(css.encode()) / 1024, len(js.encode()) / 1024, len(refs)))
