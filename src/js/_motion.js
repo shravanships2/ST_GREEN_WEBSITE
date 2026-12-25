@@ -147,7 +147,7 @@
         if (!si) rests.push(t + 0.5);             // where a link to this part stops: its first picture, label drawn
         t += (0.9 + (s.n ? 0.25 : 0) + (c.shots.length === 1 ? 0.35 : 0) + (s.live === 'wire' || s.live === 'inverter' ? 0.35 : 0)) * REST;
         if (s.sname) { ready(s.sname, came, t); if (s.sname === 'build') ready('spin', came, t); }
-        if (s.live && !REDUCE) zones.push({ a: came - 0.3, b: t + 0.3, on: ALIVE[s.live] });
+        if (s.live && !REDUCE) zones.push({ a: came - 0.3, b: ci === S.chs.length - 1 ? 1e6 : t + 0.3, on: ALIVE[s.live] });      // the last picture stays alive while the page moves on
       });
       var bar = S.rail[ci] && S.rail[ci].querySelector('b');
       if (bar) { gsap.set(bar, { scaleX: 0 }); tl.to(bar, { scaleX: 1, duration: t - t0, ease: 'none' }, t0); }

@@ -291,8 +291,8 @@ html[lang^="hi"] .is-en{display:none}
   .ph3-copy > .bt-link{order:9;margin-top:20px}
   .pz{order:3;width:100%;margin-top:10px;--pw:clamp(176px,min(56vw,calc((100svh - 330px) / 2.06)),260px);height:calc(var(--u) * 226);perspective:1100px}
   .ph3-steps{order:4;position:relative;z-index:4;display:grid;margin:8px 0 0;max-width:none;text-align:center}
-  .ph3-steps li,.ph3-steps li:last-child{grid-area:1/1;border:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-  .ph3-steps li.on{opacity:1;visibility:visible}
+  .ph3-steps li,.ph3-steps li:last-child{grid-area:1/1;border:0;opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
+  .ph3-steps li.on,.ph3-steps li.on:last-child{opacity:1;visibility:visible;transition:opacity .34s .16s,visibility 0s .16s}
   .ph3-steps button{padding:0;text-align:center}
   .ph3-steps b{font-size:clamp(20px,5.6vw,25px)}
   .ph3-steps span{max-height:none;opacity:1;margin-top:5px}

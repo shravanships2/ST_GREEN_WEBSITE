@@ -1197,8 +1197,8 @@ html[lang^="hi"] .is-en{display:none}
   .ph3-copy > .bt-link{order:9;margin-top:20px}
   .pz{order:3;width:100%;margin-top:10px;--pw:clamp(176px,min(56vw,calc((100svh - 330px) / 2.06)),260px);height:calc(var(--u) * 226);perspective:1100px}
   .ph3-steps{order:4;position:relative;z-index:4;display:grid;margin:8px 0 0;max-width:none;text-align:center}
-  .ph3-steps li,.ph3-steps li:last-child{grid-area:1/1;border:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-  .ph3-steps li.on{opacity:1;visibility:visible}
+  .ph3-steps li,.ph3-steps li:last-child{grid-area:1/1;border:0;opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
+  .ph3-steps li.on,.ph3-steps li.on:last-child{opacity:1;visibility:visible;transition:opacity .34s .16s,visibility 0s .16s}
   .ph3-steps button{padding:0;text-align:center}
   .ph3-steps b{font-size:clamp(20px,5.6vw,25px)}
   .ph3-steps span{max-height:none;opacity:1;margin-top:5px}
@@ -3272,7 +3272,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img, #tour img, #
         if (!si) rests.push(t + 0.5);             // where a link to this part stops: its first picture, label drawn
         t += (0.9 + (s.n ? 0.25 : 0) + (c.shots.length === 1 ? 0.35 : 0) + (s.live === 'wire' || s.live === 'inverter' ? 0.35 : 0)) * REST;
         if (s.sname) { ready(s.sname, came, t); if (s.sname === 'build') ready('spin', came, t); }
-        if (s.live && !REDUCE) zones.push({ a: came - 0.3, b: t + 0.3, on: ALIVE[s.live] });
+        if (s.live && !REDUCE) zones.push({ a: came - 0.3, b: ci === S.chs.length - 1 ? 1e6 : t + 0.3, on: ALIVE[s.live] });      // the last picture stays alive while the page moves on
       });
       var bar = S.rail[ci] && S.rail[ci].querySelector('b');
       if (bar) { gsap.set(bar, { scaleX: 0 }); tl.to(bar, { scaleX: 1, duration: t - t0, ease: 'none' }, t0); }
