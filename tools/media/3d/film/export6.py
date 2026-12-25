@@ -6,7 +6,7 @@ from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
 os.chdir('/home/claude/work/render/z6'); sys.path.insert(0, '.')
 import tone
-PUB = '/home/claude/st_green_website/public/img/'; DATA = '/home/claude/st_green_website/src/data/film.json'; OUT = PUB + 'pillar/'
+PUB = '/home/claude/st_green_website/public/img/'; DATA = '/home/claude/st_green_website/src/data/film.json'; OUT = '/home/claude/st_green_website/src/reels/film/'; PIC = PUB + 'pillar/'
 SHY = np.array([2, 1, 0], np.uint8)
 def sharp(f, k): return cv2.addWeighted(f, 1 + k, cv2.GaussianBlur(f, (0, 0), 1.0), -k, 0)
 def rgba(c, a): return Image.fromarray(np.dstack([np.clip(c[..., ::-1] + 0.5, 0, 255), np.clip(a * 255 + 0.5, 0, 255)]).astype(np.uint8), 'RGBA')
@@ -29,7 +29,7 @@ if what == 'guest':
     al = m + (1 - m) * sh; col = (obj * m[..., None] + dark * ((1 - m) * sh)[..., None]) / np.maximum(al, 1e-3)[..., None]
     ys, xs = np.where(al > 0.012); y0, y1, x0, x1 = ys.min(), ys.max() + 1, max(xs.min() - 1, 0), xs.max() + 2
     k = 760 / W0; w, h = int(round((x1 - x0) * k)), int(round((y1 - y0) * k)); aa = cv2.resize(al[y0:y1, x0:x1], (w, h), interpolation=cv2.INTER_AREA); cc = cv2.resize((col * al[..., None])[y0:y1, x0:x1].astype(np.float32), (w, h), interpolation=cv2.INTER_AREA) / np.maximum(aa, 1e-3)[..., None]
-    os.makedirs(OUT, exist_ok=True); rgba(cc, aa).save(OUT + 'pre-gi.webp', 'WEBP', quality=84, method=6, alpha_quality=90); json.dump([round(v / W0, 5) for v in (x0, y0, x1 - x0, y1 - y0)], open('guest.json', 'w')); print('pre-gi.webp', (w, h), os.path.getsize(OUT + 'pre-gi.webp'), open('guest.json').read())
+    os.makedirs(OUT, exist_ok=True); os.makedirs(PIC, exist_ok=True); rgba(cc, aa).save(PIC + 'pre-gi.webp', 'WEBP', quality=84, method=6, alpha_quality=90); json.dump([round(v / W0, 5) for v in (x0, y0, x1 - x0, y1 - y0)], open('guest.json', 'w')); print('pre-gi.webp', (w, h), os.path.getsize(OUT + 'pre-gi.webp'), open('guest.json').read())
     t = B.copy(); t = t * (1 - al[..., None]) + col * al[..., None]; cv2.imwrite('/tmp/guest.jpg', np.hstack([A, t, 128 + 4 * (t - A)]).clip(0, 255).astype(np.uint8), [1, 88])
 if what == 'fly':
     n = int(sys.argv[2]); os.makedirs('ff', exist_ok=True)
@@ -44,3 +44,4 @@ if what == 'join':
     with ThreadPoolExecutor(2) as ex: s = list(ex.map(one, enumerate(src)))
     json.dump({'w': 760, 'h': 880, 'fly': n, 'eye': [0.71438, 0.64714], 'names': [0.215, 0.695, 1.0333], 'guest': json.load(open('guest.json')), 'from': 0.62, 'cam': cams + M['cam'], 't': [-1] * n + M['t'], 'cut': [[a + n, b + n] for a, b in M['cut']]}, open(DATA, 'w'), separators=(',', ':'))
     print(len(s), 'pictures', sum(s), 'bytes; flight', sum(s[:n]), 'largest', max(s))
+import shutil; shutil.copy(OUT + '000.webp', PIC + '000.webp')      # the film's opening picture is also fetched on its own, ahead of the rest

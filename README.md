@@ -3,7 +3,7 @@
 The website of ST Green Energy, rooftop solar in Agra and Mathura: https://stgreenenergy.in
 
 - `public/` is the website itself. Only this folder goes on the web.
-- `src/` holds the page in parts: one file per section, the scripts in `src/js/`, small data in `src/data/`. `src/lib/` holds the scroll scripts (GSAP,
+- `src/` holds the page in parts: one file per section, the scripts in `src/js/`, small data in `src/data/`, the moving pictures in `src/reels/`. `src/lib/` holds the scroll scripts (GSAP,
   ScrollTrigger, Lenis). The build puts them inside the page, so the scroll story never waits for a file.
 - `tools/` holds the script that puts the parts together, and what the pictures were made with.
 
@@ -57,24 +57,26 @@ Production branch `main`, no framework, build command empty, build output direct
 
 ## The film of the two steels
 
-`public/img/pillar/` holds the pictures that the scroll plays: the camera flies from the structure to its front pillar (54 pictures), the
-Pre-GI pillar slides in beside it (`pre-gi.webp`), then the weather of some years (133 pictures). Where the camera stood in each one is in
+`src/reels/film/` holds the pictures that the scroll plays: the camera flies from the structure to its front pillar (54 pictures), the
+Pre-GI pillar slides in beside it (`public/img/pillar/pre-gi.webp`), then the weather of some years (133 pictures). Where the camera stood in each one is in
 `src/data/film.json`. It starts exactly on the picture before it, `kw3b-bare`, which comes from the same 3D scene: change one and the other
 has to be made again. The scripts are in `tools/media/3d/film/`: `one.py` is the scene, `render.sh` the order, `film6.py` mixes the weather,
 `export6.py` writes what the page needs. `node tools/tests/film.cjs 1440 900 d 0.1 0.6 16` shows the shot picture by picture.
 
 The rain, the drops, the lightning and the moving clouds are not in the pictures: the page draws them (`src/js/_rain.js`, `src/js/_film.js`), so
-they go on while the visitor rests. The clouds are 24 pictures each for the three places where the scroll rests (`public/img/sky/`).
+they go on while the visitor rests. The clouds are 24 pictures each for the three places where the scroll rests (`src/reels/sky1` to `sky3`).
 
 ## The other moving pictures
 
 | What | Pictures | Made by |
 |---|---|---|
-| Anchoring: drill, fill, bolt, done (64) | `public/img/anchor/` | `tools/media/3d/anchor7.py`, `export_anc.py` |
-| The roof going up (44), turning (60), its day (13) | `public/img/roof/` | `tools/media/3d/roof7.py`, `export_roof.py` |
+| Anchoring: drill, fill, bolt, done (64) | `src/reels/anchor/` | `tools/media/3d/anchor7.py`, `export_anc.py` |
+| The roof going up (44), turning (60), its day (13) | `src/reels/build/`, `spin/`, `day/` | `tools/media/3d/roof7.py`, `export_roof.py` |
 | The two steels of the steel test | `public/img/steel-*.webp`, `rust.webp` | `tools/media/3d/plate7.py`, `rusttile.py` |
 
-`src/js/_strip.js` plays them, `src/js/_roof.js` lets the finished roof be turned by hand, `src/js/_alive.js` draws the current in the wires, the
+**One file per reel.** The build packs every folder of `src/reels/` into one file in `public/reels/`, a few pictures over the whole length first,
+so a phone makes 47 requests for the whole page instead of 480 and can show a film while it is still arriving. The file name changes with its
+content. `src/js/_reel.js` reads them, `src/js/_strip.js` plays them, `src/js/_roof.js` lets the finished roof be turned by hand, `src/js/_alive.js` draws the current in the wires, the
 inverter's display and the light over the panels, `src/js/_play.js` is the Play button (a link that ends in
 `?play` starts the story on its own and loops it, for a screen in the office). `tools/media/3d/jobs/` holds the exact commands.
 

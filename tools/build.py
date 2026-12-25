@@ -1,6 +1,6 @@
 """Puts the website together: python3 tools/build.py  ->  public/index.html
 Every section is a file in src/, every script block a file in src/js/, the styles are src/base.css and src/new.css."""
-import html as H, json, os, re, sys
+import glob, hashlib, html as H, json, os, re, struct, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import labels
@@ -47,8 +47,35 @@ def fill(t, more=None):
     return t.rstrip()
 
 
-# ---- how many pictures each strip has (the anchoring, the roof going up, the roof turning; the day has thirteen)
-STRIPS = {'N_ANCHOR': 64, 'N_BUILD': 44, 'N_SPIN': 60}
+# ---- reels: the pictures of src/reels/<name>/ go into one file each, a few over the whole length first, then the ones between them
+def order(name, n):
+    """the pictures in the order they are packed, and how many of them are enough for a slow line"""
+    out = []
+    def add(a, b, s): out.extend(i for i in range(a, b, s) if i not in out)
+    if name == 'film':                            # its opening flight before the rest
+        F = film['fly']; add(F - 1, F + 1, 1); add(n - 1, n, 1); add(0, n, 16); add(0, F, 4); add(0, n, 8); add(0, F, 2); add(0, n, 4); slow = len(out); add(0, F, 1); add(0, n, 2)
+    else:
+        if name == 'day': add(6, 7, 1)            # the day opens at noon
+        add(0, 1, 1)
+        if name not in ('spin', 'sky1', 'sky2', 'sky3'): add(n - 1, n, 1)      # those go round: their last picture is followed by the first
+        add(0, n, 16); add(0, n, 8); add(0, n, 4); slow = len(out); add(0, n, 2)
+    add(0, n, 1); return out, slow
+
+
+def pack(name):
+    d = os.path.join(SRC, 'reels', name); fs = sorted(os.listdir(d)); pics = [open(os.path.join(d, f), 'rb').read() for f in fs]; seq, slow = order(name, len(pics))
+    blob = b'REEL' + struct.pack('<HHI', len(pics), slow, sum(map(len, pics))) + b''.join(struct.pack('<HI', i, len(pics[i])) for i in seq) + b''.join(pics[i] for i in seq)
+    f = 'reels/%s-%s.bin' % (name, hashlib.sha1(blob).hexdigest()[:8]); out = os.path.join(PUB, f)
+    if not os.path.exists(out):
+        for old in glob.glob(os.path.join(PUB, 'reels', name + '-*.bin')): os.remove(old)
+        open(out, 'wb').write(blob)
+    return [f, len(pics)]
+
+
+film = data('film')
+os.makedirs(os.path.join(PUB, 'reels'), exist_ok=True)
+PACKS = {n: pack(n) for n in ('film', 'sky1', 'sky2', 'sky3', 'anchor', 'build', 'spin', 'day')}
+assert PACKS['film'][1] == len(film['cam']) and all(PACKS['sky%d' % (i + 1)][1] == l[1] for i, l in enumerate(film['loops']))
 
 
 # ---- 3D design: the plan of the sample roof, drawn from the sizes of its 3D model
@@ -102,10 +129,9 @@ body = '\n\n'.join(parts)
 # ---- script: the blocks of src/js/, in page order
 ORDER = ['head', 'lang', 'fig', 'reel', 'rain', 'film', 'strip', 'roof', 'scratch', 'alive', 'form', 'popup', 'calc', 'hours', 'gallery', 'chrome', 'safe', 'hot', 'start', 'smooth', 'motion', 'play', 'enter', 'tail']
 js = ''.join(read('js', '_%s.js' % n) for n in ORDER).rstrip('\n') + '\n})();'
-film, hindi = data('film'), data('hi')
-assert js.count('{{FIG}}') == 1 and js.count('{{FILM}}') == 1 and js.count('{{HI}}') == 1
-js = js.replace('{{HI}}', json.dumps(hindi, ensure_ascii=False, separators=(',', ':'))).replace('{{FIG}}', labels.js(labels.build())).replace('{{FILM}}', json.dumps(film, separators=(',', ':')))
-for k, v in STRIPS.items(): js = js.replace('{{%s}}' % k, str(v))
+hindi = data('hi')
+assert js.count('{{FIG}}') == 1 and js.count('{{FILM}}') == 1 and js.count('{{HI}}') == 1 and js.count('{{REELS}}') == 1
+js = js.replace('{{REELS}}', json.dumps(PACKS, separators=(',', ':'))).replace('{{HI}}', json.dumps(hindi, ensure_ascii=False, separators=(',', ':'))).replace('{{FIG}}', labels.js(labels.build())).replace('{{FILM}}', json.dumps(film, separators=(',', ':')))
 assert '{{' not in js, re.findall(r'\{\{\w+\}\}', js)
 
 # ---- what search engines and link previews read
@@ -188,9 +214,8 @@ open(os.path.join(PUB, 'st-green-energy.vcf'), 'w', encoding='utf-8', newline=''
 used = set(re.findall(r'[A-Za-z_][\w-]*', ' '.join(re.findall(r'class="([^"]*)"', body + js))))
 ruled = set(re.findall(r'\.([A-Za-z_][\w-]*)', re.sub(r'\{[^}]*\}', '{}', css))) | set(re.findall(r"['\" .]\.?([a-z][\w-]*)", js))
 print('classes in the markup with no style rule:', sorted(c for c in used if c not in ruled and not re.search(r"['\.]%s\b" % re.escape(c), js)))
-refs = {'st-green-energy.vcf', 'terms.html', 'privacy.html', '404.html'} | set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + body + js)) | {'img/pillar/%03d.webp' % i for i in range(len(film['cam']))} | {'img/pillar/pre-gi.webp'}
-refs |= {'img/sky/%d%02d.webp' % (i + 1, j) for i, l in enumerate(film['loops']) for j in range(l[1])} | {'img/sky/%d-mask.webp' % (i + 1) for i in range(len(film['loops']))}
-refs |= {'img/anchor/%02d.webp' % i for i in range(STRIPS['N_ANCHOR'])} | {'img/anchor/slab.webp'} | {'img/roof/b%02d.webp' % i for i in range(STRIPS['N_BUILD'])} | {'img/roof/s%02d.webp' % i for i in range(STRIPS['N_SPIN'])} | {'img/roof/d%02d.webp' % i for i in range(13)}
+refs = {'st-green-energy.vcf', 'terms.html', 'privacy.html', '404.html'} | set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + body + js)) | {'img/pillar/pre-gi.webp', 'img/pillar/000.webp'}
+refs |= {'img/sky/%d-mask.webp' % (i + 1) for i in range(len(film['loops']))} | {v[0] for v in PACKS.values()}
 have = {os.path.relpath(os.path.join(d, f), PUB) for d, _, fs in os.walk(PUB) for f in fs} - {'index.html', '_headers', '_redirects', 'robots.txt', 'sitemap.xml'}
 print('files missing:', sorted(refs - have)[:12], '| not used:', sorted(have - refs)[:12])
 from html.parser import HTMLParser

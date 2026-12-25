@@ -1,11 +1,11 @@
 """The anchoring sequence for the page: one picture of the empty slab, and for every step only what differs from it.  python3 export_anc.py [n]"""
 import sys, os, glob, numpy as np, cv2
 from PIL import Image
-OUT = '/home/claude/st_green_website/public/img/anchor/'; os.makedirs(OUT, exist_ok=True); n = int(sys.argv[1]) if len(sys.argv) > 1 else 64
+SITE = '/home/claude/st_green_website/'; OUT = SITE + 'src/reels/anchor/'; os.makedirs(OUT, exist_ok=True); n = int(sys.argv[1]) if len(sys.argv) > 1 else 64
 rd = lambda p: np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)
 B = rd('anc/-02.png'); ba = B[..., 3]; tot = 0; big = 0
 def save(rgb, a, o, q): Image.fromarray(np.dstack([np.clip(rgb + 0.5, 0, 255), np.clip(a + 0.5, 0, 255)]).astype(np.uint8), 'RGBA').save(o, 'WEBP', quality=q, method=6, alpha_quality=80); return os.path.getsize(o)
-print('slab', save(B[..., :3], ba, OUT + 'slab.webp', 70))
+print('slab', save(B[..., :3], ba, SITE + 'public/img/anchor/slab.webp', 70))
 for f in glob.glob(OUT + '[0-9]*.webp'): os.remove(f)
 for i in range(n):
     p = 'anc/%03d.png' % i

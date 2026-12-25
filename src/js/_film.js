@@ -9,17 +9,10 @@
     var M = {{FILM}}, N = M.cam.length, F = M.fly, K = M.h / M.w, DIR = 'img/pillar/', pos = 0, queued = 0, W = 0, H = 0;
     var tags = Array.prototype.slice.call(box.querySelectorAll('.fl-n')), tagW = [[0, 0], [0, 0]], boxW = 0, boxH = 0;      // the two names, their size, and the box they stand in
     var guest = null, come = 0, still = { b: 0, y: 0 }, resting = 0, seen = false;      // the second pillar and how far it has come; the picture on the page that the film starts from
-    var reel = Reel(function (i) { return DIR + pad(i, 3) + '.webp'; }, N, { home: 'story', part: 'film', near: 9, keep: 16, order: order, got: again, fail: function () { box.classList.add('is-still'); } }), pic = reel.pic;
-    function order(slow) {                        // the flight before the rest
-      var out = [], had = {};
-      function add(a, b, s) { for (var i = a; i < b; i += s) if (!had[i]) { had[i] = 1; out.push(i); } }
-      add(F - 1, F + 1, 1); add(N - 1, N, 1); add(0, N, 16); add(0, F, 4); add(0, N, 8); add(0, F, 2); add(0, N, 4);
-      if (!slow) { add(0, F, 1); add(0, N, 2); add(0, N, 1); }
-      return out;
-    }
+    var reel = Reel('film', { home: 'story', part: 'film', near: 9, keep: 16, got: again, fail: function () { box.classList.add('is-still'); } }), pic = reel.pic;
     function first() {                            // its opening picture and the second pillar come early, so the place is never empty
       if (guest) return;
-      reel.one(0); guest = new Image(); guest.decoding = 'async'; guest.onload = function () { guest.ok = true; again(pos); }; guest.src = DIR + 'pre-gi.webp';
+      reel.one(0, DIR + '000.webp'); guest = new Image(); guest.decoding = 'async'; guest.onload = function () { guest.ok = true; again(pos); }; guest.src = DIR + 'pre-gi.webp';
     }
     function load() { first(); reel.load(); }
     function again(i) { if (W && Math.abs(i - pos) < 17 && !queued) queued = requestAnimationFrame(function () { queued = 0; paint(); }); }
@@ -44,7 +37,7 @@
       }
       if (b !== a) {
         var k = p[2];
-        if (M.cut.some(function (c) { return i >= c[0] && i < c[1]; })) k = k < 0.5 ? 0 : 1;      // while the circles open and close: one picture at a time, or their rings show twice
+        if (M.cut.some(function (c) { return i >= c[0] && i < c[1]; }) || (!p[3] && pos >= M.ring[2][0] && pos <= M.ring[2][1])) k = k < 0.5 ? 0 : 1;      // while the circles open and close, or pictures are still missing: one at a time, or their rings show twice
         else if (b < F && p[3]) k = soft(0.28, 0.72, k);                                         // in flight each picture stands clear for a moment
         if (k > 0.02) put(g, pic[b], M.cam[b], Math.min(1, k));
       }
@@ -69,7 +62,7 @@
     function wet() { if (pos < F - 1) return 0; var i = Math.floor(pos) - F + 1, r = M.rain; return lerp(r[i] || 0, r[i + 1] || 0, pos % 1); }
     function skyAt(i) {                           // the clouds of resting place i: small pictures and the mask that keeps them behind the pillars
       if (skies[i]) return skies[i];
-      var s = skies[i] = { mask: new Image(), reel: Reel(function (j) { return 'img/sky/' + (i + 1) + pad(j, 2) + '.webp'; }, M.loops[i][1], { home: 'story', near: 30, keep: 1, round: true }) };
+      var s = skies[i] = { mask: new Image(), reel: Reel('sky' + (i + 1), { home: 'story', near: 30, keep: 1, round: true }) };
       s.mask.src = 'img/sky/' + (i + 1) + '-mask.webp'; s.reel.sleep(true, 'off'); s.reel.load(); return s;      // fetched on the way, unpacked when the page stands still
     }
     // the rain has a canvas of its own over the picture, a little coarser: it is redrawn all the time, and the picture under it only when the page moves
