@@ -37,6 +37,8 @@ its QR code point to `stgreenenergy.in/terms`. When the terms change, keep the o
 **Site photos.** Put the photo in `public/img/` (1200 x 900, WebP or JPG) and write its name beside the client in `CLIENTS` in
 `tools/build.py`. The "Sample image" tag goes away by itself.
 
+**A copy for a preview inside Claude:** `python3 tools/build.py --preview <folder>` (the same page, its reels as text files).
+
 **A new version of any picture gets a new file name.** Browsers keep pictures for a month.
 
 ## Bookings

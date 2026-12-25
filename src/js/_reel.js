@@ -50,6 +50,7 @@
       if (!window.fetch) return lost();
       fetch(PACKS[name][0]).then(function (r) {
         if (!r.ok) throw 0; var eat = unwrap(take);
+        /* preview */
         if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (b) { eat(new Uint8Array(b)); });
         var rd = r.body.getReader();
         return (function more() { return rd.read().then(function (x) { if (x.done) return; if (!eat(x.value)) { rd.cancel(); return; } return more(); }); })();

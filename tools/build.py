@@ -131,7 +131,7 @@ ORDER = ['head', 'lang', 'fig', 'reel', 'rain', 'film', 'strip', 'roof', 'scratc
 js = ''.join(read('js', '_%s.js' % n) for n in ORDER).rstrip('\n') + '\n})();'
 hindi = data('hi')
 assert js.count('{{FIG}}') == 1 and js.count('{{FILM}}') == 1 and js.count('{{HI}}') == 1 and js.count('{{REELS}}') == 1
-js = js.replace('{{REELS}}', json.dumps(PACKS, separators=(',', ':'))).replace('{{HI}}', json.dumps(hindi, ensure_ascii=False, separators=(',', ':'))).replace('{{FIG}}', labels.js(labels.build())).replace('{{FILM}}', json.dumps(film, separators=(',', ':')))
+js = js.replace('        /* preview */\n', '').replace('{{REELS}}', json.dumps(PACKS, separators=(',', ':'))).replace('{{HI}}', json.dumps(hindi, ensure_ascii=False, separators=(',', ':'))).replace('{{FIG}}', labels.js(labels.build())).replace('{{FILM}}', json.dumps(film, separators=(',', ':')))
 assert '{{' not in js, re.findall(r'\{\{\w+\}\}', js)
 
 # ---- what search engines and link previews read
@@ -185,6 +185,18 @@ libs = '\n'.join(lib(n) for n in ('gsap-3.12.5', 'ScrollTrigger-3.12.5', 'lenis-
 
 page = head + css + '\n</style>\n</head>\n<body>\n' + body + '\n\n' + libs + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n'
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
+
+# ---- python3 tools/build.py --preview <folder>: a copy for the preview inside Claude, which hands out packed files as text only
+if '--preview' in sys.argv:
+    import base64, shutil
+    to = os.path.abspath(sys.argv[sys.argv.index('--preview') + 1]); shutil.rmtree(to, ignore_errors=True)
+    shutil.copytree(PUB, to, ignore=shutil.ignore_patterns('_headers', '_redirects', 'robots.txt', 'sitemap.xml', '404.html', '*.bin', 'js')); os.makedirs(os.path.join(to, 'reels'), exist_ok=True)
+    pv = page
+    for f, _ in PACKS.values():
+        json.dump({'reel': base64.b64encode(open(os.path.join(PUB, f), 'rb').read()).decode()}, open(os.path.join(to, f[:-4] + '.json'), 'w')); pv = pv.replace(f, f[:-4] + '.json')
+    eat = "var eat = unwrap(take);\n"; assert pv.count(eat) == 1
+    pv = pv.replace(eat, eat + "        return r.json().then(function (j) { var t = atob(j.reel), b = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); eat(b); });      // this copy of the page is the preview: its reels come as text\n")
+    open(os.path.join(to, 'index.html'), 'w', encoding='utf-8').write(pv)
 
 # ---- the small pages: terms (the purchase order and its QR code point to /terms), privacy, page not found
 # When the owner has approved a text, put its version and date here, for example 'Version 1, 10 January 2027'.
