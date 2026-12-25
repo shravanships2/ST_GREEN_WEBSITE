@@ -1850,7 +1850,7 @@ html[lang^="hi"] .hq-t span,html[lang^="hi"] .bl-tag,html[lang^="hi"] .vs-days s
     lastFocus = document.activeElement;
     modal.hidden = false;
     if (menu) menu(false);
-    var day = pre && pre.day != null ? nextDays()[pre.day] : null; el('popDay').textContent = day ? tr(DOW[day.getDay()]) + ' ' + day.getDate() + ' ' + tr(MON[day.getMonth()]) : '';
+    var day = pre && pre.day != null ? nextDays()[pre.day] : null; el('popT').firstChild.nodeValue = tr(day ? 'Free site visit' : 'Book a free site visit'); el('popDay').textContent = day ? tr(DOW[day.getDay()]) + ' ' + day.getDate() + ' ' + tr(MON[day.getMonth()]) : '';
     if (pre) formModal.prefill(pre); else formModal.reset();
     room();
     requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.add('open'); }); });

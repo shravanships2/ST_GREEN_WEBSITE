@@ -124,5 +124,5 @@ current in the wires, the inverter's display and the light over the panels, `src
 
 With `python3 tools/serve.py` running: `text.cjs` (every approved line stands on one of the pages), `hindi.cjs` (both languages complete, the place on the
 page is kept), `fit.cjs` (every page at eight screen sizes in both languages), `popup.cjs` (the form never scrolls), `carry.cjs` (the answers go along from page
-to page and into the message), `turn.cjs` (the roof turned by hand), `try.cjs` (the steel test), `memory.cjs` (how many pictures a phone holds at once),
+to page and into the message), `settings.cjs` (everything `settings.js` can change, the top line on five dates, a booking sent to a link), `turn.cjs` (the roof turned by hand), `try.cjs` (the steel test), `memory.cjs` (how many pictures a phone holds at once),
 `smooth.cjs` (pictures a second while scrolling). `PAGE=/system node tools/tests/places.cjs ...` takes screenshots of any page.
