@@ -19,29 +19,35 @@
   function hold() { try { history.pushState({ form: 1 }, ''); held = true; } catch (e) { held = false; } }
   window.addEventListener('popstate', function () { if (!held) return; held = false; if (formModal.back()) hold(); else closeModal(); });
 
+  var menu = null, busyWith = [];                 // busyWith: what plays by itself on the page and waits while the popup or the menu is open
+  function held2(on) { busyWith.forEach(function (f) { f(on); }); }
   function openModal(pre) {
     window.dispatchEvent(new Event('stg:stop'));
     clearTimeout(closing);
     lastFocus = document.activeElement;
     modal.hidden = false;
+    if (menu) menu(false);
+    var day = pre && pre.day != null ? nextDays()[pre.day] : null; el('popDay').textContent = day ? tr(DOW[day.getDay()]) + ' ' + day.getDate() + ' ' + tr(MON[day.getMonth()]) : '';
     if (pre) formModal.prefill(pre); else formModal.reset();
     room();
     requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.add('open'); }); });
     if (lenis) lenis.stop();
     document.documentElement.style.overflow = 'hidden';
-    if (gallery) gallery.hold('popup', true);
+    held2(true);
     if (!held) hold();
-    setTimeout(function () { var f = modal.querySelector('.fm'); if (f) f.focus({ preventScroll: true }); }, 60);
+    setTimeout(function () { var f = pre && pre.bill != null && !TOUCH.matches ? el('fmPin') : modal.querySelector('.fm'); if (f) f.focus({ preventScroll: true }); }, 60);
   }
   function closeModal() {
     modal.classList.remove('open');
     if (held) { held = false; history.back(); }      // takes our own step out of the browser's history again
     document.documentElement.style.overflow = '';
     if (lenis) lenis.start();
-    if (gallery) gallery.hold('popup', false);
+    if (formInline) formInline.again();          // what was answered in here is answered on the page too
+    held2(false);
     closing = setTimeout(function () { modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, 380);
   }
-  document.querySelectorAll('[data-book]').forEach(function (b) { b.addEventListener('click', function () { openModal(null); }); });
+  all('[data-book]').forEach(function (b) { b.addEventListener('click', function () { openModal(null); }); });
+  all('[data-bill]').forEach(function (b) { b.addEventListener('click', function () { openModal({ step: 1, bill: +b.getAttribute('data-bill') }); }); });      // the first screen's question
   modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeModal(); });
   document.addEventListener('keydown', function (e) {
     if (modal.hidden) return;

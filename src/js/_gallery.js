@@ -106,6 +106,7 @@
     if (WIDE.addEventListener) WIDE.addEventListener('change', relayout); else if (WIDE.addListener) WIDE.addListener(relayout);
     window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; relayout(); } });
     mark(); fx();
+    busyWith.push(function (on) { hold('popup', on); });
     return { hold: hold, go: go };
   })();
 

@@ -1,0 +1,1 @@
+for s in 8 4 2 1; do for i in $(seq 0 $s 55); do f=/home/claude/work/render/z8/wash/$(printf %03d $i).png; [ -f $f ] && continue; x=$(python3 -c "print(round(-400 + 870 * $i / 55.0, 1))"); DUST=0.80 nice -n 10 /home/claude/work/bl/venv/bin/python why8.py wash 640 800 24 $f $x; done; done

@@ -1,6 +1,6 @@
 // node try.cjs W H tag [hand]
-const { open, SHOTS } = require('./pw.cjs');
-(async () => { const [,, W, H, tag, hand] = process.argv; const s = await open('http://127.0.0.1:8791/index.html', +W, +H, { wait: 2500, dpr: +(process.env.DPR || 1) }), pg = s.pg;
+const { open, SHOTS, at } = require('./pw.cjs');
+(async () => { const [,, W, H, tag, hand] = process.argv; const s = await open(at('/system'), +W, +H, { wait: 2500, dpr: +(process.env.DPR || 1) }), pg = s.pg;
   const y = await pg.evaluate((H) => { const e = document.getElementById('try'), r = e.getBoundingClientRect(); return [e.hidden, Math.round(r.top + scrollY + Math.max(0, (r.height - H) / 2)), r.height]; }, +H);
   console.log('hidden, y, height', y); await s.scrollTo(y[1], 400);
   if (!hand) { for (let i = 0; i < 12; i++) { await pg.screenshot({ path: `${SHOTS}/try_${tag}_${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 88 }); await pg.waitForTimeout(500); } }

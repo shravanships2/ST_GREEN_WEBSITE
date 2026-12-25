@@ -1,0 +1,13 @@
+<div id="safeProbe" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none"></div>
+{{DOCK}}
+
+<div class="pop" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="popT">
+  <div class="pop-bg" data-close></div>
+  <div class="pop-sheet" data-lenis-prevent>
+    <div class="pop-head">
+      <h2 id="popT">Book a free site visit</h2><small id="popDay" data-own></small>
+      <button class="pop-x" type="button" data-close aria-label="Close">{{ICON_X}}</button>
+    </div>
+    <div id="bookModal" data-own></div>
+  </div>
+</div>

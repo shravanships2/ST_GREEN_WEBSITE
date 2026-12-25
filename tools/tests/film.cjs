@@ -1,8 +1,8 @@
 // The one shot of the story: from the structure into its pillar and through the weather. node film.cjs W H tag from to n [reduce]
 // Also measures the moment where the page's picture hands over to the film: nothing may jump there.
-const { open, SHOTS } = require('./pw.cjs'); const fs = require('fs');
+const { open, SHOTS, at: page } = require('./pw.cjs'); const fs = require('fs');
 (async () => {
-  const [,, W, H, tag, a, b, n, red] = process.argv; const s = await open('http://127.0.0.1:8791/index.html', +W, +H, { wait: 3000, reduce: !!red }), pg = s.pg;
+  const [,, W, H, tag, a, b, n, red] = process.argv; const s = await open(page('/system'), +W, +H, { wait: 3000, reduce: !!red }), pg = s.pg;
   const st = await pg.evaluate(() => { const e = document.getElementById('story'); return [e.getBoundingClientRect().top + scrollY, e.offsetHeight]; }), at = (p) => Math.round(st[0] + (st[1] - +H) * p);
   await s.scrollTo(at(0.05), 4500);
   for (let i = 0; i < +n; i++) { const p = +a + (+b - +a) * i / (+n - 1); await s.scrollTo(at(p), i ? 1100 : 2200); await pg.screenshot({ path: `${SHOTS}/fi_${tag}_${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); }

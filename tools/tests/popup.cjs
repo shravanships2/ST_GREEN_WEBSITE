@@ -1,12 +1,12 @@
 // The popup never scrolls: every step at many screen sizes, with the keyboard open, and the phone's own Back button.
 // node popup.cjs [pictures]     pictures: also saves a picture of every step at three sizes
-const { open, SHOTS } = require('./pw.cjs');
+const { open, SHOTS, at, book } = require('./pw.cjs');
 const SIZES = process.env.SIZES ? process.env.SIZES.split(',').map((x) => x.split('x').map(Number)) : [[320, 568], [360, 480], [360, 520], [360, 560], [360, 640], [375, 553], [375, 667], [390, 664], [390, 844], [412, 780], [412, 915], [640, 360], [667, 375], [844, 390], [768, 1024], [1024, 500], [1280, 560], [1366, 625], [1440, 900]];
 const PICS = { '360x560': 1, '360x480': 1, '390x844': 1, '844x390': 1, '1366x625': 1 };
 (async () => {
   let bad = 0; const all = process.argv[2] === 'pictures';
   for (const [W, H] of SIZES) {
-    const s = await open('http://127.0.0.1:8791/index.html', W, H, { wait: 2400, touch: H < 500 || W < 900 }); const pg = s.pg, out = [];
+    const s = await open(at('/'), W, H, { wait: 2400, touch: H < 500 || W < 900 }); const pg = s.pg, out = [];
     await s.ctx.route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' })); await s.ctx.route('https://api.whatsapp.com/**', (r) => r.fulfill({ body: 'ok' }));
     const look = async (n) => {
       await pg.waitForTimeout(560);
@@ -20,7 +20,7 @@ const PICS = { '360x560': 1, '360x480': 1, '390x844': 1, '844x390': 1, '1366x625
       return r;
     };
     const go = () => pg.evaluate(() => document.querySelector('#modal [data-next]').click()), pick = (k, v) => pg.click(`#modal [data-k=${k}][data-v="${v}"]`);
-    await pg.evaluate(() => document.querySelector('.hr-cta [data-book]').click()); await look('1');
+    await book(pg); await look('1');
     await go(); await look('1empty');
     await pick('bill', 1); await pg.click('#fmPin');
     if (W < 700 && H > 500) { await pg.setViewportSize({ width: W, height: H - 262 }); await pg.waitForTimeout(300); const k = await look('1keys'); if (!k.typing && k.h > k.vh - 8) { bad++; out.push('1keys: NOT IN TYPING MODE'); } await pg.setViewportSize({ width: W, height: H }); }
@@ -34,7 +34,7 @@ const PICS = { '360x560': 1, '360x480': 1, '390x844': 1, '844x390': 1, '1366x625
     await go(); await go(); await pg.fill('#fmName', 'Ravi Kumar'); await pg.fill('#fmWa', '9876543210'); await go(); await pg.waitForTimeout(500); await look('5done');
     await pg.evaluate(() => history.back()); await pg.waitForTimeout(700); const shut = await pg.evaluate(() => document.getElementById('modal').hidden); if (!shut) { bad++; out.push('BACK DID NOT CLOSE'); }
     // open, close with the cross: the history is as it was, and the page can be scrolled again
-    const len = await pg.evaluate(() => history.length); await pg.evaluate(() => document.querySelector('.hr-cta [data-book]').click()); await pg.waitForTimeout(500); await pg.click('#modal .pop-x'); await pg.waitForTimeout(700);
+    const len = await pg.evaluate(() => history.length); await book(pg); await pg.waitForTimeout(500); await pg.click('#modal .pop-x'); await pg.waitForTimeout(700);
     const end = await pg.evaluate(() => [document.getElementById('modal').hidden, document.documentElement.style.overflow, history.state]); if (!end[0] || end[1] || end[2]) { bad++; out.push('AFTER CLOSE ' + JSON.stringify(end)); }
     const errs = s.errs.filter((e) => !/404/.test(e)); if (errs.length) { bad++; out.push('ERRORS ' + JSON.stringify(errs)); }
     console.log(`${W}x${H}`, out.join(' | ')); await s.b.close();

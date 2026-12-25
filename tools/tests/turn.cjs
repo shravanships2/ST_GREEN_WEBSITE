@@ -1,6 +1,6 @@
 // the finished roof: turns by itself, by the mouse, and goes home when the story goes on
-const { open, SHOTS } = require('./pw.cjs');
-(async () => { const [,, W, H, tag] = process.argv; const s = await open('http://127.0.0.1:8791/index.html', +W, +H, { wait: 2600, dpr: +(process.env.DPR || 1) }), pg = s.pg; let n = 0;
+const { open, SHOTS, at } = require('./pw.cjs');
+(async () => { const [,, W, H, tag] = process.argv; const s = await open(at('/3d-design'), +W, +H, { wait: 2600, dpr: +(process.env.DPR || 1) }), pg = s.pg; let n = 0;
   const st = await pg.evaluate(() => { const e = document.getElementById('plan'); return [e.getBoundingClientRect().top + scrollY, e.offsetHeight]; }), H1 = +H;
   await s.scrollTo(Math.round(st[0] + (st[1] - H1) * 0.2), 2500); await s.scrollTo(Math.round(st[0] + (st[1] - H1) * 0.32), 1500);
   const snap = async () => { await pg.screenshot({ path: `${SHOTS}/tn_${tag}_${String(n++).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 88 }); };

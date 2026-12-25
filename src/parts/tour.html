@@ -1,0 +1,87 @@
+<!-- 3D design: the scroll builds the plant up on its roof while the roof turns, then it can be turned by hand; the sun crosses it from 9 to 3 (the clock can be dragged), then its PDF pages come in. -->
+<section class="ap ap-top" id="tour" aria-labelledby="tourH">
+  <div class="ap-in">
+    <div class="ap-lead">
+      <p class="eb">3D design</p>
+      <h1 class="h2n" id="tourH">Your rooftop system, designed in&nbsp;3D.</h1>
+    </div>
+  </div>
+  <div class="stry" id="plan">
+    <div class="stry-pin">
+      <article class="ch" id="ds-build">
+        <div class="ch-copy">
+          <h2 class="ch-h">Built on screen. Then on your&nbsp;roof.</h2>
+        </div>
+        <div class="ch-stage">
+          <figure class="shot has-clock">
+            <div class="shot-box is-turn" data-ar="1.3333" data-bleed="1.03" style="--ar:4/3">
+              <div class="lay fx-roof">
+                <canvas class="strip" data-strip="build" aria-hidden="true"></canvas>
+                <img class="base" src="img/roof/home-800.webp" srcset="img/roof/home-800.webp 800w, img/roof/home-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="A house with a rooftop solar plant, drawn in 3D" loading="lazy" decoding="async">
+              </div>
+              <p class="hint" aria-hidden="true">{{ICON_TURN}}Drag to turn</p>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="ch" id="ds-day" data-steady>
+        <div class="ch-copy">
+          <h2 class="ch-h">Follow the sun across your&nbsp;roof.</h2>
+        </div>
+        <div class="ch-stage">
+          <figure class="shot has-clock">
+            <div class="shot-box" data-ar="1.3333" data-bleed="1.03" style="--ar:4/3">
+              <div class="lay fx-roof">
+                <canvas class="strip" data-strip="day" aria-hidden="true"></canvas>
+                <img class="base" src="img/roof/home-800.webp" srcset="img/roof/home-800.webp 800w, img/roof/home-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="The same roof on 21 December; its shadows move from morning to afternoon" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="clock"><span aria-hidden="true">9 AM</span><output aria-hidden="true">12:00 PM<small>21 December</small></output><i role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="12" aria-valuenow="6" aria-valuetext="12:00 PM"><b></b></i><span aria-hidden="true">3 PM</span></div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="ch" id="ds-pdf">
+        <div class="ch-copy">
+          <h2 class="ch-h">Then it lands on your WhatsApp.</h2>
+        </div>
+        <div class="ch-stage">
+          <figure class="shot">
+            <div class="shot-box" data-ar="1.3333" data-ar-s="0.95" style="--ar:4/3">
+              <div class="docs" role="img" aria-label="Three pages of a design document for the sample roof: the design summary in front, with the sun and shade page and the top view behind it">
+                <div class="pg pgL" data-rise>
+                  <div class="pg-top"><svg class="lg" viewBox="{{LOGO_BOX}}" aria-hidden="true"><use href="#s7"/></svg><span>Sun and shade</span></div>
+                  <h3>21 December</h3>
+                  <div class="pg-row">
+                    <figure><div class="pg-pic"><img src="img/roof/d00.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>9 AM<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d06.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>12 noon<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d12.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>3 PM<small>No panel in shade</small></figcaption></figure>
+                  </div>
+                  <span class="pg-no">Sun and shade</span>
+                </div>
+                <div class="pg pgR" data-rise>
+                  <div class="pg-top"><svg class="lg" viewBox="{{LOGO_BOX}}" aria-hidden="true"><use href="#s7"/></svg><span>Top view</span></div>
+                  <div class="pg-pic pg-plan">{{PLAN_SVG}}</div>
+                  <p>Roof <b>12,000 × 9,000 mm</b>, inside the parapet.</p>
+                  <span class="pg-no">Top view</span>
+                </div>
+                <div class="pg pgF" data-rise>
+                  <div class="pg-top"><svg class="lg" viewBox="{{LOGO_BOX}}" aria-hidden="true"><use href="#s7"/></svg><span>Solar design</span></div>
+                  <div class="pg-pic"><img src="img/roof/home-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"></div>
+                  <div class="pg-tiles">
+                    <div><small>System size</small><b>6.25 kW</b></div>
+                    <div><small>Panels</small><b>10 × 625 W</b></div>
+                    <div><small>Facing</small><b>South</b></div>
+                    <div><small>Shade, 9 to 3</small><b>None</b></div>
+                  </div>
+                  <span class="pg-no">Design summary</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<!-- The 3D design as it reaches a client: one link on WhatsApp, his roof on the phone, and each part of it coming out of the glass.
+     It plays by itself; settings.js can hand it to the scroll instead, or let it stand still. The page on the phone is the design page of SuryaX. -->
+<section class="ap ph3" id="design" aria-label="3D design">
+  <div class="ph3-pin">
+    <div class="ph3-in">
+      <div class="ph3-copy">
+        <p class="eb">3D design</p>
+        <h2 class="h2n">{{PHONE_H}}</h2>
+        <ol class="ph3-steps" id="phSteps">
+          <li><button type="button" data-step="0"><b>It lands on your WhatsApp.</b><span>One link. No app to install.</span></button><i><em></em></i></li>
+          <li><button type="button" data-step="1"><b>Your own roof, in&nbsp;3D.</b><span>Turn it with a finger.</span></button><i><em></em></i></li>
+          <li><button type="button" data-step="2"><b>Follow the sun, 9 to&nbsp;3.</b><span>See every shadow before work starts.</span></button><i><em></em></i></li>
+          <li><button type="button" data-step="3"><b>Every unit, month by&nbsp;month.</b><span>Know what your roof will make.</span></button><i><em></em></i></li>
+          <li><button type="button" data-step="4"><b>Approve it with your&nbsp;name.</b><span>Work starts when you say&nbsp;so.</span></button><i><em></em></i></li>
+        </ol>
+        {{TOUR}}
+      </div>
+      <div class="pz" id="phone">
+        <div class="pz-hold" role="img" aria-label="A phone with the 3D design of a roof: the house with its panels stands out of the screen, with cards for the sun and shade, the units a year and the approval"><div class="pz-tilt"><div class="pz-rig">
+          <div class="pz-body" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+          <div class="pz-scr" data-own aria-hidden="true">
+            <div class="pz-lock"><p class="pz-time" id="pzTime">10:30</p><p class="pz-date" id="pzDate">Today</p></div>
+            <div class="pz-page">
+              <div class="pz-view"><span class="pz-logo"><svg viewBox="{{LOGO_BOX}}"><use href="#s7"/></svg></span><span class="pz-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full view</span><span class="pz-when"><b id="pzWhen">12 pm</b> 21 December</span></div>
+              <div class="pz-sheet"><div class="pz-roll">
+                <div class="pz-p"><small>Rooftop solar design</small><h4>Your house</h4><p class="pz-meta">Agra<b>Design 1</b></p><div class="pz-nums"><p><b>6.25 kWp</b>System size</p><p><b>10</b>Panels</p><p><b>8,180</b>Units a year</p></div><div class="pz-btns"><i>Play tour</i><i>3D view</i></div></div>
+                <div class="pz-p"><h4>Sun and shade</h4><p class="pz-t"><b>No shade from buildings or trees, 9 am to 3 pm, all year.</b></p><div class="pz-ghost"></div></div>
+                <div class="pz-p"><h4>Generation</h4><p class="pz-t">From January to December, for your own roof.</p><div class="pz-ghost"></div></div>
+                <div class="pz-p"><h4>Approve this design</h4><dl><div><dt>System size</dt><dd>6.25 kWp, 10 panels</dd></div><div><dt>Position of the panels</dt><dd>As shown on the roof plan</dd></div><div><dt>Structure</dt><dd>JSW Magsure ZAM</dd></div></dl></div>
+              </div></div>
+              <div class="pz-bar"><b>Approve design</b><i></i><i></i></div>
+            </div>
+            <div class="pz-isle"></div><div class="pz-shine"></div>
+          </div>
+          <div class="pz-pop pz-house" aria-hidden="true"><span class="pz-shade"></span><img src="img/pop/home-600.webp" srcset="img/pop/home-600.webp 600w, img/pop/home-900.webp 900w" sizes="(max-width:900px) 88vw, 460px" width="900" height="800" alt="" loading="lazy" decoding="async"><canvas data-strip="pop"></canvas></div>
+          <div class="pz-pop pz-card pz-note"><img src="img/whatsapp.png" alt="" width="40" height="40" loading="lazy" decoding="async"><p><b data-own>ST Green Energy</b><span>Your solar design is ready.</span></p><i class="pz-tap" aria-hidden="true"></i></div>
+          <div class="pz-pop pz-card pz-turn">{{ICON_TURN}}<p>Turn your roof with a finger</p></div>
+          <div class="pz-pop pz-card pz-sun"><h3>Sun and shade</h3><p class="pz-row"><b id="pzClock" data-own>12 PM</b><span>No panel in shade</span></p><div class="pz-line" aria-hidden="true"><i></i></div><p class="pz-ends" aria-hidden="true" data-own><span>9 AM</span><span>12 PM</span><span>3 PM</span></p></div>
+          <div class="pz-pop pz-card pz-units"><h3>Units a year</h3><p class="pz-big" id="pzUnits" data-own>8,180</p><div class="pz-bars" aria-hidden="true" data-own>{{BARS}}</div></div>
+          <div class="pz-pop pz-card pz-sign"><h3>Approve this design</h3><div class="pz-name" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 44c10-2 22-30 26-33c4-3 4 6 0 18c-3 9-6 17-3 18c4 1 9-13 14-14c4-1-1 12 4 12c5 0 8-13 13-13c4 0-2 13 3 13c6 0 9-21 15-34c2-4 5-1 3 5c-3 10-10 21-7 28c2 4 9-5 13-11c3-5 6-3 5 2c-1 5-1 9 3 9c6 0 8-12 13-12c5 0 0 12 5 12c7 0 14-15 34-13c14 1 26 5 44-4"/></svg></div><p class="pz-go"><span>Approve design</span><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><em>Approved</em></b></p></div>
+        </div></div></div>
+        <button class="pz-pause" type="button" id="pzPause" aria-pressed="false" aria-label="Pause"><svg class="p2" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 2h2.400v8H2.500zM7.100 2h2.400v8H7.100z" fill="currentColor"/></svg><svg class="p1" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.200 1.700v8.600L10.200 6z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>

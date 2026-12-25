@@ -1,7 +1,7 @@
 // How smoothly the story plays while the page scrolls: node smooth.cjs W H throttle from to seconds
-const { open, SHOTS } = require('./pw.cjs');
+const { open, SHOTS, at } = require('./pw.cjs');
 (async () => {
-  const [,, W, H, thr, a, b, sec] = process.argv; const s = await open('http://127.0.0.1:8791/index.html', +W, +H, { wait: 3000, dpr: 2 }); const pg = s.pg;
+  const [,, W, H, thr, a, b, sec] = process.argv; const s = await open(at('/system'), +W, +H, { wait: 3000, dpr: 2 }); const pg = s.pg;
   const st = await pg.evaluate(() => { const e = document.getElementById('story'); return [e.offsetTop, e.offsetHeight]; });
   const y0 = st[0] + (st[1] - +H) * +a, y1 = st[0] + (st[1] - +H) * +b; await s.scrollTo(y0, 4000);
   const c = await s.ctx.newCDPSession(pg); await c.send('Emulation.setCPUThrottlingRate', { rate: +thr });

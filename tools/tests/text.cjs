@@ -1,13 +1,17 @@
-// Every line of the approved copy must stand on the page, word for word.
-const { open, SHOTS } = require('./pw.cjs');
-const COPY = `Rooftop solar in Agra and Mathura|Solar worth showing off.|India’s biggest panel brands, the world’s No. 1 inverter and JSW Magsure steel that heals itself. Fitted and looked after by our own Agra team.|Book a free site visit|See what goes on your roof|₹1,08,000|comes back as subsidy, on home plants of 3 kW and above|100+ homes|in Agra run on our plants|5 years|of service by our own team
+// Every line of the approved copy must stand on one of the pages, word for word.
+const { open, BASE } = require('./pw.cjs');
+const COPY = `Rooftop solar in Agra and Mathura|Solar worth showing off.|India’s biggest panel brands, the world’s No. 1 inverter and JSW Magsure steel that heals itself. Fitted and looked after by our own Agra team.|Book a free site visit|₹1,08,000|comes back as subsidy, on home plants of 3 kW and above|100+ homes|in Agra run on our plants|5 years|of service by our own team
 Our system|Here’s what happens when your roof goes ST Green.|Panels|TOPCon/HJT, from top brands like Adani/Waaree|Structure|JSW Magsure ZAM, steel that heals itself|Anchoring|Leak-proof, with Fischer chemical|Wire|Havells/Polycab copper, 4 sq mm minimum|Inverter|Sungrow, the world’s No. 1
 TOPCon on top.|Latest-gen TOPCon/HJT from top brands like Adani/Waaree.|600 W+|30-year output warranty
 Steel that heals itself.|JSW Magsure ZAM closes its own scratches and withstands rust up to 5 times better than Pre-GI.|JSW Magsure ZAM|25-year design warranty|Pre-GI|Same rain. One rusts.|Same scratch. One heals.|Illustration. Years pass in seconds.
 Every hole we drill, we fill.|With Fischer chemical, right to the top, so rain has no way in. Leak-proof, guaranteed for 1 year.|Fischer chemical|Leak-proof seal|Chemical anchoring is|2× stronger|than mechanical
 We don’t do thin wires.|Thin wires waste units. Ours are Havells/Polycab copper, 4 sq mm or thicker.|4 sq mm minimum
 Your plant runs on the world’s No. 1 inverter.|Sungrow, the brand behind India’s big solar parks. Havells on request.
-With every plant|The next 5 years are on us.|5 years of service by our own team in Agra|Subsidy and net meter papers, filed by us|Help with the papers for a bank loan|25-year design warranty on the structure
+Free with every plant|The next 5 years are on us.|5 years of service by our own team in Agra|Subsidy and net meter papers, filed by us|Help with the papers for a bank loan|25-year design warranty on the structure
+What you get|Why families choose ST Green.|Guaranteed units|Fewer than promised? Surya Kavach pays for every one.|Fewer than promised? We pay for every one.|Hassle-free process|Design, fitting, net meter, subsidy papers. One team does it all.|Storm-ready structure|JSW Magsure pillars, bonded into your roof with Fischer chemical.|Reliable service|The next 5 years are on us, with our own Agra team.
+Surya Kavach|Five years of cover for your solar plant.|45 washes|45 washes. You never climb up.|Dust eats your units. Our team washes it off, 9 times a year for 5 years.|Short by even one unit? We pay.|We put a number on your purchase order.|Your inverter keeps the count.|Fewer at the end of the year? We pay.|Surya Kavach is optional. Its price is in your quotation.
+It lands on your WhatsApp.|Your own roof, in 3D.|Follow the sun, 9 to 3.|Every unit, month by month.|Approve it with your name.|Take the full 3D tour
+Two ways to go solar.|On-grid|Hybrid|Which day suits you?
 3D design|Your rooftop system, designed in 3D.|Follow the sun across your roof.|Then it lands on your WhatsApp.
 Savings|What did you pay last month?|Slide to your electricity bill.|Home|Business|Your plant|You keep every month|Every year|In 25 years|Subsidy
 Our work|You have probably driven past our work.|Spandan Hospital, Symbiosis School and RCS College run on it.|homes in Agra|business roofs in 2026|our largest so far|Schools, colleges and hospitals
@@ -17,8 +21,9 @@ Our system|Savings|Contact|Call|Solar done right.|Call us|Visit us|We work in|Th
 Try it|Go on. Scratch it.|Draw a line on the steel. Both plates get the same rain.|Rusts.|Heals.|Play|Drill.|Fill.|Bolt.|Done.|Built on screen. Then on your roof.|Drag to turn|Send to family
 Subsidy: ₹78,000 from the centre and ₹30,000 from UP on home plants of 3 kW and above, as per eligibility. 2× stronger: pull-out load of a 12 mm Fischer chemical anchor against a 12 mm Fischer wedge anchor in the same concrete, from Fischer’s load tables. Rust: up to 5 times better than Pre-GI, as stated by JSW for Magsure. No. 1 inverter: solar inverter shipments in 2025, S&P Global. 3D designs are made after the order. Pictures of the plant are 3D renders.
 Your monthly electricity bill?|Your PIN code?|Under ₹1,500|₹1,500 to 3,000|₹3,000 to 6,000|Above ₹6,000|Next`.split(/[|\n]/);
-(async () => { const s = await open('http://127.0.0.1:8791/index.html', 1440, 900, { wait: 2600 });
-  const r = await s.pg.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach((e) => e.remove()); const set = [], w = document.createTreeWalker(c, NodeFilter.SHOW_ELEMENT); while (w.nextNode()) set.push(w.currentNode.textContent.replace(/[\s\u00a0]+/g, ' ').trim()); return { set, title: document.title, desc: document.querySelector('meta[name=description]').content, wa: [...document.querySelectorAll('a[href*="wa.me"]')].map((a) => decodeURIComponent(a.href)) }; });
-  const all = new Set(r.set), miss = COPY.map((x) => x.trim()).filter((x) => x && !all.has(x) && !r.set.some((t) => t === x || t.startsWith(x) && (x.length > 60 || t.length < x.length + 40)));
-  console.log(COPY.length, 'lines checked; not found as they stand:', JSON.stringify(miss, null, 1)); console.log(r.title, '|', r.desc); console.log([...new Set(r.wa)]);
-  await s.b.close(); })();
+(async () => { const all = [], heads = [], wa = new Set();
+  for (const p of ['/', '/system', '/3d-design', '/surya-kavach', '/how-solar-works', '/blog', '/book']) { const s = await open(BASE + p, 1440, 900, { wait: 1800 });
+    const r = await s.pg.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach((e) => e.remove()); const set = [], w = document.createTreeWalker(c, NodeFilter.SHOW_ELEMENT); while (w.nextNode()) set.push(w.currentNode.textContent.replace(/[\s\u00a0]+/g, ' ').trim()); return { set, title: document.title, desc: document.querySelector('meta[name=description]').content, wa: [...document.querySelectorAll('a[href*="wa.me"]')].map((a) => decodeURIComponent(a.href)) }; });
+    all.push(...r.set); heads.push(p + '  ' + r.title + '  |  ' + r.desc); r.wa.forEach((x) => wa.add(x)); await s.b.close(); }
+  const have = new Set(all), miss = COPY.map((x) => x.trim()).filter((x) => x && !have.has(x) && !all.some((t) => t === x || t.startsWith(x) && (x.length > 60 || t.length < x.length + 40)));
+  console.log(COPY.length, 'lines checked over the pages; not found as they stand:', JSON.stringify(miss, null, 1)); console.log(heads.join('\n')); console.log([...wa]); })();

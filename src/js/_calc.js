@@ -1,5 +1,5 @@
   /* ---------------- calculator: DVVNL / UPPCL rate schedule, slab by slab ---------------- */
-  var calc = (function () {
+  var calc = window.__calc = (function () {
     var T = {
       home:   { duty: 0.05, fixed: 110, slabs: [[150, 5.5], [300, 6.0], [Infinity, 6.5]] },
       shop:   { duty: 0.075, minC: 537.5, small: { upto: 4, fixed: 330, slabs: [[300, 7.5], [Infinity, 8.4]] }, large: { fixed: 450, slabs: [[1000, 7.5], [Infinity, 8.75]] } },
@@ -100,7 +100,6 @@
     bill.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bill.blur(); } });
     picks.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { setBill(+b.getAttribute('data-v')); mine(); } });
     el('calcForm').addEventListener('submit', function (e) { e.preventDefault(); });
-    el('calcBook').addEventListener('click', function () { mine(); openModal({ step: 1, bill: plan().band, plan: plan() }); });
     el('calcSend').addEventListener('click', function () {       // on WhatsApp, to whoever decides at home
       var home = S.kind === 'home';
       this.href = 'https://wa.me/?text=' + encodeURIComponent([tr(home ? 'Solar for our roof:' : 'Solar for our building:'), '', tr('Our bill now') + ': ' + rs(last.bill) + ' ' + tr('a month'), tr('Plant size') + ': ' + last.kw + ' kW',
@@ -112,6 +111,7 @@
       if (!o || !+o.bill) return; if (T[o.type] && o.type !== 'home') { S.type = o.type; type.value = o.type; } S.bill = +o.bill; setKind(o.kind === 'biz' ? 'biz' : 'home', true); used = true; formInline.carry(plan()); formModal.carry(plan());
     })();
     relang.push(show);
+    all('[data-bill]').forEach(function (b) { b.addEventListener('click', function () { if (!used) setBill([1200, 2200, 4500, 8000][+b.getAttribute('data-bill')]); }); });      // the first screen's answer moves the slider along
     return {
       plan: plan,
       get: function () { return { kind: S.kind, type: S.type, bill: S.bill }; },

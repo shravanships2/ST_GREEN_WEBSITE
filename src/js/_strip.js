@@ -38,3 +38,10 @@
     };
   }
 
+  // a strip on the page: its canvas takes the place of the still picture under it once its first picture can be drawn
+  var STRIPS = {};
+  function onPage(c, o) {                         // o as for Strip, with home, part, near, keep and round as for Reel
+    var s, box = c.closest('.shot-box, .pz-house, .sh, .wy-pic, .ws-fig');
+    o.ready = function () { box.classList.add('has-strip'); }; o.reel = Reel(o.part, { home: o.home, part: o.part, near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
+    s = Strip(c, o); s.reel = o.reel; return s;
+  }

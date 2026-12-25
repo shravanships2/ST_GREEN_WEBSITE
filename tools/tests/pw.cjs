@@ -1,6 +1,8 @@
-// Opens the site in a local Chrome. Start a server first: python3 -m http.server 8791 --directory public --bind 127.0.0.1
+// Opens the site in a local Chrome. Start the local server first: python3 tools/serve.py
+// PAGE=/system node tools/tests/places.cjs ...   chooses the page; without it a test opens the page it was written for.
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const fs = require('fs'), path = require('path'); const SHOTS = process.env.SHOTS || '/tmp/shots'; fs.mkdirSync(SHOTS, { recursive: true });
+const BASE = 'http://127.0.0.1:8791', at = (p) => BASE + (process.env.PAGE || p || '/');
 async function open(url, W, H, opts) {
   opts = opts || {};
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--force-color-profile=srgb'] }), mobile = W <= 760;
@@ -12,4 +14,6 @@ async function open(url, W, H, opts) {
   const topOf = (sel) => pg.evaluate((sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().top + window.scrollY : null; }, sel);
   return { b, ctx, pg, errs, scrollTo, topOf };
 }
-module.exports = { open, SHOTS };
+// opens the booking window with whichever button is there
+const book = (pg) => pg.evaluate(() => document.querySelector('#hdr [data-book], [data-book]').click());
+module.exports = { open, SHOTS, BASE, at, book };

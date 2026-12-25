@@ -1,0 +1,30 @@
+<section class="wk" id="work" aria-label="Our work">
+  <div class="wk-in">
+    <div class="wk-head">
+      <p class="eb">Our work</p>
+      <h2 class="h2n">You have probably driven past our&nbsp;work.</h2>
+      <p class="wk-sub">Spandan Hospital, Symbiosis School and RCS College run on it.</p>
+    </div>
+    <dl class="wk-stats">
+      <div><dt><span data-count="100">100</span>+</dt><dd>homes in Agra</dd></div>
+      <div><dt><span data-count="20">20</span>+</dt><dd>business roofs in 2026</dd></div>
+      <div><dt><span data-count="40">40</span> kW</dt><dd>our largest so far</dd></div>
+    </dl>
+    <div class="gl" id="gallery" style="--gn:{{N}}" role="region" aria-roledescription="carousel" aria-label="Site photos: schools, colleges and hospitals">
+      <div class="gl-top">
+        <h3>Schools, colleges and hospitals</h3>
+        <div class="gl-ctrl">
+          <span class="gl-n" aria-hidden="true"><b id="glNow">01</b> / {{COUNT}}</span>
+          <button class="gl-btn" type="button" data-gl="-1" aria-label="Previous photo">{{ICON_LEFT}}</button>
+          <button class="gl-btn" type="button" data-gl="1" aria-label="Next photo">{{ICON_RIGHT}}</button>
+        </div>
+      </div>
+      <ol class="gl-rail" aria-hidden="true">
+{{RAIL}}
+      </ol>
+      <ul class="gl-track" id="glTrack" tabindex="0" aria-label="Site photos. Use the left and right arrow keys to move.">
+{{CARDS}}
+      </ul>
+    </div>
+  </div>
+</section>

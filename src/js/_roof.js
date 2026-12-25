@@ -1,13 +1,8 @@
 
   /* ---------------- the foot of the pillar, and the roof that is built up, turned by hand and followed through its day ---------------- */
-  var STRIPS = {};
   (function () {
     function cv(n) { return document.querySelector('[data-strip="' + n + '"]'); }
-    function shown(c) { return function () { c.closest('.shot-box').classList.add('has-strip'); }; }      // from now on the canvas stands in for the still picture under it
-    function strip(c, o) {
-      var s; o.ready = shown(c); o.reel = Reel(o.part, { home: o.home, part: o.part, near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
-      s = Strip(c, o); s.reel = o.reel; return s;
-    }
+    var strip = onPage;
     var a = cv('anchor'), b = cv('build'), d = cv('day');
     if (a) STRIPS.anchor = strip(a, { home: 'story', part: 'anchor', base: 'img/anchor/slab.webp', w: 1080, near: 10, keep: 12 });
     if (!b || !d) return;

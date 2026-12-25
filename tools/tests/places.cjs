@@ -1,8 +1,8 @@
 // Screenshots along the page. node places.cjs W H tag name:sel|name:sel@p ...   (sel@p: share p of the way through a story)
-const { open, SHOTS } = require('./pw.cjs');
+const { open, SHOTS, at } = require('./pw.cjs');
 (async () => {
   const [,, W, H, tag, ...items] = process.argv;
-  const s = await open('http://127.0.0.1:8791/index.html', +W, +H, { wait: 3200, dpr: +(process.env.DPR || 1), reduce: !!process.env.REDUCE });
+  const s = await open(at('/'), +W, +H, { wait: 3200, dpr: +(process.env.DPR || 1), reduce: !!process.env.REDUCE });
   console.log(await s.pg.evaluate(() => [document.documentElement.scrollWidth, innerWidth, document.documentElement.scrollHeight].join('/')));
   for (const it of items) {
     const [name, where] = it.split(':'); let y; const [sel, p] = where.split('@');

@@ -1,0 +1,47 @@
+<!-- the logo, drawn once and reused in the loader, the header and the footer -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">{{LOGO_SYMBOL}}</svg>
+
+<a class="skip" href="#why">Skip to the page</a>
+
+<div class="ld" id="ld" aria-hidden="true">
+  <div class="ld-in">
+    <svg class="lg" viewBox="{{LOGO_BOX}}"><use href="#s7"/></svg>
+    <div class="ld-bar"><i></i><b id="ldBar"></b><p class="ld-n" id="ldN">0%</p></div>
+  </div>
+</div>
+<noscript><style>.ld,.tr,.nv-lang,.ft-lang,.nv-menu{display:none}</style></noscript>
+<script>
+/* Loader: follows the fonts and the first picture, then clears. It never holds the page for more than about 3 seconds. */
+(function () {
+  var root = document.documentElement, ld = document.getElementById('ld'), bar = document.getElementById('ldBar'), num = document.getElementById('ldN');
+  var t0 = performance.now(), parts = { fonts: 0, pic: 0, dom: 0 }, shown = 0, done = false;
+  function tick() {
+    var want = (parts.fonts + parts.pic + parts.dom) / 3, age = (performance.now() - t0) / 1000;
+    want = Math.max(want, Math.min(0.9, age / 2.5));                 // it keeps moving even on a slow line
+    shown += (want - shown) * 0.2;
+    if (want >= 1 && shown > 0.985) shown = 1;
+    bar.style.setProperty('--p', shown.toFixed(3)); num.textContent = Math.round(shown * 100) + '%';
+    if (shown >= 1 && age > 0.55) return finish();
+    if (!done) requestAnimationFrame(tick);
+  }
+  function finish() {
+    if (done) return; done = true;
+    bar.style.setProperty('--p', 1); num.textContent = '100%';
+    ld.classList.add('out'); root.classList.add('is-in'); document.dispatchEvent(new Event('stg:in'));
+    setTimeout(function () { ld.classList.add('gone'); }, 500);
+  }
+  root.classList.add('js');
+  try { if (sessionStorage.getItem('stg.in')) { done = true; ld.classList.add('gone'); requestAnimationFrame(function () { root.classList.add('is-in'); }); return; } sessionStorage.setItem('stg.in', '1'); } catch (e) {}      // once a visit is enough
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done = true; ld.classList.add('gone'); root.classList.add('is-in'); return; }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { parts.fonts = 1; }); else parts.fonts = 1;
+  document.addEventListener('DOMContentLoaded', function () {
+    parts.dom = 1;
+    var pic = document.getElementById('heroPic');
+    function ok() { parts.pic = 1; }
+    if (!pic) ok(); else if (pic.complete) ok(); else { pic.addEventListener('load', ok); pic.addEventListener('error', ok); }
+  });
+  setTimeout(function () { parts.fonts = parts.pic = parts.dom = 1; }, 2500);
+  setTimeout(finish, 3200);
+  requestAnimationFrame(tick);
+})();
+</script>

@@ -1,7 +1,9 @@
   /* ---------------- booking form: one component, used in the page and in the popup ----------------
      Four short steps: bill and PIN code, house and roof, day and time, name and WhatsApp number.
      All four lie on top of each other and one shows, so the form is as tall as its tallest step and nothing moves from step to step:
-     Back and Next stay under the thumb. What is missing is said on the question's own line, so it takes no room either. */
+     Back and Next stay under the thumb. What is missing is said on the question's own line, so it takes no room either.
+     The answers belong to the visitor, not to one form: what he has told the form on one page, the popup and every other page know too,
+     until he closes the tab. */
   var BILLS = ['Under ₹1,500', '₹1,500 to 3,000', '₹3,000 to 6,000', 'Above ₹6,000'];
   var HOUSES = ['Own house, own roof', 'Own house, shared roof', 'Rented house', 'Flat or apartment'];
   var ROOFS = ['RCC', 'Stone slabs on girders (gatter patthar)', 'Tin or asbestos sheet', 'Not sure'];       // what is sent
@@ -24,8 +26,15 @@
   var I_CARD = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11.500a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7M3.500 19.500c.6-3.400 3.200-5 6.500-5c1.600 0 3 .4 4.100 1.100M18 14v6M15 17h6"/></svg>';
 
   var TOUCH = window.matchMedia('(pointer: coarse)');
+  var TOLD = { bill: -1, pin: '', wa: '', house: -1, roof: -1, day: 0, time: 0, name: '', plan: null }, FORMS = [];
+  (function () {
+    var o = null; try { o = JSON.parse(sessionStorage.getItem('stg.told')); } catch (e) {}
+    var today = new Date().toDateString(); if (o && o.on === today) for (var k in TOLD) if (o[k] !== undefined) TOLD[k] = o[k];      // a day chosen yesterday is another day today
+  })();
+  function keep() { try { TOLD.on = new Date().toDateString(); sessionStorage.setItem('stg.told', JSON.stringify(TOLD)); } catch (e) {} }
   function BookingForm(host, id, after) {      // after: called each time the form has been drawn
-    var s = { step: 1, bill: -1, pin: '', wa: '', house: -1, roof: -1, day: 0, time: 0, name: '', plan: null }, days = nextDays(), popup = id === 'fm';
+    var s = { step: 1 }, days = nextDays(), popup = id === 'fm';
+    ['bill', 'pin', 'wa', 'house', 'roof', 'day', 'time', 'name', 'plan'].forEach(function (k) { Object.defineProperty(s, k, { get: function () { return TOLD[k]; }, set: function (v) { TOLD[k] = v; keep(); } }); });
     function $(q) { return host.querySelector(q); }
     function slot() { var d = days[s.day], t = tr(TIMES[s.time][0]); return tr(DOW[d.getDay()]) + ' ' + d.getDate() + ' ' + tr(MON[d.getMonth()]) + ', ' + t.toLowerCase(); }
     function ask(key, label, inner) {           // one question: its line (what is missing shows at the end of it) and what answers it
@@ -50,7 +59,7 @@
       ];
       if (s.step > STEPS) o.push('<span class="fm-tick">' + I_TICK + '</span><h3>' + tr('Thank you') + ', ' + esc(s.name.split(' ')[0]) + '.</h3>' +
         '<p class="fm-say">' + tr(CONFIG.FORM_ENDPOINT ? 'We will confirm your visit on WhatsApp.' : 'Press send in WhatsApp. We will confirm your visit there.') + '</p>' + sum() +
-        '<p class="fm-more"><a href="' + esc(diary()) + '" target="_blank" rel="noopener">' + I_DATE + '<span>' + tr('Add to calendar') + '</span></a><a href="st-green-energy.vcf">' + I_CARD + '<span>' + tr('Save our number') + '</span></a></p>');
+        '<p class="fm-more"><a href="' + esc(diary()) + '" target="_blank" rel="noopener">' + I_DATE + '<span>' + tr('Add to calendar') + '</span></a><a href="' + ROOT + 'st-green-energy.vcf">' + I_CARD + '<span>' + tr('Save our number') + '</span></a></p>');
       return o;
     }
     function render(dir) {
@@ -146,16 +155,16 @@
     });
     render(0);
     return {
-      prefill: function (o) { if (o.step === 1 || s.step > STEPS) s.step = 1; if (o.bill != null) s.bill = o.bill; if (o.pin) s.pin = o.pin; if (o.plan) s.plan = o.plan; render(0); },
+      prefill: function (o) { if (o.step === 1 || s.step > STEPS) s.step = 1; if (o.bill != null) { s.bill = o.bill; if (s.plan && s.plan.band !== o.bill) s.plan = null; } if (o.day != null) s.day = o.day; if (o.pin) s.pin = o.pin; if (o.plan) s.plan = o.plan; render(0); },
       carry: function (p) { if (!p || s.step > STEPS) return; s.plan = p; s.bill = p.band; render(0); },      // the calculator's bill is this form's answer too
       again: function () { render(0); },
       back: back,
-      reset: function () { if (s.step > STEPS) { s.step = 1; render(0); } },
+      reset: function () { if (s.step > STEPS) s.step = 1; render(0); },
       get: function () { return { step: Math.min(s.step, STEPS), bill: s.bill, pin: s.pin, wa: s.wa, house: s.house, roof: s.roof, day: s.day, time: s.time, name: s.name }; },
       set: function (o) { if (!o) return; ['bill', 'pin', 'wa', 'house', 'roof', 'day', 'time', 'name'].forEach(function (k) { if (o[k] != null) s[k] = o[k]; }); s.step = o.step >= 1 && o.step <= STEPS ? o.step : 1; render(0); }
     };
   }
-  var formInline = BookingForm(el('bookInline'), 'fi');
+  var formInline = el('bookInline') ? BookingForm(el('bookInline'), 'fi') : null;
   var formModal = BookingForm(el('bookModal'), 'fm', function () { room(); });
-  relang.push(function () { formInline.again(); formModal.again(); });
+  relang.push(function () { if (formInline) formInline.again(); formModal.again(); });
 

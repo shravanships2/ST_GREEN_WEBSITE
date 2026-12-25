@@ -1,0 +1,107 @@
+<!-- The story: five parts play through one screen. Every picture carries one label at most. data-zoom: where the camera goes in as the picture leaves (x, y, how close).
+     data-bleed: how wide the picture may stand on a phone, against the screen. data-top: room kept above it for its label, as a share of its height. -->
+<section class="stry st5" id="story"{{SHORT}} aria-label="What goes on your roof, part by part">
+  <div class="stry-pin">
+    <ol class="stry-rail has-play" id="stRail">
+      <li><a href="#ch-panels" data-ch="0" aria-label="Go to Panels"><i><b></b></i><span>Panels</span></a></li>
+      <li><a href="#ch-structure" data-ch="1" aria-label="Go to Structure"><i><b></b></i><span>Structure</span></a></li>
+      <li><a href="#ch-anchoring" data-ch="2" aria-label="Go to Anchoring"><i><b></b></i><span>Anchoring</span></a></li>
+      <li><a href="#ch-wire" data-ch="3" aria-label="Go to Wire"><i><b></b></i><span>Wire</span></a></li>
+      <li><a href="#ch-inverter" data-ch="4" aria-label="Go to Inverter"><i><b></b></i><span>Inverter</span></a></li>
+    </ol>
+    <button class="stry-play" id="stPlay" type="button" aria-pressed="false"><i><svg class="p1" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.200 1.700v8.600L10.200 6z" fill="currentColor"/></svg><svg class="p2" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 2h2.400v8H2.500zM7.100 2h2.400v8H7.100z" fill="currentColor"/></svg></i><span data-own>Play</span></button>
+
+    <article class="ch" id="ch-panels">
+      <div class="ch-copy">
+        <p class="eb"><b>01</b>Panels</p>
+        <h2 class="ch-h">TOPCon on&nbsp;top.</h2>
+        <p class="ch-p">Latest-gen TOPCon/HJT from top brands like Adani/Waaree.</p>
+      </div>
+      <div class="ch-stage">
+        <figure class="shot">
+          <div class="shot-box" data-fig="panels" data-ar="1" data-top=".09" style="--ar:1">
+            <img class="base" src="img/kw3b-full-640.webp" srcset="img/kw3b-full-640.webp 640w, img/kw3b-full-1000.webp 1000w, img/kw3b-full-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="A 3 kW rooftop plant of five solar panels" loading="lazy" decoding="async">
+            <div class="glint" data-live="panels" aria-hidden="true"><i></i></div>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <article class="ch" id="ch-structure" data-steady>
+      <div class="ch-copy">
+        <p class="eb"><b>02</b>Structure</p>
+        <h2 class="ch-h">Steel that heals&nbsp;itself.</h2>
+        <p class="ch-p" data-t="zam-p">JSW Magsure ZAM closes its own scratches and withstands rust up to 5 times better than <span class="nb">Pre-GI</span>.</p>
+      </div>
+      <div class="ch-stage">
+        <figure class="shot">
+          <div class="shot-box" data-fig="structure" data-ar="1" data-top=".09" style="--ar:1">
+            <img class="base" src="img/kw3b-bare-640.webp" srcset="img/kw3b-bare-640.webp 640w, img/kw3b-bare-1000.webp 1000w, img/kw3b-bare-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="The steel structure of the same 3 kW plant, without its panels" loading="lazy" decoding="async">
+            <img class="over" src="img/kw3b-full-640.webp" srcset="img/kw3b-full-640.webp 640w, img/kw3b-full-1000.webp 1000w, img/kw3b-full-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="" loading="lazy" decoding="async">
+            <img class="over lift" src="img/kw3b-panels-640.webp" srcset="img/kw3b-panels-640.webp 640w, img/kw3b-panels-1000.webp 1000w, img/kw3b-panels-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="shot fl" data-zoom=".735 .74 1.9">
+          <div class="shot-box" id="film" data-ar=".8636" style="--ar:760/880">
+            <canvas aria-hidden="true"></canvas>
+            <img class="rest" src="img/pillar-still.webp" width="760" height="880" alt="Two steel pillars after the same rain and the same scratch: the Pre-GI one has rusted, the JSW Magsure ZAM one has healed" loading="lazy" decoding="async">
+            <p class="fl-n">Pre-GI</p>
+            <p class="fl-n our">JSW Magsure ZAM</p>
+          </div>
+          <p class="fl-w"><span>Same rain. One&nbsp;rusts.</span><span>Same scratch. One&nbsp;heals.</span></p>
+          <figcaption class="cap">Illustration. Years pass in seconds.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="ch" id="ch-anchoring">
+      <div class="ch-copy">
+        <p class="eb"><b>03</b>Anchoring</p>
+        <h2 class="ch-h">Every hole we drill, we&nbsp;fill.</h2>
+        <p class="ch-p">With Fischer chemical, right to the top, so rain has no way in. Leak-proof, guaranteed for 1&nbsp;year.</p>
+      </div>
+      <div class="ch-stage">
+        <figure class="shot" data-zoom=".345 .78 1.7">
+          <div class="shot-box fx-foot" data-fig="anchor" data-ar="1.1795" data-bleed="1.36" data-top=".05" style="--ar:1840/1560">
+            <canvas class="strip" data-strip="anchor" aria-hidden="true"></canvas>
+            <img class="base" src="img/anchor-front-900.webp" srcset="img/anchor-front-900.webp 900w, img/anchor-front-1400.webp 1400w, img/anchor-front-1840.webp 1840w" sizes="(max-width:900px) 124vw, 48vw" width="1840" height="1560" alt="The foot of a pillar on its four bolts, with the roof slab cut open: Fischer chemical fills each drilled hole to the top and spills over round the bolt" loading="lazy" decoding="async">
+            <p class="say beat" aria-hidden="true"><b>Drill.</b><b>Fill.</b><b>Bolt.</b><b>Done.</b></p>
+            <p class="say"><span>Chemical anchoring is</span><b>2× stronger</b><span>than mechanical</span></p>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <article class="ch" id="ch-wire">
+      <div class="ch-copy">
+        <p class="eb"><b>04</b>Wire</p>
+        <h2 class="ch-h">We don’t do thin&nbsp;wires.</h2>
+        <p class="ch-p">Thin wires waste units. Ours are Havells/Polycab copper, 4 sq mm or thicker.</p>
+      </div>
+      <div class="ch-stage">
+        <figure class="shot" data-zoom=".9 .16 1.5">
+          <div class="shot-box fx-all" data-fig="wire" data-ar="1.3333" data-bleed="1.22" style="--ar:4/3">
+            <img class="base" src="img/cable-800.webp" srcset="img/cable-800.webp 800w, img/cable-1200.webp 1200w, img/cable-1600.webp 1600w" sizes="(max-width:900px) 120vw, 50vw" width="1600" height="1200" alt="Two copper wires, one marked Havells and one marked Polycab, both 4 sq mm" loading="lazy" decoding="async">
+            <canvas class="flow" data-live="wire" aria-hidden="true"></canvas>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <article class="ch" id="ch-inverter">
+      <div class="ch-copy">
+        <p class="eb"><b>05</b>Inverter</p>
+        <h2 class="ch-h">Your plant runs on the world’s No.&nbsp;1&nbsp;inverter.</h2>
+        <p class="ch-p">Sungrow, the brand behind India’s big solar parks. Havells on request.</p>
+      </div>
+      <div class="ch-stage">
+        <figure class="shot">
+          <div class="shot-box" data-ar="1" data-bleed=".86" style="--ar:1">
+            <img class="base" src="img/sungrow-720.webp" srcset="img/sungrow-720.webp 720w, img/sungrow-1080.webp 1080w, img/sungrow-1440.webp 1440w" sizes="(max-width:900px) 84vw, 42vw" width="1440" height="1440" alt="A solar inverter with the Sungrow name on its front" loading="lazy" decoding="async">
+            <div class="inv" data-live="inverter" data-own aria-hidden="true"><i></i><p><b>2.94</b>kW</p></div>
+          </div>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>

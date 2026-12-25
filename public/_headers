@@ -9,3 +9,5 @@
   Content-Type: text/vcard; charset=utf-8
 /reels/*
   Cache-Control: public, max-age=31536000, immutable
+/settings.js
+  Cache-Control: no-cache

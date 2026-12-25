@@ -1,11 +1,11 @@
 // The booking form, step by step, in the page or in the popup: node form.cjs W H tag inline|popup
-const { open, SHOTS } = require('./pw.cjs');
+const { open, SHOTS, BASE, at, book } = require('./pw.cjs');
 (async () => {
   const [,, W, H, tag, mode] = process.argv;
-  const s = await open('http://127.0.0.1:8791/index.html', +W, +H, { wait: 3000 }); const pg = s.pg, id = mode === 'popup' ? 'fm' : 'fi', host = mode === 'popup' ? '#bookModal' : '#bookInline';
+  const s = await open(mode === 'popup' ? BASE + '/' : at('/book'), +W, +H, { wait: 3000 }); const pg = s.pg, id = mode === 'popup' ? 'fm' : 'fi', host = mode === 'popup' ? '#bookModal' : '#bookInline';
   await s.ctx.route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' })); await s.ctx.route('https://api.whatsapp.com/**', (r) => r.fulfill({ body: 'ok' }));
   const pic = async (n) => { await pg.waitForTimeout(700); if (mode === 'popup') await pg.screenshot({ path: `${SHOTS}/fo_${tag}_${n}.jpg`, type: 'jpeg', quality: 84 }); else { const e = await pg.$('.bk-form'); await e.screenshot({ path: `${SHOTS}/fo_${tag}_${n}.jpg`, type: 'jpeg', quality: 84 }); } };
-  if (mode === 'popup') { await pg.evaluate(() => document.querySelector('.hr-cta [data-book]').click()); await pg.waitForTimeout(700); }
+  if (mode === 'popup') { await book(pg); await pg.waitForTimeout(700); }
   else { const y = await s.topOf('#bookInline'); await s.scrollTo(y - 120, 1200); }
   const next = () => pg.click(host + ' [data-next]');
   await next(); await pic('0err');
