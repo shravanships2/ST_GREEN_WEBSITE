@@ -8,7 +8,7 @@
     var q = function (s) { return pz.querySelector(s); }, rig = q('.pz-rig'), tilt = q('.pz-tilt'), house = q('.pz-house'), pic = q('.pz-house > img'), note = q('.pz-note'), turnC = q('.pz-turn'), sunC = q('.pz-sun'), unitsC = q('.pz-units'), sign = q('.pz-sign');
     var lock = q('.pz-lock'), page = q('.pz-page'), roll = q('.pz-roll'), bars = all('.pz-bars i', pz), btns = all('[data-step]', root), lis = btns.map(function (b) { return b.parentNode; }), fills = lis.map(function (l) { return l.querySelector('em'); });
     var clock = el('pzClock'), when = el('pzWhen'), units = el('pzUnits'), pause = el('pzPause');
-    var H = onPage(q('[data-strip="pop"]'), { home: 'design', part: 'pop', w: 760, near: 10, keep: 9 }), DAY = Reel('popday', { home: 'design', part: 'popday', near: 13, keep: 1, got: function () { if (st.d >= 0) H.again(); } });
+    var H = onPage(q('[data-strip="pop"]'), { home: 'design', part: 'pop', w: 760, near: 8, keep: 16 }), DAY = Reel('popday', { home: 'design', part: 'popday', near: 13, keep: 1, got: function () { if (st.d >= 0) H.again(); } });
     var st = { b: 0, d: -1, n: 0 }, AT = [0, 2.1, 6.9, 11.1, 14.1], END = 18.3, BUILD = PACKS.pop[1] - 1, tl = null, trig = null, u = 3, W0 = 0, now = -1;
     var asked = { loop: 1, scroll: 1, picture: 1 }[SET.design3d] ? SET.design3d : 'loop', mode = '';
     (function () { var d = new Date(), h = d.getHours(), m = d.getMinutes(); el('pzTime').textContent = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m; el('pzDate').textContent = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); })();
@@ -120,6 +120,6 @@
       root.addEventListener('pointerleave', function () { ry(0); rx(0); });
     }
     nearing(root, '130% 0px', function () { H.load(); DAY.load(); });
-    new IntersectionObserver(function (es) { var on = es[es.length - 1].isIntersecting; REELS.forEach(function (r) { if (r.home === 'design') r.sleep(!on, 'far'); }); }, { rootMargin: '100% 0px' }).observe(root);
+    rests(root, H.reel); rests(root, DAY);
     return { set: set, mode: function () { return mode; }, tl: function () { return tl; } };
   })();

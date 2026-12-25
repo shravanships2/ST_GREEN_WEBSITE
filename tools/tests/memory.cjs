@@ -1,10 +1,8 @@
-const { open } = require('./pw.cjs');
-(async () => { const s = await open('http://127.0.0.1:8791/index.html', 390, 844, { wait: 2600, dpr: 3 }), pg = s.pg;
-  await pg.evaluate(() => { window.__open = 0; const c = window.createImageBitmap; window.createImageBitmap = function () { return c.apply(window, arguments).then((b) => { window.__open += b.width * b.height * 4; const w = b.width * b.height * 4, z = b.close.bind(b); b.close = () => { window.__open -= w; z(); }; return b; }); }; });
-  const st = await pg.evaluate(() => ['story', 'plan'].map((i) => { const e = document.getElementById(i); return [e.getBoundingClientRect().top + scrollY, e.offsetHeight]; })), mb = () => pg.evaluate(() => Math.round(window.__open / 1048576)), o = [];
-  for (const [k, p] of [[0, 0.1], [0, 0.35], [0, 0.55], [0, 0.7], [0, 0.95]]) { const a = st[k][0] + (st[k][1] - 844) * p; await s.scrollTo(Math.round(a), 1800); o.push('story ' + p + ': ' + await mb()); }
-  await s.scrollTo(Math.round(st[1][0] - 844 * 1.6), 1200); o.push('between: ' + await mb());
-  for (const p of [0.05, 0.3, 0.6, 0.95]) { await s.scrollTo(Math.round(st[1][0] + (st[1][1] - 844) * p), 1800); o.push('plan ' + p + ': ' + await mb()); }
-  await s.scrollTo(await s.topOf('#book'), 1500); o.push('at the form: ' + await mb());
-  await s.scrollTo(Math.round(st[0][0] + (st[0][1] - 844) * 0.5), 1500); o.push('back in the film: ' + await mb()); 
-  console.log('MB of unpacked pictures\n ' + o.join('\n '), '\nerrors', JSON.stringify(s.errs.filter((e) => !/404/.test(e)))); await s.b.close(); })();
+// How many megabytes of unpacked pictures a phone holds at once, down every page with moving pictures: node memory.cjs
+const { open, BASE } = require('./pw.cjs');
+const STOPS = { '/': [['story', 0.1], ['story', 0.35], ['story', 0.6], ['story', 0.95], ['design', 0], ['care', 0], ['calc', 0], ['questions', 0], ['story', 0.5]], '/system': [['story', 0.1], ['story', 0.35], ['story', 0.7], ['story', 0.95], ['try', 0], ['visit', 0]], '/3d-design': [['plan', 0.05], ['plan', 0.3], ['plan', 0.6], ['plan', 0.95], ['design', 0], ['visit', 0]], '/surya-kavach': [['top', 0], ['washes', 0], ['units', 0], ['top', 0]] };
+(async () => { for (const page of Object.keys(STOPS)) { const s = await open(BASE + page, 390, 844, { wait: 1200, dpr: 3 }), pg = s.pg, o = [];
+  await pg.addInitScript(() => { window.__open = 0; const c = window.createImageBitmap; window.createImageBitmap = function () { return c.apply(window, arguments).then((b) => { const w = b.width * b.height * 4, z = b.close.bind(b); window.__open += w; b.close = () => { window.__open -= w; z(); }; return b; }); }; });
+  await pg.reload(); await pg.waitForTimeout(1800); const mb = () => pg.evaluate(() => Math.round(window.__open / 1048576));
+  for (const [id, p] of STOPS[page]) { const st = await pg.evaluate((i) => { const e = document.getElementById(i), r = e.getBoundingClientRect(); return [r.top + scrollY, e.offsetHeight]; }, id); await s.scrollTo(Math.round(st[0] + Math.max(0, st[1] - 844) * p), 2600); o.push(id + (p ? ' ' + p : '') + ': ' + await mb()); }
+  const c = await s.ctx.newCDPSession(pg); await c.send('Performance.enable'); const m = (await c.send('Performance.getMetrics')).metrics, g = (n) => m.find((x) => x.name === n).value; console.log(page, 'MB of pictures  ' + o.join(' | ') + '  || script memory ' + Math.round(g('JSHeapUsedSize') / 1048576) + ' MB, elements ' + g('Nodes'), s.errs.length ? s.errs : ''); await s.b.close(); } })();

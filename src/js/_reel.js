@@ -3,6 +3,7 @@
      ones between them, so it can be shown long before all of it has arrived. Only the pictures near the one on show are kept unpacked. */
   var PACKS = {{REELS}};                          // name: [file, how many pictures]
   var SLOW = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+  var THIN = SLOW || !!(navigator.connection && /3g/.test(navigator.connection.effectiveType || ''));      // here what only decorates stays a still picture
   function lerp(a, b, f) { return a + (b - a) * f; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function soft(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }

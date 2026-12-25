@@ -1206,6 +1206,8 @@ html[lang^="hi"] .is-en{display:none}
   .pz-pause{bottom:auto;top:calc(var(--u) * 206 - 40px)}
 }
 @media (max-width:760px){.ph3.is-scroll .ph3-in{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.ph3.is-scroll .ph3-copy > .bt-link{display:none}}
+@media (max-width:760px) and (max-height:700px){.ph3.is-scroll .ph3-copy .eb{display:none}.ph3.is-scroll .ph3-copy .h2n{font-size:23px}}
+@media (max-width:760px) and (max-height:600px){.ph3.is-scroll .ph3-copy .h2n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-height:640px) and (min-width:901px){.ph3-copy{gap:12px}.ph3-steps button{padding:8px 0}}
 .ph3 .bt-link{color:var(--text);border-color:var(--rule)}
 .ph3 .bt-link:hover{color:var(--sun);border-color:var(--sun)}
@@ -1812,6 +1814,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img, #tour img, #
      ones between them, so it can be shown long before all of it has arrived. Only the pictures near the one on show are kept unpacked. */
   var PACKS = {"anchor":["reels/anchor-89e6bc91.bin",64],"film":["reels/film-ea290d65.bin",187],"sky1":["reels/sky1-3033cfa3.bin",24],"sky2":["reels/sky2-15c0b51c.bin",24],"sky3":["reels/sky3-2be92e97.bin",24]};                          // name: [file, how many pictures]
   var SLOW = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+  var THIN = SLOW || !!(navigator.connection && /3g/.test(navigator.connection.effectiveType || ''));      // here what only decorates stays a still picture
   function lerp(a, b, f) { return a + (b - a) * f; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function soft(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
@@ -2157,6 +2160,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img, #tour img, #
     var s, box = c.closest('.shot-box, .pz-house, .sh, .wy-pic, .ws-fig');
     o.ready = function () { box.classList.add('has-strip'); }; o.reel = Reel(o.part, { home: o.home, part: o.part, near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
     s = Strip(c, o); s.reel = o.reel; return s;
+  }
+  function rests(node, reel) {                    // far from the screen a reel lets go of the pictures it keeps ready
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { reel.sleep(!es[es.length - 1].isIntersecting, 'far'); }, { rootMargin: '70% 0px' }).observe(node);
   }
 
   /* ---------------- the foot of the pillar, and the roof that is built up, turned by hand and followed through its day ---------------- */

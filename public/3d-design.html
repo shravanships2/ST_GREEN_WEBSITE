@@ -1207,6 +1207,8 @@ html[lang^="hi"] .is-en{display:none}
   .pz-pause{bottom:auto;top:calc(var(--u) * 206 - 40px)}
 }
 @media (max-width:760px){.ph3.is-scroll .ph3-in{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.ph3.is-scroll .ph3-copy > .bt-link{display:none}}
+@media (max-width:760px) and (max-height:700px){.ph3.is-scroll .ph3-copy .eb{display:none}.ph3.is-scroll .ph3-copy .h2n{font-size:23px}}
+@media (max-width:760px) and (max-height:600px){.ph3.is-scroll .ph3-copy .h2n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-height:640px) and (min-width:901px){.ph3-copy{gap:12px}.ph3-steps button{padding:8px 0}}
 .ph3 .bt-link{color:var(--text);border-color:var(--rule)}
 .ph3 .bt-link:hover{color:var(--sun);border-color:var(--sun)}
@@ -1806,6 +1808,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img, #tour img, #
      ones between them, so it can be shown long before all of it has arrived. Only the pictures near the one on show are kept unpacked. */
   var PACKS = {"build":["reels/build-bad64249.bin",44],"day":["reels/day-13b35c9b.bin",13],"pop":["reels/pop-019f772a.bin",64],"popday":["reels/popday-ea7bbd0f.bin",13],"spin":["reels/spin-36d9c4ae.bin",60]};                          // name: [file, how many pictures]
   var SLOW = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+  var THIN = SLOW || !!(navigator.connection && /3g/.test(navigator.connection.effectiveType || ''));      // here what only decorates stays a still picture
   function lerp(a, b, f) { return a + (b - a) * f; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function soft(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
@@ -1930,6 +1933,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img, #tour img, #
     var s, box = c.closest('.shot-box, .pz-house, .sh, .wy-pic, .ws-fig');
     o.ready = function () { box.classList.add('has-strip'); }; o.reel = Reel(o.part, { home: o.home, part: o.part, near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
     s = Strip(c, o); s.reel = o.reel; return s;
+  }
+  function rests(node, reel) {                    // far from the screen a reel lets go of the pictures it keeps ready
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { reel.sleep(!es[es.length - 1].isIntersecting, 'far'); }, { rootMargin: '70% 0px' }).observe(node);
   }
 
   /* ---------------- the foot of the pillar, and the roof that is built up, turned by hand and followed through its day ---------------- */
@@ -2592,7 +2598,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img, #tour img, #
     var q = function (s) { return pz.querySelector(s); }, rig = q('.pz-rig'), tilt = q('.pz-tilt'), house = q('.pz-house'), pic = q('.pz-house > img'), note = q('.pz-note'), turnC = q('.pz-turn'), sunC = q('.pz-sun'), unitsC = q('.pz-units'), sign = q('.pz-sign');
     var lock = q('.pz-lock'), page = q('.pz-page'), roll = q('.pz-roll'), bars = all('.pz-bars i', pz), btns = all('[data-step]', root), lis = btns.map(function (b) { return b.parentNode; }), fills = lis.map(function (l) { return l.querySelector('em'); });
     var clock = el('pzClock'), when = el('pzWhen'), units = el('pzUnits'), pause = el('pzPause');
-    var H = onPage(q('[data-strip="pop"]'), { home: 'design', part: 'pop', w: 760, near: 10, keep: 9 }), DAY = Reel('popday', { home: 'design', part: 'popday', near: 13, keep: 1, got: function () { if (st.d >= 0) H.again(); } });
+    var H = onPage(q('[data-strip="pop"]'), { home: 'design', part: 'pop', w: 760, near: 8, keep: 16 }), DAY = Reel('popday', { home: 'design', part: 'popday', near: 13, keep: 1, got: function () { if (st.d >= 0) H.again(); } });
     var st = { b: 0, d: -1, n: 0 }, AT = [0, 2.1, 6.9, 11.1, 14.1], END = 18.3, BUILD = PACKS.pop[1] - 1, tl = null, trig = null, u = 3, W0 = 0, now = -1;
     var asked = { loop: 1, scroll: 1, picture: 1 }[SET.design3d] ? SET.design3d : 'loop', mode = '';
     (function () { var d = new Date(), h = d.getHours(), m = d.getMinutes(); el('pzTime').textContent = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m; el('pzDate').textContent = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); })();
@@ -2704,7 +2710,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img, #tour img, #
       root.addEventListener('pointerleave', function () { ry(0); rx(0); });
     }
     nearing(root, '130% 0px', function () { H.load(); DAY.load(); });
-    new IntersectionObserver(function (es) { var on = es[es.length - 1].isIntersecting; REELS.forEach(function (r) { if (r.home === 'design') r.sleep(!on, 'far'); }); }, { rootMargin: '100% 0px' }).observe(root);
+    rests(root, H.reel); rests(root, DAY);
     return { set: set, mode: function () { return mode; }, tl: function () { return tl; } };
   })();
 

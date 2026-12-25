@@ -45,3 +45,6 @@
     o.ready = function () { box.classList.add('has-strip'); }; o.reel = Reel(o.part, { home: o.home, part: o.part, near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
     s = Strip(c, o); s.reel = o.reel; return s;
   }
+  function rests(node, reel) {                    // far from the screen a reel lets go of the pictures it keeps ready
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { reel.sleep(!es[es.length - 1].isIntersecting, 'far'); }, { rootMargin: '70% 0px' }).observe(node);
+  }

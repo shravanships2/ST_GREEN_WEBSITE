@@ -14,7 +14,7 @@ def reel(name, files, w, q, aq=80, mode='RGBA'):
 have = lambda d: sorted(glob.glob(Z + d + '/[0-9]*.png'))
 if 'pop' in want: f = have('pop'); reel('pop', f if len(f) == 64 else [x for x in f if int(os.path.basename(x)[:3]) % 2 == 0] + [Z + 'pop/063.png'], 760, 60)
 if 'popday' in want: reel('popday', have('popsun'), 760, 62)
-if 'shield' in want: reel('shield', have('shield'), 600, 74, 88)
+if 'shield' in want: reel('shield', have('shield'), 540, 56, 66)
 if 'wash' in want: reel('wash', have('wash'), 560, 58, mode='RGB')
 if 'home' in want: Image.open(Z + 'why/home-off.png').convert('RGB').resize((480, 600), Image.LANCZOS).save(S + 'public/img/why/home-off.webp', 'WEBP', quality=72, method=6)
 if 'shieldpic' in want: f = have('shield'); im = Image.open(f[len(f) // 2]).convert('RGBA'); im.save(S + 'public/img/shield-600.webp', 'WEBP', quality=84, method=6, alpha_quality=92); print(os.path.getsize(S + 'public/img/shield-600.webp') // 1024, 'KB')
