@@ -5,17 +5,17 @@
     function cv(n) { return document.querySelector('[data-strip="' + n + '"]'); }
     function shown(c) { return function () { c.closest('.shot-box').classList.add('has-strip'); }; }      // from now on the canvas stands in for the still picture under it
     function strip(c, o) {
-      var s; o.ready = shown(c); o.reel = Reel(function (i) { return o.dir + pad(i, 2) + '.webp'; }, o.n, { near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
+      var s; o.ready = shown(c); o.reel = Reel(function (i) { return o.dir + pad(i, 2) + '.webp'; }, o.n, { home: o.home, part: o.part, near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
       s = Strip(c, o); s.reel = o.reel; return s;
     }
     var a = cv('anchor'), b = cv('build'), d = cv('day');
-    if (a) STRIPS.anchor = strip(a, { dir: 'img/anchor/', n: {{N_ANCHOR}}, base: 'img/anchor/slab.webp', w: 1080, near: 10, keep: 12 });
+    if (a) STRIPS.anchor = strip(a, { home: 'story', part: 'anchor', dir: 'img/anchor/', n: {{N_ANCHOR}}, base: 'img/anchor/slab.webp', w: 1080, near: 10, keep: 12 });
     if (!b || !d) return;
-    STRIPS.day = strip(d, { dir: 'img/roof/d', n: 13, w: 1120, near: 13, keep: 1 });
+    STRIPS.day = strip(d, { home: 'plan', part: 'day', dir: 'img/roof/d', n: 13, w: 1120, near: 13, keep: 1 }); STRIPS.day.show(6);      // it takes over from the finished roof, which stands at noon
 
     // built up by the scroll; once it stands it turns by itself, and a finger or the mouse can take it round
-    var A = strip(b, { dir: 'img/roof/b', n: {{N_BUILD}}, w: 960, near: 9, keep: 11 }), S = {{N_SPIN}}, box = b.closest('.shot-box'), hint = box.querySelector('.hint');
-    var spin = Reel(function (i) { return 'img/roof/s' + pad(i, 2) + '.webp'; }, S, { near: 9, keep: 10, round: true, got: function () { if (turning) A.again(); } });
+    var A = strip(b, { home: 'plan', part: 'build', dir: 'img/roof/b', n: {{N_BUILD}}, w: 960, near: 9, keep: 11 }), S = {{N_SPIN}}, box = b.closest('.shot-box'), hint = box.querySelector('.hint');
+    var spin = Reel(function (i) { return 'img/roof/s' + pad(i, 2) + '.webp'; }, S, { home: 'plan', part: 'spin', near: 9, keep: 10, round: true, got: function () { if (turning) A.again(); } });
     var ang = 0, vel = 0, auto = 0, idle = 0, down = null, free = false, turning = false, raf = 0, last = 0;
     function mod(x) { return ((x % S) + S) % S; }
     function put() { A.use(spin); A.show(mod(ang)); }

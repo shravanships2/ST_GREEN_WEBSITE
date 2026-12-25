@@ -29,8 +29,10 @@
     var at = first ? null : document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.4), top = 0; at = at && at.closest('section, footer'); if (at) top = at.getBoundingClientRect().top;
     turn(hi); root.lang = hi ? 'hi-IN' : 'en-IN'; document.title = tr(TITLE);
     Array.prototype.forEach.call(document.querySelectorAll('.js-lang'), function (b) { b.textContent = hi ? 'English' : 'हिन्दी'; b.lang = hi ? 'en' : 'hi'; b.setAttribute('aria-label', hi ? 'Read this page in English' : 'यह पेज हिन्दी में पढ़ें'); });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://wa.me/' + CONFIG.WHATSAPP + '"]'), function (a) { if (!a.closest('[data-own]')) a.href = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(tr(CONFIG.HELLO)); });
     relang.forEach(function (f) { f(); });
     if (at) jump(window.scrollY + at.getBoundingClientRect().top - top);      // what he was looking at stays where it is
-    if (!first) store('lang', l);
+    if (first) return;
+    store('lang', l); try { if (/[?&]lang=/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])lang=(hi|en)&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}      // a link's ?lang= has done its work
   }
   var TITLE = document.title;

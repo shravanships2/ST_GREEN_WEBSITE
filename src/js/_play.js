@@ -5,7 +5,7 @@
     var b = el('stPlay'), S = STORIES[0], raf = 0, last = 0, y = 0, rest = 0, loop = /[?&]play\b/.test(location.search); if (!b || !S) return; if (REDUCE) { b.hidden = true; el('stRail').classList.remove('has-play'); return; }
     var lock = null;
     function awake(on) { try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { if (raf) lock = l; else l.release(); }, function () {}); else if (lock) { lock.release(); lock = null; } } catch (e) {} }      // the screen does not go dark while it plays
-    function set(on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.lastElementChild.textContent = tr(on ? 'Pause' : 'Play'); }
+    function set(on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.lastElementChild.textContent = tr(on ? 'Pause' : 'Play'); b.setAttribute('aria-label', b.lastElementChild.textContent); }
     relang.push(function () { set(!!raf); }); set(false);
     function stop() { if (!raf) return; cancelAnimationFrame(raf); raf = 0; set(false); awake(false); if (lenis) lenis.start(); }
     function step(t) {

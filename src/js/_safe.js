@@ -25,6 +25,9 @@
     }, { rootMargin: '10% 0px' });
     film1.observe(el('system'));
     film1.observe(el('story'));
+    ['story', 'plan'].forEach(function (id) {      // a story far away lets go of the pictures it keeps ready, and has them ready again before the visitor is back
+      new IntersectionObserver(function (es) { var on = es[es.length - 1].isIntersecting; REELS.forEach(function (r) { if (r.home === id) r.sleep(!on, 'far'); }); }, { rootMargin: '130% 0px' }).observe(el(id));
+    });
     if (STRIPS.build) {                           // the roof's pictures: well before the visitor gets there, and after the film's
       var roof1 = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { roof1.disconnect(); if (!REDUCE) STRIPS.build.load(); STRIPS.day.load(); } }, { rootMargin: '120% 0px' });
       roof1.observe(el('design'));

@@ -9,7 +9,7 @@
     var M = {{FILM}}, N = M.cam.length, F = M.fly, K = M.h / M.w, DIR = 'img/pillar/', pos = 0, queued = 0, W = 0, H = 0;
     var tags = Array.prototype.slice.call(box.querySelectorAll('.fl-n')), tagW = [[0, 0], [0, 0]], boxW = 0, boxH = 0;      // the two names, their size, and the box they stand in
     var guest = null, come = 0, still = { b: 0, y: 0 }, resting = 0, seen = false;      // the second pillar and how far it has come; the picture on the page that the film starts from
-    var reel = Reel(function (i) { return DIR + pad(i, 3) + '.webp'; }, N, { near: 9, keep: 16, order: order, got: again, fail: function () { box.classList.add('is-still'); } }), pic = reel.pic;
+    var reel = Reel(function (i) { return DIR + pad(i, 3) + '.webp'; }, N, { home: 'story', part: 'film', near: 9, keep: 16, order: order, got: again, fail: function () { box.classList.add('is-still'); } }), pic = reel.pic;
     function order(slow) {                        // the flight before the rest
       var out = [], had = {};
       function add(a, b, s) { for (var i = a; i < b; i += s) if (!had[i]) { had[i] = 1; out.push(i); } }
@@ -68,7 +68,7 @@
     function wet() { if (pos < F - 1) return 0; var i = Math.floor(pos) - F + 1, r = M.rain; return lerp(r[i] || 0, r[i + 1] || 0, pos % 1); }
     function skyAt(i) {                           // the clouds of resting place i: small pictures and the mask that keeps them behind the pillars
       if (skies[i]) return skies[i];
-      var s = skies[i] = { mask: new Image(), reel: Reel(function (j) { return 'img/sky/' + (i + 1) + pad(j, 2) + '.webp'; }, M.loops[i][1], { near: 30, keep: 1, round: true }) };
+      var s = skies[i] = { mask: new Image(), reel: Reel(function (j) { return 'img/sky/' + (i + 1) + pad(j, 2) + '.webp'; }, M.loops[i][1], { home: 'story', near: 30, keep: 1, round: true }) };
       s.mask.src = 'img/sky/' + (i + 1) + '-mask.webp'; s.reel.load(); s.reel.at(0); return s;
     }
     function weather() {
@@ -103,7 +103,7 @@
       if (!near || document.hidden || box.parentNode.style.visibility === 'hidden') { last = 0; return; }
       var i = -1; M.loops.forEach(function (l, k) { if (Math.abs(pos - l[0]) < 7) skyAt(k); if (Math.abs(pos - l[0]) < 0.03) i = k; });
       held = i >= 0 ? held + dt : 0;
-      if (i >= 0 && sky.a < 0.02) sky.on = i;
+      if (i >= 0 && sky.a < 0.02 && i !== sky.on) { if (skies[sky.on]) skies[sky.on].reel.sleep(true, 'off'); sky.on = i; if (skies[i]) skies[i].reel.sleep(false, 'off'); }
       var want = i >= 0 && i === sky.on && held > 0.2 ? 1 : 0; sky.a = clamp(sky.a + (want ? dt / 0.7 : -dt / 0.16), 0, 1);
       sky.k = 1 - sky.k; if (sky.k || wet() > 0.01) paint();      // clouds are slow: every second picture is enough for them
       if (wet() > 0.01 || i >= 0 || sky.a > 0) turn = requestAnimationFrame(tick); else last = 0;

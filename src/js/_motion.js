@@ -58,6 +58,7 @@
     var root = S.root, tl = gsap.timeline({ defaults: { ease: 'power2.out' } }), t = 0.2, marks = [], rests = [], zones = [], trig;
     function lines(n, to, d) { var o = vars(n, to); o.duration = d; o.ease = 'none'; return o; }
     root.classList.add('is-live'); root.classList.toggle('is-swap', swap);
+    function ready(part, a, b) { zones.push({ a: a - 2.2, b: b + 1.6, on: function (v) { REELS.forEach(function (r) { if (r.part === part) r.sleep(!v, 'off'); }); } }); }      // the pictures of a part that is not near lie packed
     function leave(s, at) {                       // the picture on show goes: the camera moves in on one spot of it, or it simply steps back
       if (s.n) tl.to(s.box, lines(s.n, 0, 0.14), at);
       if (s.say.length) tl.to(s.say, { autoAlpha: 0, duration: 0.16, ease: 'none' }, at);
@@ -121,7 +122,7 @@
             .to(s.lift, { yPercent: REDUCE ? 0 : -15, duration: 0.95, ease: 'power1.inOut' }, t + 0.12).to(s.lift, { autoAlpha: 0, duration: 0.42, ease: 'none' }, t + 0.66);
           t += 0.95;
         }
-        if (s.film) { t = roll(s, t); return; }
+        if (s.film) { t = roll(s, t); ready('film', came, t); return; }
         if (s.sname === 'anchor' && s.strip) {    // drilled, filled, the rods set, the pillar on them: then the still picture takes over, sharper, with its label
           var an = { p: 0 }; tl.to(an, { p: s.strip.last, duration: 3.6, ease: 'none', onUpdate: function () { s.strip.show(an.p); } }, t + 0.05).to(s.box, { '--end': 1, duration: 0.14, ease: 'none' }, t + 3.66);
           [[0, 21], [23, 40], [42, 50], [56, 63]].forEach(function (f, i) {      // one word for what is being done, from picture to picture
@@ -131,7 +132,7 @@
         if (s.sname === 'build') {                // the plant goes up on the roof while the roof turns; then it stands there to be turned by hand
           if (s.strip) {
             var bu = { p: 0 }; tl.to(bu, { p: s.strip.last, duration: 2.9, ease: 'none', onUpdate: function () { s.strip.show(bu.p); } }, t + 0.05); t += 2.95;
-            zones.push({ a: t, b: t + 1.25, on: s.strip.free }); tl.to(s.hint, { autoAlpha: 1, duration: 0.25, ease: 'none' }, t + 0.05).to(s.hint, { autoAlpha: 0, duration: 0.2, ease: 'none' }, t + 1.2);
+            zones.push({ a: t, b: t + 2.1, on: s.strip.free }); tl.to(s.hint, { autoAlpha: 1, duration: 0.25, ease: 'none' }, t + 0.05).to(s.hint, { autoAlpha: 0, duration: 0.2, ease: 'none' }, t + 2); t += 0.35;
           }
           t += 0.6;
         }
@@ -144,6 +145,7 @@
         for (var i = 0; i < s.n; i++) { var o = {}; o['--a' + i] = 1; o.duration = 0.42; tl.to(s.box, o, t + 0.05 + i * 0.16); }
         if (!si) rests.push(t + 0.5);             // where a link to this part stops: its first picture, label drawn
         t += 0.9 + (s.n ? 0.25 : 0) + (c.shots.length === 1 ? 0.35 : 0) + (s.live === 'wire' || s.live === 'inverter' ? 0.35 : 0);
+        if (s.sname) { ready(s.sname, came, t); if (s.sname === 'build') ready('spin', came, t); }
         if (s.live && !REDUCE) zones.push({ a: came - 0.3, b: t + 0.3, on: ALIVE[s.live] });
       });
       var bar = S.rail[ci] && S.rail[ci].querySelector('b');
