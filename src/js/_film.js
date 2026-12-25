@@ -50,8 +50,8 @@
       }
       g.globalAlpha = 1;
       if (pos < F + 5 || pos > N - 6) { g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgb(2,1,0)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }      // and what it lost, wherever the page shows behind the pillars: no edge then
-      weather();
-      if (!seen) { seen = true; cv.style.visibility = 'visible'; }
+      clouds();
+      if (!seen) { seen = true; cv.style.visibility = wx.style.visibility = 'visible'; }
       if (pos > F - 4) {
         var y = Math.min(0.9, Y(M.names[2]) / H);      // on the block, or as low as the place allows
         chip(0, X(M.names[0] - (pos < F ? (1 - come) * M.from : 0)) / W, y); chip(1, X(M.names[1]) / W, y);
@@ -64,29 +64,40 @@
     }
 
     // ---- what goes on by itself
+    var moved = 0; window.addEventListener('scroll', function () { moved = performance.now(); }, { passive: true });
     var rain = null, now = 0, turn = 0, last = 0, near = false, sky = { k: 0, on: -1, a: 0 }, skies = {}, veil = null, held = 0;
     function wet() { if (pos < F - 1) return 0; var i = Math.floor(pos) - F + 1, r = M.rain; return lerp(r[i] || 0, r[i + 1] || 0, pos % 1); }
     function skyAt(i) {                           // the clouds of resting place i: small pictures and the mask that keeps them behind the pillars
       if (skies[i]) return skies[i];
       var s = skies[i] = { mask: new Image(), reel: Reel(function (j) { return 'img/sky/' + (i + 1) + pad(j, 2) + '.webp'; }, M.loops[i][1], { home: 'story', near: 30, keep: 1, round: true }) };
-      s.mask.src = 'img/sky/' + (i + 1) + '-mask.webp'; s.reel.load(); s.reel.at(0); return s;
+      s.mask.src = 'img/sky/' + (i + 1) + '-mask.webp'; s.reel.sleep(true, 'off'); s.reel.load(); return s;      // fetched on the way, unpacked when the page stands still
     }
-    function weather() {
-      var r = REDUCE ? 0 : wet();
+    // the rain has a canvas of its own over the picture, a little coarser: it is redrawn all the time, and the picture under it only when the page moves
+    var wx = document.createElement('canvas'), wg = wx.getContext('2d'), Q = 0.64, wetted = false, shade = 0, blob = null; wx.setAttribute('aria-hidden', 'true'); cv.insertAdjacentElement('afterend', wx);
+    function drops() {
+      var r = REDUCE ? 0 : wet(), g = wg, w = Math.round(W * Q), h = Math.round(H * Q);
+      if (wx.width !== w || wx.height !== h) { wx.width = w; wx.height = h; }
+      if (wetted) g.clearRect(0, 0, w, h); wetted = r > 0.01 || shade > 0.01; if (!wetted) return;
+      var R = M.ring, open = pos >= R[2][0] && pos <= R[2][1];
+      g.save();
+      if (shade > 0.01) {                       // dry weather: the shadows of clouds go over the roof
+        if (!blob) { blob = document.createElement('canvas'); blob.width = blob.height = 128; var bg = blob.getContext('2d'), gr = bg.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(18,24,34,1)'); gr.addColorStop(0.55, 'rgba(18,24,34,.55)'); gr.addColorStop(1, 'rgba(18,24,34,0)'); bg.fillStyle = gr; bg.fillRect(0, 0, 128, 128); }
+        [[1.5, 1.25, 0.15, 0, 0.30], [1.1, 1.0, 0.21, 1.3, 0.55]].forEach(function (c) { var bw = w * c[0], bh = h * c[1]; g.globalAlpha = 0.24 * shade; g.drawImage(blob, (now * c[2] + c[3]) % (1 + c[0]) * w - bw, h * c[4] - bh / 2, bw, bh); }); g.globalAlpha = 1;
+      }
+      if (open) { g.beginPath(); g.rect(0, 0, w, h); R[0].forEach(function (c) { var q = R[1] * eye[0] * L.b * Q, x = X(c[0]) * Q, y = Y(c[1]) * Q; g.moveTo(x + q, y); g.arc(x, y, q, 0, 6.2832, true); }); g.clip('evenodd'); }      // it falls behind the glasses
       if (r > 0.01) {
         if (!rain) rain = Rain();
-        var R = M.ring, open = pos >= R[2][0] && pos <= R[2][1];
-        g.save();
-        if (open) { g.beginPath(); g.rect(0, 0, W, H); R[0].forEach(function (c) { var q = R[1] * eye[0] * L.b; g.moveTo(X(c[0]) + q, Y(c[1])); g.arc(X(c[0]), Y(c[1]), q, 0, 6.2832, true); }); g.clip('evenodd'); }      // it falls behind the glasses
-        rain.fall(g, W, H, now, r, W / 960);
+        rain.fall(g, w, h, now, r, w / 960);
         rain.splash(g, now, r, 46, function (u) {
-          var s = eye[0] * L.b / 960;
-          if (u[2] < 30) { var q = M.tops[u[2] % 2], a = u[0], b = u[1], x = lerp(lerp(q[0][0], q[1][0], a), lerp(q[3][0], q[2][0], a), b), y = lerp(lerp(q[0][1], q[1][1], a), lerp(q[3][1], q[2][1], a), b); return [X(x), Y(y), s * (0.8 + 0.5 * b)]; }
-          var v = Math.pow(u[1], 0.8), y0 = lerp(M.roof[0], M.roof[1], 0.4); return [X(u[0] * 1.2 - 0.1), Y(y0 + 0.01 + 0.36 * v), s * (0.7 + 1.5 * v)];
+          var s = eye[0] * L.b * Q / 960;
+          if (u[2] < 30) { var q = M.tops[u[2] % 2], a = u[0], b = u[1], x = lerp(lerp(q[0][0], q[1][0], a), lerp(q[3][0], q[2][0], a), b), y = lerp(lerp(q[0][1], q[1][1], a), lerp(q[3][1], q[2][1], a), b); return [X(x) * Q, Y(y) * Q, s * (0.8 + 0.5 * b)]; }
+          var v = Math.pow(u[1], 0.8), y0 = lerp(M.roof[0], M.roof[1], 0.4); return [X(u[0] * 1.2 - 0.1) * Q, Y(y0 + 0.01 + 0.36 * v) * Q, s * (0.7 + 1.5 * v)];
         });
-        rain.lightning(g, W, H, now, r);
-        g.restore();
+        rain.lightning(g, w, h, now, r);
       }
+      g.restore();
+    }
+    function clouds() {
       if (sky.on >= 0 && sky.a > 0.01) {          // the clouds: two of their pictures blended, cut out by the mask, laid over the picture at rest
         var S = skyAt(sky.on), at = M.loops[sky.on], t = (now * 3) % at[1], pr = S.reel.pair(t);
         if (pr && S.mask.complete && S.mask.naturalWidth) {
@@ -102,11 +113,13 @@
       turn = 0; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; now += dt;
       if (!near || document.hidden || box.parentNode.style.visibility === 'hidden') { last = 0; return; }
       var i = -1; M.loops.forEach(function (l, k) { if (Math.abs(pos - l[0]) < 7) skyAt(k); if (Math.abs(pos - l[0]) < 0.03) i = k; });
-      held = i >= 0 ? held + dt : 0;
-      if (i >= 0 && sky.a < 0.02 && i !== sky.on) { if (skies[sky.on]) skies[sky.on].reel.sleep(true, 'off'); sky.on = i; if (skies[i]) skies[i].reel.sleep(false, 'off'); }
-      var want = i >= 0 && i === sky.on && held > 0.2 ? 1 : 0; sky.a = clamp(sky.a + (want ? dt / 0.7 : -dt / 0.16), 0, 1);
-      sky.k = 1 - sky.k; if (sky.k || wet() > 0.01) paint();      // clouds are slow: every second picture is enough for them
-      if (wet() > 0.01 || i >= 0 || sky.a > 0) turn = requestAnimationFrame(tick); else last = 0;
+      held = i >= 0 && t - moved > 160 ? held + dt : 0;      // only when the page itself stands still: while it moves every picture belongs to the scroll
+      if (held > 0 && sky.a < 0.02 && (i !== sky.on || skies[i].reel.asleep())) { if (skies[sky.on] && sky.on !== i) skies[sky.on].reel.sleep(true, 'off'); sky.on = i; skies[i].reel.sleep(false, 'off'); }
+      var want = i >= 0 && i === sky.on && held > 0.15 ? 1 : 0; sky.a = clamp(sky.a + (want ? dt / 0.7 : -dt / 0.16), 0, 1);
+      sky.k = 1 - sky.k; if (sky.k && sky.a > 0) paint();      // clouds are slow: every second picture is enough for them
+      var calm = pos > F + 5 && pos < N - 14; shade = clamp(shade + (calm && wet() < 0.3 && t - moved > 160 ? dt / 1.4 : -dt / 0.4), 0, 1);
+      drops();
+      if (wet() > 0.01 || i >= 0 || sky.a > 0 || shade > 0 || calm) turn = requestAnimationFrame(tick); else { last = 0; if (wetted) drops(); }
     }
     function wake() { if (!turn && !REDUCE && near && W) turn = requestAnimationFrame(tick); }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; if (near) wake(); }).observe(box);
@@ -124,7 +137,7 @@
       pos = clamp(p, 0, N - 1); if (c !== undefined) come = c;
       if (resting < 0) cancelAnimationFrame(-resting); else clearTimeout(resting);
       resting = p < F - 1 ? setTimeout(rest, 170) : 0;
-      reel.at(pos); if (!turn || wet() < 0.01) paint(); if (pos >= F - 1) wake();
+      reel.at(pos); paint(); if (pos >= F - 1) wake(); else if (wetted) drops();
     }
     function size(w, h, sb, sy) {                 // the box on screen, in CSS pixels, and the picture the film starts from: its width and how far below the middle it stands
       var d = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(1, 1180 / (w * d));
@@ -137,7 +150,7 @@
       for (var i = F + 1; i < N; i++) if (M.t[i] >= t) return i - 1 + (t - M.t[i - 1]) / (M.t[i] - M.t[i - 1]);
       return N - 1;
     }
-    cv.style.visibility = 'hidden';               // until it has something to show, the picture under it stays in sight
+    cv.style.visibility = wx.style.visibility = 'hidden';               // until it has something to show, the picture under it stays in sight
     return { first: first, load: load, show: show, size: size, at: at, stop: function (i) { return M.loops[i][0]; }, fly: F - 1, last: N - 1 };
   })();
 

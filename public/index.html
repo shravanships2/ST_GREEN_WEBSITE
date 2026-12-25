@@ -894,6 +894,12 @@ html[lang^="hi"] .cap{font-size:12.5px}
 html[lang^="hi"] .say b{line-height:1.36;font-size:clamp(26px,3.1vw,42px)}
 html[lang^="hi"] .stry-rail span{font-size:12.5px;line-height:1.3}
 html[lang^="hi"] .ft-cols h3{font-size:14px}
+@media (max-width:350px){
+  html[lang^="hi"] .sdock-book{font-size:13.5px;gap:8px}
+}
+@media (max-width:560px) and (max-height:700px){
+  .tr-plates{aspect-ratio:1.44/1}
+}
 </style>
 </head>
 <body>
@@ -1548,6 +1554,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
      there. Only the pictures near the one on show are kept unpacked. */
   var VIA_IMG = !(window.fetch && window.createImageBitmap);
   var SLOW = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+  var LANES = 8; try { if (/h2|h3|quic/.test(performance.getEntriesByType('navigation')[0].nextHopProtocol)) LANES = 20; } catch (e) {}      // how many pictures are asked for at once: more where the server sends them side by side
   function lerp(a, b, f) { return a + (b - a) * f; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function soft(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
@@ -1589,7 +1596,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     }
     function load() {
       if (started) return; started = true; var todo = order(), live = 0;
-      (function more() { while (live < 8 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); } })();
+      (function more() { while (live < LANES && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); } })();
     }
     function at(p) {                              // the place on show: unpack what comes next, let go of what is far away
       if (p !== pos) way = p > pos ? 1 : -1; pos = p;
@@ -1612,58 +1619,80 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       if (a < 0) a = b; if (b >= n) b = a;
       return [a, b, b === a ? 0 : (p - a) / (b - a), b - a <= 1];
     }
-    var me = { n: n, home: o.home, part: o.part, pic: pic, one: one, load: load, at: at, pair: pair, sleep: sleep, started: function () { return started; } };
+    var me = { n: n, home: o.home, part: o.part, pic: pic, one: one, load: load, at: at, pair: pair, sleep: sleep, asleep: function () { return asleep; }, started: function () { return started; } };
     REELS.push(me); return me;
   }
 
-
-  /* ---------------- rain, drawn by the page itself: four sheets of streaks that fall at their own speeds, and drops that burst where they land. The film and the steel test use it ---------------- */
+  /* ---------------- rain, drawn by the page itself. The fine rain is two sheets of streaks that fall at their own speeds; the near drops
+     fall one by one; where they land they burst. Everything is drawn once at the start and then only laid down, so it costs a phone very
+     little. The film and the steel test use it ---------------- */
   function Rain() {
     // how many streaks on a picture of 960 x 1200, their shortest and longest, how thick, how clear, and how fast they fall (pixels a second)
-    var SHEETS = [[900, 18, 46, 1.1, 0.15, 1500], [420, 46, 100, 1.3, 0.19, 2300], [120, 90, 170, 2.2, 0.14, 3300], [20, 170, 320, 5, 0.07, 4300]], LEAN = -0.115;
-    var tiles = [], made = 0, bursts = [], flash = { at: 3 + Math.random() * 3, k: 0 };
+    var SHEETS = [[900, 18, 46, 1.1, 0.15, 1500], [420, 46, 100, 1.3, 0.19, 2300]], NEAR = [[120, 90, 170, 2.2, 0.14, 3300], [20, 170, 320, 5, 0.07, 4300]], LEAN = -0.115;
+    var tiles = [], falls = [], made = 0, burst = null, bursts = [], flash = { at: 3 + Math.random() * 3, k: 0 };
+    function sheet(w, h) { var c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; }
+    function streak(g, x, y, l, s, k, a) {        // a streak: sharp when thin, soft at its sides when it is close to the eye
+      for (var p = s[3] > 2 ? 3 : 1; p > 0; p--) { g.globalAlpha = a / (s[3] > 2 ? 2.2 : 1); g.lineWidth = Math.max(0.8, s[3] * k * p / (s[3] > 2 ? 2.2 : 1)); g.beginPath(); g.moveTo(x, y); g.lineTo(x + LEAN * l, y + l); g.stroke(); }
+    }
     function make(k) {                            // k: canvas pixels for one pixel of that picture
-      made = k; tiles = SHEETS.map(function (s) {
-        var c = document.createElement('canvas'), w = c.width = Math.round(500 * k), h = c.height = Math.round(740 * k), g = c.getContext('2d'), n = Math.round(s[0] * 500 * 740 / (960 * 1200)), i, dx, dy;
-        g.lineCap = 'round'; g.strokeStyle = '#F6F5F1';
+      made = k;
+      tiles = SHEETS.map(function (s) {
+        var c = sheet(500 * k, 740 * k), w = c.width, h = c.height, g = c.getContext('2d'), n = Math.round(s[0] * 500 * 740 / (960 * 1200)), i, dx, dy; g.lineCap = 'round'; g.strokeStyle = '#F6F5F1';
         for (i = 0; i < n; i++) {
           var x = Math.random() * w, y = Math.random() * h, l = (s[1] + Math.random() * (s[2] - s[1])) * k, a = s[4] * (0.45 + 0.55 * Math.random());
-          for (dx = 0; dx <= w; dx += w) for (dy = -h; dy <= 0; dy += h) {      // what runs over one side comes in on the other
-            for (var p = s[3] > 2 ? 3 : 1; p > 0; p--) { g.globalAlpha = a / (s[3] > 2 ? 2.2 : 1); g.lineWidth = Math.max(0.8, s[3] * k * p / (s[3] > 2 ? 2.2 : 1)); g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx + LEAN * l, y + dy + l); g.stroke(); }
-          }
+          for (dx = 0; dx <= w; dx += w) for (dy = -h; dy <= 0; dy += h) streak(g, x + dx, y + dy, l, s, k, a);      // what runs over one side comes in on the other
         }
         return { c: c, w: w, h: h, v: s[5] * k };
+      });
+      falls = NEAR.map(function (s) {
+        var kinds = [0, 1, 2, 3].map(function (j) { var l = lerp(s[1], s[2], j / 3) * k, e = s[3] * k * 1.6 + 2, c = sheet(-LEAN * l + 2 * e, l + 2 * e), g = c.getContext('2d'); g.lineCap = 'round'; g.strokeStyle = '#F6F5F1'; streak(g, c.width - e, e, l, s, k, s[4]); return c; }), d = [];
+        for (var i = 0; i < s[0]; i++) d.push([Math.random(), Math.random(), i % 4, 0.45 + 0.55 * Math.random()]);
+        return { kinds: kinds, d: d, v: s[5] * k, n: s[0] };
       });
     }
     function fall(g, W, H, t, level, k) {
       if (Math.abs(made - k) > 0.01) make(k);
-      g.globalAlpha = Math.min(1, level);
+      level = Math.min(1, level); g.globalAlpha = level;
       tiles.forEach(function (s) {
         var d = t * s.v, oy = d % s.h, ox = ((LEAN * d) % s.w + s.w) % s.w;
         for (var y = oy - s.h; y < H; y += s.h) for (var x = ox - s.w; x < W; x += s.w) g.drawImage(s.c, Math.round(x), Math.round(y));
       });
+      falls.forEach(function (f) {
+        var n = Math.min(f.n, Math.round(f.n * W * H / (k * k * 960 * 1200))), top = f.kinds[3].height, span = H + top;
+        for (var i = 0; i < n; i++) {
+          var q = f.d[i], c = f.kinds[q[2]], way = q[1] * span + t * f.v, y = way % span, x = (q[0] + 0.618 * Math.floor(way / span)) % 1 * (W - LEAN * span) + LEAN * y;
+          g.globalAlpha = level * q[3]; g.drawImage(c, x, y - top);
+        }
+      });
       g.globalAlpha = 1;
+    }
+    // a burst in eight moments and three shapes, drawn five times life size. S: that scale; every one stands in a place of 96 x 68
+    var S = 5, CW = 96, CH = 68;
+    function draw() {
+      burst = sheet(CW * 8, CH * 3); var g = burst.getContext('2d'); g.fillStyle = '#F7F6F2'; g.strokeStyle = '#EDECE6';
+      for (var v = 0; v < 3; v++) for (var m = 0; m < 8; m++) {
+        var u = (m + 0.5) / 8, cx = CW * (m + 0.5), cy = CH * v + 10.4 * S; g.globalAlpha = (1 - u) * 0.62;
+        for (var j = 0; j < 4; j++) { var an = -2.6 + j * 0.7 + v * 0.17, r = S * (1.5 + 6.5 * u) * (0.7 + 0.3 * Math.sin(j * 5 + v * 3)); g.beginPath(); g.arc(cx + r * Math.cos(an), cy + r * Math.sin(an) * (1.25 - 0.9 * u), S * (0.95 - 0.45 * u), 0, 6.3); g.fill(); }
+        g.globalAlpha = (1 - u) * 0.34; g.lineWidth = S * 0.55; g.beginPath(); g.ellipse(cx, cy, S * (2 + 6 * u), S * (0.6 + 1.7 * u), 0, 0, 6.3); g.stroke();
+      }
     }
     // land(u): a random place to land and how large it looks there: [x, y, size]
     function splash(g, t, level, n, land) {
-      g.fillStyle = '#F7F6F2'; g.strokeStyle = '#EDECE6';
+      if (!burst) draw(); g.globalAlpha = level;
       for (var i = 0; i < n; i++) {
-        var b = bursts[i]; if (!b || t > b.t + b.d || t < b.t - 1) { b = bursts[i] = { t: t + Math.random() * 0.22, d: 0.16 + Math.random() * 0.14, p: null, a: Math.random() }; }
+        var b = bursts[i]; if (!b || t > b.t + b.d || t < b.t - 1) { b = bursts[i] = { t: t + Math.random() * 0.22, d: 0.16 + Math.random() * 0.14, p: null }; }
         if (t < b.t) continue; if (!b.p) b.p = [Math.random(), Math.random(), i];
-        var q = land(b.p), u = (t - b.t) / b.d, s = q[2]; if (!q) continue;
-        g.globalAlpha = level * (1 - u) * 0.62;
-        for (var j = 0; j < 4; j++) { var an = -2.6 + j * 0.7 + b.a * 0.5, r = s * (1.5 + 6.5 * u) * (0.7 + 0.3 * Math.sin(j * 5 + b.a * 9)); g.beginPath(); g.arc(q[0] + r * Math.cos(an), q[1] + r * Math.sin(an) * (1.25 - 0.9 * u), s * (0.95 - 0.45 * u), 0, 6.3); g.fill(); }
-        g.globalAlpha = level * (1 - u) * 0.34; g.lineWidth = Math.max(0.7, s * 0.55); g.beginPath(); g.ellipse(q[0], q[1], s * (2 + 6 * u), s * (0.6 + 1.7 * u), 0, 0, 6.3); g.stroke();
+        var q = land(b.p), s = q[2] / S; g.drawImage(burst, CW * Math.min(7, Math.floor((t - b.t) / b.d * 8)), CH * (i % 3), CW, CH, q[0] - CW * s / 2, q[1] - 10.4 * S * s, CW * s, CH * s);
       }
       g.globalAlpha = 1;
     }
-    function sheet(g, W, H, t, level) {           // a far flash of lightning now and then: the picture lights up twice, softly
+    function lightning(g, W, H, t, level) {       // a far flash now and then: the picture lights up twice, softly
       if (t > flash.at + 0.5 || t < flash.at - 20) flash.at = t + 4 + Math.random() * 5;
       var u = t - flash.at; if (u < 0 || level < 0.8) return;
       var k = Math.max(Math.exp(-u * 16), u > 0.13 ? 0.75 * Math.exp(-(u - 0.13) * 9) : 0) * 0.13; if (k < 0.01) return;
       g.globalCompositeOperation = 'lighter'; g.globalAlpha = k; g.fillStyle = '#C9D6E4'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     }
-    return { fall: fall, splash: splash, lightning: sheet };
+    return { fall: fall, splash: splash, lightning: lightning };
   }
 
 
@@ -1718,8 +1747,8 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       }
       g.globalAlpha = 1;
       if (pos < F + 5 || pos > N - 6) { g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgb(2,1,0)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }      // and what it lost, wherever the page shows behind the pillars: no edge then
-      weather();
-      if (!seen) { seen = true; cv.style.visibility = 'visible'; }
+      clouds();
+      if (!seen) { seen = true; cv.style.visibility = wx.style.visibility = 'visible'; }
       if (pos > F - 4) {
         var y = Math.min(0.9, Y(M.names[2]) / H);      // on the block, or as low as the place allows
         chip(0, X(M.names[0] - (pos < F ? (1 - come) * M.from : 0)) / W, y); chip(1, X(M.names[1]) / W, y);
@@ -1732,29 +1761,40 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     }
 
     // ---- what goes on by itself
+    var moved = 0; window.addEventListener('scroll', function () { moved = performance.now(); }, { passive: true });
     var rain = null, now = 0, turn = 0, last = 0, near = false, sky = { k: 0, on: -1, a: 0 }, skies = {}, veil = null, held = 0;
     function wet() { if (pos < F - 1) return 0; var i = Math.floor(pos) - F + 1, r = M.rain; return lerp(r[i] || 0, r[i + 1] || 0, pos % 1); }
     function skyAt(i) {                           // the clouds of resting place i: small pictures and the mask that keeps them behind the pillars
       if (skies[i]) return skies[i];
       var s = skies[i] = { mask: new Image(), reel: Reel(function (j) { return 'img/sky/' + (i + 1) + pad(j, 2) + '.webp'; }, M.loops[i][1], { home: 'story', near: 30, keep: 1, round: true }) };
-      s.mask.src = 'img/sky/' + (i + 1) + '-mask.webp'; s.reel.load(); s.reel.at(0); return s;
+      s.mask.src = 'img/sky/' + (i + 1) + '-mask.webp'; s.reel.sleep(true, 'off'); s.reel.load(); return s;      // fetched on the way, unpacked when the page stands still
     }
-    function weather() {
-      var r = REDUCE ? 0 : wet();
+    // the rain has a canvas of its own over the picture, a little coarser: it is redrawn all the time, and the picture under it only when the page moves
+    var wx = document.createElement('canvas'), wg = wx.getContext('2d'), Q = 0.64, wetted = false, shade = 0, blob = null; wx.setAttribute('aria-hidden', 'true'); cv.insertAdjacentElement('afterend', wx);
+    function drops() {
+      var r = REDUCE ? 0 : wet(), g = wg, w = Math.round(W * Q), h = Math.round(H * Q);
+      if (wx.width !== w || wx.height !== h) { wx.width = w; wx.height = h; }
+      if (wetted) g.clearRect(0, 0, w, h); wetted = r > 0.01 || shade > 0.01; if (!wetted) return;
+      var R = M.ring, open = pos >= R[2][0] && pos <= R[2][1];
+      g.save();
+      if (shade > 0.01) {                       // dry weather: the shadows of clouds go over the roof
+        if (!blob) { blob = document.createElement('canvas'); blob.width = blob.height = 128; var bg = blob.getContext('2d'), gr = bg.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(18,24,34,1)'); gr.addColorStop(0.55, 'rgba(18,24,34,.55)'); gr.addColorStop(1, 'rgba(18,24,34,0)'); bg.fillStyle = gr; bg.fillRect(0, 0, 128, 128); }
+        [[1.5, 1.25, 0.15, 0, 0.30], [1.1, 1.0, 0.21, 1.3, 0.55]].forEach(function (c) { var bw = w * c[0], bh = h * c[1]; g.globalAlpha = 0.24 * shade; g.drawImage(blob, (now * c[2] + c[3]) % (1 + c[0]) * w - bw, h * c[4] - bh / 2, bw, bh); }); g.globalAlpha = 1;
+      }
+      if (open) { g.beginPath(); g.rect(0, 0, w, h); R[0].forEach(function (c) { var q = R[1] * eye[0] * L.b * Q, x = X(c[0]) * Q, y = Y(c[1]) * Q; g.moveTo(x + q, y); g.arc(x, y, q, 0, 6.2832, true); }); g.clip('evenodd'); }      // it falls behind the glasses
       if (r > 0.01) {
         if (!rain) rain = Rain();
-        var R = M.ring, open = pos >= R[2][0] && pos <= R[2][1];
-        g.save();
-        if (open) { g.beginPath(); g.rect(0, 0, W, H); R[0].forEach(function (c) { var q = R[1] * eye[0] * L.b; g.moveTo(X(c[0]) + q, Y(c[1])); g.arc(X(c[0]), Y(c[1]), q, 0, 6.2832, true); }); g.clip('evenodd'); }      // it falls behind the glasses
-        rain.fall(g, W, H, now, r, W / 960);
+        rain.fall(g, w, h, now, r, w / 960);
         rain.splash(g, now, r, 46, function (u) {
-          var s = eye[0] * L.b / 960;
-          if (u[2] < 30) { var q = M.tops[u[2] % 2], a = u[0], b = u[1], x = lerp(lerp(q[0][0], q[1][0], a), lerp(q[3][0], q[2][0], a), b), y = lerp(lerp(q[0][1], q[1][1], a), lerp(q[3][1], q[2][1], a), b); return [X(x), Y(y), s * (0.8 + 0.5 * b)]; }
-          var v = Math.pow(u[1], 0.8), y0 = lerp(M.roof[0], M.roof[1], 0.4); return [X(u[0] * 1.2 - 0.1), Y(y0 + 0.01 + 0.36 * v), s * (0.7 + 1.5 * v)];
+          var s = eye[0] * L.b * Q / 960;
+          if (u[2] < 30) { var q = M.tops[u[2] % 2], a = u[0], b = u[1], x = lerp(lerp(q[0][0], q[1][0], a), lerp(q[3][0], q[2][0], a), b), y = lerp(lerp(q[0][1], q[1][1], a), lerp(q[3][1], q[2][1], a), b); return [X(x) * Q, Y(y) * Q, s * (0.8 + 0.5 * b)]; }
+          var v = Math.pow(u[1], 0.8), y0 = lerp(M.roof[0], M.roof[1], 0.4); return [X(u[0] * 1.2 - 0.1) * Q, Y(y0 + 0.01 + 0.36 * v) * Q, s * (0.7 + 1.5 * v)];
         });
-        rain.lightning(g, W, H, now, r);
-        g.restore();
+        rain.lightning(g, w, h, now, r);
       }
+      g.restore();
+    }
+    function clouds() {
       if (sky.on >= 0 && sky.a > 0.01) {          // the clouds: two of their pictures blended, cut out by the mask, laid over the picture at rest
         var S = skyAt(sky.on), at = M.loops[sky.on], t = (now * 3) % at[1], pr = S.reel.pair(t);
         if (pr && S.mask.complete && S.mask.naturalWidth) {
@@ -1770,11 +1810,13 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       turn = 0; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; now += dt;
       if (!near || document.hidden || box.parentNode.style.visibility === 'hidden') { last = 0; return; }
       var i = -1; M.loops.forEach(function (l, k) { if (Math.abs(pos - l[0]) < 7) skyAt(k); if (Math.abs(pos - l[0]) < 0.03) i = k; });
-      held = i >= 0 ? held + dt : 0;
-      if (i >= 0 && sky.a < 0.02 && i !== sky.on) { if (skies[sky.on]) skies[sky.on].reel.sleep(true, 'off'); sky.on = i; if (skies[i]) skies[i].reel.sleep(false, 'off'); }
-      var want = i >= 0 && i === sky.on && held > 0.2 ? 1 : 0; sky.a = clamp(sky.a + (want ? dt / 0.7 : -dt / 0.16), 0, 1);
-      sky.k = 1 - sky.k; if (sky.k || wet() > 0.01) paint();      // clouds are slow: every second picture is enough for them
-      if (wet() > 0.01 || i >= 0 || sky.a > 0) turn = requestAnimationFrame(tick); else last = 0;
+      held = i >= 0 && t - moved > 160 ? held + dt : 0;      // only when the page itself stands still: while it moves every picture belongs to the scroll
+      if (held > 0 && sky.a < 0.02 && (i !== sky.on || skies[i].reel.asleep())) { if (skies[sky.on] && sky.on !== i) skies[sky.on].reel.sleep(true, 'off'); sky.on = i; skies[i].reel.sleep(false, 'off'); }
+      var want = i >= 0 && i === sky.on && held > 0.15 ? 1 : 0; sky.a = clamp(sky.a + (want ? dt / 0.7 : -dt / 0.16), 0, 1);
+      sky.k = 1 - sky.k; if (sky.k && sky.a > 0) paint();      // clouds are slow: every second picture is enough for them
+      var calm = pos > F + 5 && pos < N - 14; shade = clamp(shade + (calm && wet() < 0.3 && t - moved > 160 ? dt / 1.4 : -dt / 0.4), 0, 1);
+      drops();
+      if (wet() > 0.01 || i >= 0 || sky.a > 0 || shade > 0 || calm) turn = requestAnimationFrame(tick); else { last = 0; if (wetted) drops(); }
     }
     function wake() { if (!turn && !REDUCE && near && W) turn = requestAnimationFrame(tick); }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; if (near) wake(); }).observe(box);
@@ -1792,7 +1834,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       pos = clamp(p, 0, N - 1); if (c !== undefined) come = c;
       if (resting < 0) cancelAnimationFrame(-resting); else clearTimeout(resting);
       resting = p < F - 1 ? setTimeout(rest, 170) : 0;
-      reel.at(pos); if (!turn || wet() < 0.01) paint(); if (pos >= F - 1) wake();
+      reel.at(pos); paint(); if (pos >= F - 1) wake(); else if (wetted) drops();
     }
     function size(w, h, sb, sy) {                 // the box on screen, in CSS pixels, and the picture the film starts from: its width and how far below the middle it stands
       var d = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(1, 1180 / (w * d));
@@ -1805,7 +1847,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       for (var i = F + 1; i < N; i++) if (M.t[i] >= t) return i - 1 + (t - M.t[i - 1]) / (M.t[i] - M.t[i - 1]);
       return N - 1;
     }
-    cv.style.visibility = 'hidden';               // until it has something to show, the picture under it stays in sight
+    cv.style.visibility = wx.style.visibility = 'hidden';               // until it has something to show, the picture under it stays in sight
     return { first: first, load: load, show: show, size: size, at: at, stop: function (i) { return M.loops[i][0]; }, fly: F - 1, last: N - 1 };
   })();
 
@@ -2812,9 +2854,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       tl.to(pre, { autoAlpha: 1, duration: 0.24, ease: 'none' }, t); t += 0.42;
       tl.to([w1, cap], { autoAlpha: 1, y: 0, duration: 0.34 }, t + 0.1);
       t += 0.1; to(2.12, 1.2); t += 0.34;         // rain on both: one rusts from its edge
-      to(0, 0.85, true); t += 0.18;               // the sky clears
+      to(0, 0.85, true); t += 0.36;               // the sky clears
       tl.to(w1, { autoAlpha: 0, y: -12, duration: 0.2, ease: 'power2.in' }, t + 0.22).to(w2, { autoAlpha: 1, y: 0, duration: 0.32 }, t + 0.46);
-      to(1, 1.55, true); t += 0.22;                  // the same scratch on both, and the camera goes in on it
+      to(1, 1.55, true); t += 0.4;                  // the same scratch on both, and the camera goes in on it
       to(2, 1.6, true); t += 0.5;                     // one rusts, one closes
       to(99, 1.1); t += 0.5;                      // back out: years later
       return t;

@@ -75,4 +75,12 @@ they go on while the visitor rests. The clouds are 24 pictures each for the thre
 | The two steels of the steel test | `public/img/steel-*.webp`, `rust.webp` | `tools/media/3d/plate7.py`, `rusttile.py` |
 
 `src/js/_strip.js` plays them, `src/js/_roof.js` lets the finished roof be turned by hand, `src/js/_alive.js` draws the current in the wires, the
-inverter's display and the light over the panels, `src/js/_play.js` is the Play button. `tools/media/3d/jobs/` holds the exact commands.
+inverter's display and the light over the panels, `src/js/_play.js` is the Play button (a link that ends in
+`?play` starts the story on its own and loops it, for a screen in the office). `tools/media/3d/jobs/` holds the exact commands.
+
+## Tests
+
+With `python3 -m http.server 8791 --directory public --bind 127.0.0.1` running: `text.cjs` (every approved line stands on the page), `hindi.cjs`
+(both languages complete, the place on the page is kept), `fit.cjs` (twelve screen sizes in both languages), `popup.cjs` (the form never scrolls),
+`carry.cjs` (savings into the booking and the message), `turn.cjs` (the roof turned by hand), `try.cjs` (the steel test), `memory.cjs` (how many
+pictures a phone holds at once), `smooth.cjs` (pictures a second while scrolling).

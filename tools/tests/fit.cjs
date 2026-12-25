@@ -1,0 +1,8 @@
+const { open, SHOTS } = require('./pw.cjs');
+(async () => { const S = [[320, 568], [360, 640], [390, 844], [412, 915], [600, 960], [768, 1024], [844, 390], [900, 600], [1024, 768], [1280, 720], [1366, 625], [1920, 1080]]; let bad = 0;
+  for (const q of ['', '?lang=hi']) for (const [W, H] of S) { const s = await open('http://127.0.0.1:8791/index.html' + q, W, H, { wait: 1900, touch: W < 1100 }), pg = s.pg;
+    const r = await pg.evaluate(() => { const o = new Set(), vw = innerWidth; document.querySelectorAll('main *, footer *, header *').forEach((e) => { if (e.closest('svg, .gl-track, .shot-box, .stry-stage, [hidden], .sr, .skip') || getComputedStyle(e).visibility === 'hidden') return; const b = e.getBoundingClientRect(); if (b.width > 1 && (b.right > vw + 1.5 || b.left < -1.5)) o.add((e.id || e.className || e.tagName) + ''); });
+      const clip = [...document.querySelectorAll('button, .fm-opt, .bt, dt, dd, h1, h2, h3, .ch-p, .tr-names p')].filter((e) => e.offsetWidth && e.scrollWidth > e.clientWidth + 2 && !e.closest('[hidden], .gl-track, .shot-box')).map((e) => e.className || e.tagName + ':' + e.textContent.slice(0, 20));
+      const st = [...document.querySelectorAll('.stry.is-live')].map((x) => [...x.querySelectorAll('.shot-box')].map((b) => Math.round(b.offsetHeight))).map((a) => Math.min(...a)); return { sw: document.documentElement.scrollWidth, over: [...o].slice(0, 6), clip: [...new Set(clip)].slice(0, 6), smallest: st }; });
+    const no = r.sw > W || r.over.length || r.clip.length || Math.min(...r.smallest) < 120 || s.errs.filter((e) => !/404/.test(e)).length; if (no) bad++; console.log(no ? 'LOOK' : 'ok  ', q || 'en', W + 'x' + H, JSON.stringify(r)); await s.b.close(); }
+  console.log(bad ? bad + ' to look at' : 'all fit'); })();

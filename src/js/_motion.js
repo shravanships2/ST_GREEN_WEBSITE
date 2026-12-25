@@ -165,9 +165,9 @@
       tl.to(pre, { autoAlpha: 1, duration: 0.24, ease: 'none' }, t); t += 0.42;
       tl.to([w1, cap], { autoAlpha: 1, y: 0, duration: 0.34 }, t + 0.1);
       t += 0.1; to(2.12, 1.2); t += 0.34;         // rain on both: one rusts from its edge
-      to(0, 0.85, true); t += 0.18;               // the sky clears
+      to(0, 0.85, true); t += 0.36;               // the sky clears
       tl.to(w1, { autoAlpha: 0, y: -12, duration: 0.2, ease: 'power2.in' }, t + 0.22).to(w2, { autoAlpha: 1, y: 0, duration: 0.32 }, t + 0.46);
-      to(1, 1.55, true); t += 0.22;                  // the same scratch on both, and the camera goes in on it
+      to(1, 1.55, true); t += 0.4;                  // the same scratch on both, and the camera goes in on it
       to(2, 1.6, true); t += 0.5;                     // one rusts, one closes
       to(99, 1.1); t += 0.5;                      // back out: years later
       return t;

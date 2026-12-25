@@ -4,6 +4,7 @@
      there. Only the pictures near the one on show are kept unpacked. */
   var VIA_IMG = !(window.fetch && window.createImageBitmap);
   var SLOW = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+  var LANES = 8; try { if (/h2|h3|quic/.test(performance.getEntriesByType('navigation')[0].nextHopProtocol)) LANES = 20; } catch (e) {}      // how many pictures are asked for at once: more where the server sends them side by side
   function lerp(a, b, f) { return a + (b - a) * f; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function soft(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
@@ -45,7 +46,7 @@
     }
     function load() {
       if (started) return; started = true; var todo = order(), live = 0;
-      (function more() { while (live < 8 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); } })();
+      (function more() { while (live < LANES && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); } })();
     }
     function at(p) {                              // the place on show: unpack what comes next, let go of what is far away
       if (p !== pos) way = p > pos ? 1 : -1; pos = p;
@@ -68,7 +69,7 @@
       if (a < 0) a = b; if (b >= n) b = a;
       return [a, b, b === a ? 0 : (p - a) / (b - a), b - a <= 1];
     }
-    var me = { n: n, home: o.home, part: o.part, pic: pic, one: one, load: load, at: at, pair: pair, sleep: sleep, started: function () { return started; } };
+    var me = { n: n, home: o.home, part: o.part, pic: pic, one: one, load: load, at: at, pair: pair, sleep: sleep, asleep: function () { return asleep; }, started: function () { return started; } };
     REELS.push(me); return me;
   }
 
