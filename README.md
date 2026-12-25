@@ -21,8 +21,18 @@ The website of ST Green Energy, rooftop solar in Agra and Mathura: https://stgre
 | Our work | `src/work.html`, the client list in `tools/build.py` |
 | Questions | `src/data/faq.json` |
 | Free site visit, the form | `src/book.html`, `src/js/_form.js` |
+| The steel test ("Go on. Scratch it.") | `src/try.html`, `src/js/_scratch.js` |
 | Labels on the pictures | `tools/labels.py` |
+| Hindi | `src/data/hi.json` |
+| Terms, privacy, page not found | `src/pages/`, looks in `src/pages.css` |
 | Looks | `src/new.css` |
+
+**Hindi.** `src/data/hi.json` holds the Hindi beside every English line of the page. After changing an English line, change its key there too:
+`python3 tools/build.py --hindi` lists every line that has no Hindi. The page opens in Hindi from the switch in the header, from a link that ends
+in `?lang=hi` (`stgreenenergy.in/hi` leads there, good for Hindi ads), and on phones that are set to Hindi.
+
+**Terms and privacy.** Both pages say "Draft" until their version and date are written in `VERSIONS` in `tools/build.py`. The purchase order and
+its QR code point to `stgreenenergy.in/terms`. When the terms change, keep the old version on the page with its date.
 
 **Site photos.** Put the photo in `public/img/` (1200 x 900, WebP or JPG) and write its name beside the client in `CLIENTS` in
 `tools/build.py`. The "Sample image" tag goes away by itself.
@@ -32,14 +42,18 @@ The website of ST Green Energy, rooftop solar in Agra and Mathura: https://stgre
 ## Bookings
 
 With `FORM_ENDPOINT` empty in `src/js/_head.js`, the last tap of the form opens WhatsApp with the whole booking written out, to 97626 69501.
-Put a Make.com webhook link there and bookings go to Make.com instead. `tools/form-to-sheet.gs` is a ready script for a Google Sheet.
+Put a Make.com webhook link there and bookings go to Make.com instead, with the exact bill and plant size (`bill_exact`, `plant_kw`) when the
+visitor has used the savings slider, and the language he read the page in (`language`: `en` or `hi`), so the reply can use the same. `tools/form-to-sheet.gs` is a ready script for a Google Sheet.
 
 The popup form never scrolls: `src/js/_popup.js` packs it tighter until it fits the screen. After changing the form, run
 `node tools/tests/popup.cjs` (with `python3 -m http.server 8791 --directory public` running): it tries 19 screen sizes.
 
+A savings result can be sent on: `stgreenenergy.in/?bill=4200#calc` opens the slider at that bill (`&for=shop`, `school`, `hosp` or `mill` for a
+business). After a booking the visitor can put the visit in his calendar and save our number (`public/st-green-energy.vcf`, written by the build).
+
 ## Cloudflare Pages
 
-Production branch `main`, no framework, build command empty, build output directory `public`.
+Production branch `main`, no framework, build command empty, build output directory `public`. Every other branch gets its own preview address.
 
 ## The film of the two steels
 
@@ -48,3 +62,17 @@ Pre-GI pillar slides in beside it (`pre-gi.webp`), then the weather of some year
 `src/data/film.json`. It starts exactly on the picture before it, `kw3b-bare`, which comes from the same 3D scene: change one and the other
 has to be made again. The scripts are in `tools/media/3d/film/`: `one.py` is the scene, `render.sh` the order, `film6.py` mixes the weather,
 `export6.py` writes what the page needs. `node tools/tests/film.cjs 1440 900 d 0.1 0.6 16` shows the shot picture by picture.
+
+The rain, the drops, the lightning and the moving clouds are not in the pictures: the page draws them (`src/js/_rain.js`, `src/js/_film.js`), so
+they go on while the visitor rests. The clouds are 24 pictures each for the three places where the scroll rests (`public/img/sky/`).
+
+## The other moving pictures
+
+| What | Pictures | Made by |
+|---|---|---|
+| Anchoring: drill, fill, bolt, done (64) | `public/img/anchor/` | `tools/media/3d/anchor7.py`, `export_anc.py` |
+| The roof going up (44), turning (60), its day (13) | `public/img/roof/` | `tools/media/3d/roof7.py`, `export_roof.py` |
+| The two steels of the steel test | `public/img/steel-*.webp`, `rust.webp` | `tools/media/3d/plate7.py`, `rusttile.py` |
+
+`src/js/_strip.js` plays them, `src/js/_roof.js` lets the finished roof be turned by hand, `src/js/_alive.js` draws the current in the wires, the
+inverter's display and the light over the panels, `src/js/_play.js` is the Play button. `tools/media/3d/jobs/` holds the exact commands.

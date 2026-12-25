@@ -194,7 +194,9 @@ for w_ in ('pregi', 'zam'):
 FG = cv2.GaussianBlur(FG, (0, 0), 1.2).astype(np.float32) / 255; _r = np.arange(H, dtype=np.float32) / H; HAZE = (np.interp(_r, [0, 0.40, 0.55, 0.62, 0.78, 1.0], [0.10, 0.26, 0.34, 0.26, 0.05, 0.0]).astype(np.float32)[:, None] * (1 - FG))[..., None]
 def rainfall(img, t, k, q):
     if k <= 0.01: return img
-    r = np.random.default_rng(int(round(t * T.FPS)) + 900); lum = 150 + 45 * q['dn']; f = img.astype(np.float32); f += (np.array([lum * 1.01, lum, lum * 0.985], np.float32) - f) * HAZE * k; tot = np.zeros((H, W), np.float32)
+    r = np.random.default_rng(int(round(t * T.FPS)) + 900); lum = 150 + 45 * q['dn']; f = img.astype(np.float32); f += (np.array([lum * 1.01, lum, lum * 0.985], np.float32) - f) * HAZE * k
+    if os.environ.get('NORAIN'): return np.clip(f, 0, 255).astype(np.uint8)      # mist and wet steel only: the page lets the rain itself fall
+    tot = np.zeros((H, W), np.float32)
     for n, L, w, al, bl in ((900, (18, 46), 1, 0.13, 0.55), (420, (46, 100), 1, 0.17, 0.75), (120, (90, 170), 2, 0.12, 1.3), (22, (170, 320), 5, 0.10, 3.6)):
         m = np.zeros((H, W), np.uint8); m_ = int(n * k); X = r.uniform(-60, W + 160, m_); Y = r.uniform(-200, H, m_); LL = r.uniform(*L, m_); A = r.uniform(0.45, 1.0, m_)
         for i in range(m_): cv2.line(m, (int(X[i] * 8), int(Y[i] * 8)), (int((X[i] - 0.115 * LL[i]) * 8), int((Y[i] + LL[i]) * 8)), int(255 * A[i]), w, cv2.LINE_AA, 3)

@@ -1,4 +1,4 @@
-<!-- 3D design: one scene that the scroll plays. The sun crosses the finished design from 9 to 3, then its PDF pages come in. -->
+<!-- 3D design: the scroll builds the plant up on its roof while the roof turns, then it can be turned by hand; the sun crosses it from 9 to 3 (the clock can be dragged), then its PDF pages come in. -->
 <section class="ap" id="design" aria-label="3D design">
   <div class="ap-in">
     <div class="ap-lead">
@@ -8,19 +8,36 @@
   </div>
   <div class="stry" id="plan">
     <div class="stry-pin">
-      <article class="ch" id="ds-day">
+      <article class="ch" id="ds-build">
+        <div class="ch-copy">
+          <h3 class="ch-h">Built on screen. Then on your&nbsp;roof.</h3>
+        </div>
+        <div class="ch-stage">
+          <figure class="shot has-clock">
+            <div class="shot-box is-turn" data-ar="1.3333" data-bleed="1.03" style="--ar:4/3">
+              <div class="lay fx-roof">
+                <canvas class="strip" data-strip="build" aria-hidden="true"></canvas>
+                <img class="base" src="img/roof/home-800.webp" srcset="img/roof/home-800.webp 800w, img/roof/home-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="A house with a rooftop solar plant, drawn in 3D" loading="lazy" decoding="async">
+              </div>
+              <p class="hint" aria-hidden="true">{{ICON_TURN}}Drag to turn</p>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="ch" id="ds-day" data-steady>
         <div class="ch-copy">
           <h3 class="ch-h">Follow the sun across your&nbsp;roof.</h3>
         </div>
         <div class="ch-stage">
           <figure class="shot has-clock">
-            <div class="shot-box" data-ar="1.3333" style="--ar:4/3">
+            <div class="shot-box" data-ar="1.3333" data-bleed="1.03" style="--ar:4/3">
               <div class="lay fx-roof">
-{{FRAMES}}
-                <img class="over" src="img/roof-1200-800.webp" srcset="img/roof-1200-800.webp 800w, img/roof-1200-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="" loading="lazy" decoding="async">
+                <canvas class="strip" data-strip="day" aria-hidden="true"></canvas>
+                <img class="base" src="img/roof/home-800.webp" srcset="img/roof/home-800.webp 800w, img/roof/home-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="The same roof on 21 December; its shadows move from morning to afternoon" loading="lazy" decoding="async">
               </div>
             </div>
-            <div class="clock" aria-hidden="true"><span>9 AM</span><output>12:00 PM<small>21 December</small></output><i><b></b></i><span>3 PM</span></div>
+            <div class="clock"><span aria-hidden="true">9 AM</span><output aria-hidden="true">12:00 PM<small>21 December</small></output><i role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="12" aria-valuenow="6" aria-valuetext="12:00 PM"><b></b></i><span aria-hidden="true">3 PM</span></div>
           </figure>
         </div>
       </article>
@@ -37,9 +54,9 @@
                   <div class="pg-top"><svg class="lg" viewBox="{{LOGO_BOX}}" aria-hidden="true"><use href="#s7"/></svg><span>Sun and shade</span></div>
                   <h3>21 December</h3>
                   <div class="pg-row">
-                    <figure><div class="pg-pic"><img src="img/sun-0900.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>9 AM<small>No panel in shade</small></figcaption></figure>
-                    <figure><div class="pg-pic"><img src="img/sun-1200.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>12 noon<small>No panel in shade</small></figcaption></figure>
-                    <figure><div class="pg-pic"><img src="img/sun-1500.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>3 PM<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d00.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>9 AM<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d06.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>12 noon<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d12.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>3 PM<small>No panel in shade</small></figcaption></figure>
                   </div>
                   <span class="pg-no">Sun and shade</span>
                 </div>
@@ -51,7 +68,7 @@
                 </div>
                 <div class="pg pgF" data-rise>
                   <div class="pg-top"><svg class="lg" viewBox="{{LOGO_BOX}}" aria-hidden="true"><use href="#s7"/></svg><span>Solar design</span></div>
-                  <div class="pg-pic"><img src="img/roof-1200-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"></div>
+                  <div class="pg-pic"><img src="img/roof/home-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"></div>
                   <div class="pg-tiles">
                     <div><small>System size</small><b>6.25 kW</b></div>
                     <div><small>Panels</small><b>10 × 625 W</b></div>

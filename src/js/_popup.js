@@ -20,6 +20,7 @@
   window.addEventListener('popstate', function () { if (!held) return; held = false; if (formModal.back()) hold(); else closeModal(); });
 
   function openModal(pre) {
+    window.dispatchEvent(new Event('stg:stop'));
     clearTimeout(closing);
     lastFocus = document.activeElement;
     modal.hidden = false;

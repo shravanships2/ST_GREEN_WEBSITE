@@ -25,4 +25,8 @@
     }, { rootMargin: '10% 0px' });
     film1.observe(el('system'));
     film1.observe(el('story'));
-  } else { warm(); if (film) film.load(); }
+    if (STRIPS.build) {                           // the roof's pictures: well before the visitor gets there, and after the film's
+      var roof1 = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { roof1.disconnect(); if (!REDUCE) STRIPS.build.load(); STRIPS.day.load(); } }, { rootMargin: '120% 0px' });
+      roof1.observe(el('design'));
+    }
+  } else { warm(); if (film) film.load(); for (var sn in STRIPS) STRIPS[sn].load(); }

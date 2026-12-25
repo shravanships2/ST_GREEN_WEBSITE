@@ -31,6 +31,7 @@ ICON = {
     'ICON_DOWN': svg(16, 2, 'M12 5v14M6 13l6 6 6-6'),
     'ICON_RIGHT': svg(20, 1.8, 'M5 12h14M13 6l6 6-6 6'),
     'ICON_LEFT': svg(20, 1.8, 'M19 12H5M11 6l-6 6 6 6'),
+    'ICON_TURN': svg(18, 1.8, 'M3 12c0-2.2 4-4 9-4s9 1.800 9 4-4 4-9 4M12 16l3-2.600M12 16l3 2.600'),
     'ICON_X': svg(20, 1.8, 'M6 6l12 12M18 6L6 18'),
     'ICON_TOOL': svg(30, 1.5, 'M20 7.4a5 5 0 0 1-6.7 5.6L6.6 19.7a1.9 1.9 0 0 1-2.7-2.7L10.6 10.300A5 5 0 0 1 16.200 3.600L13.300 6.500L14 9.700L17.100 10.300Z'),
     'ICON_PAPER': svg(30, 1.5, 'M14 3H7a1.500 1.500 0 0 0-1.500 1.500v15A1.500 1.500 0 0 0 7 21h10a1.500 1.500 0 0 0 1.500-1.500V7.500ZM14 3v4.500h4.500M9 14.200l2.200 2.200 4-4.400'),
@@ -46,12 +47,11 @@ def fill(t, more=None):
     return t.rstrip()
 
 
-# ---- 3D design: the frames of 21 December, and the plan of the sample roof drawn from the sizes of its 3D model
-TIMES = ['0900', '0930', '1000', '1030', '1100', '1130', '1200', '1230', '1300', '1330', '1400', '1430', '1500']
-frames = '\n'.join('                <img class="fr%s" src="img/sun-%s.webp" width="1000" height="750" alt="%s" loading="lazy" decoding="async">' % (
-    ' rest' if t == '1200' else '', t, 'The roof with its panels on 21 December, shadows moving from morning to afternoon' if t == '0900' else '') for t in TIMES)
+# ---- how many pictures each strip has (the anchoring, the roof going up, the roof turning; the day has thirteen)
+STRIPS = {'N_ANCHOR': 64, 'N_BUILD': 44, 'N_SPIN': 60}
 
 
+# ---- 3D design: the plan of the sample roof, drawn from the sizes of its 3D model
 def plan_svg(G):
     k = 1 / 40.0; LX, LY, PT = G['LX'], G['LY'], G['PT']
     X = lambda x: round(38 + (x + LX + PT) * k, 1); Y = lambda y: round(40 + (LY + PT - y) * k, 1)
@@ -88,8 +88,8 @@ FAQ = data('faq')
 faq = '\n'.join('      <details class="qa" name="qa"><summary>%s<i aria-hidden="true"></i></summary><p>%s</p></details>' % (q, a.replace(' kW', '&nbsp;kW')) for q, a in FAQ)
 
 parts = [
-    fill(read('top.html'), {'LOGO_SYMBOL': sym}),
-    fill(read('app.html'), {'FRAMES': frames, 'PLAN_SVG': plan_svg(data('plan'))}),
+    fill(read('top.html'), {'LOGO_SYMBOL': sym, 'TRY': fill(read('try.html'))}),
+    fill(read('app.html'), {'PLAN_SVG': plan_svg(data('plan'))}),
     fill(read('calc.html')),
     fill(read('work.html'), {'CARDS': '\n'.join(card(i, *c) for i, c in enumerate(CLIENTS)), 'RAIL': '\n'.join('        <li><i><b></b></i></li>' for _ in CLIENTS), 'COUNT': '%02d' % N, 'N': str(N)}),
     fill(read('faq.html'), {'FAQ': faq}),
@@ -100,11 +100,13 @@ parts = [
 body = '\n\n'.join(parts)
 
 # ---- script: the blocks of src/js/, in page order
-ORDER = ['head', 'fig', 'film', 'form', 'popup', 'calc', 'hours', 'gallery', 'chrome', 'safe', 'hot', 'smooth', 'motion', 'enter', 'tail']
+ORDER = ['head', 'lang', 'fig', 'reel', 'rain', 'film', 'strip', 'roof', 'scratch', 'alive', 'form', 'popup', 'calc', 'hours', 'gallery', 'chrome', 'safe', 'hot', 'start', 'smooth', 'motion', 'play', 'enter', 'tail']
 js = ''.join(read('js', '_%s.js' % n) for n in ORDER).rstrip('\n') + '\n})();'
-film = data('film')
-assert js.count('{{FIG}}') == 1 and js.count('{{FILM}}') == 1
-js = js.replace('{{FIG}}', labels.js(labels.build())).replace('{{FILM}}', json.dumps(film, separators=(',', ':')))
+film, hindi = data('film'), data('hi')
+assert js.count('{{FIG}}') == 1 and js.count('{{FILM}}') == 1 and js.count('{{HI}}') == 1
+js = js.replace('{{HI}}', json.dumps(hindi, ensure_ascii=False, separators=(',', ':'))).replace('{{FIG}}', labels.js(labels.build())).replace('{{FILM}}', json.dumps(film, separators=(',', ':')))
+for k, v in STRIPS.items(): js = js.replace('{{%s}}' % k, str(v))
+assert '{{' not in js, re.findall(r'\{\{\w+\}\}', js)
 
 # ---- what search engines and link previews read
 ld = [{'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': 'ST Green Energy', 'url': SITE, 'image': SITE + 'img/share.jpg', 'telephone': '+91 97626 69501',
@@ -113,7 +115,8 @@ ld = [{'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': 'ST G
       {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}]
 
 FONTS = ''
-for fam, f, w, ur in [('Poppins', 'poppins-latin-ext-%d', w, 'U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0') for w in (400, 500, 600)] + \
+for fam, f, w, ur in [('Poppins', 'poppins-devanagari-%d', w, 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF') for w in (400, 500, 600)] + \
+        [('Poppins', 'poppins-latin-ext-%d', w, 'U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0') for w in (400, 500, 600)] + \
         [('Poppins', 'poppins-latin-%d', w, 'U+0000-00FF,U+2000-206F,U+2122,U+2191,U+2193,U+2212') for w in (400, 500, 600)] + [('IBM Plex Mono', 'plex-mono-%d', w, 'U+0000-00FF,U+2000-206F') for w in (400, 500)]:
     FONTS += "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(fonts/%s.woff2) format('woff2');unicode-range:%s}\n" % (fam, w, f % w, ur)
 
@@ -157,14 +160,80 @@ libs = '\n'.join(lib(n) for n in ('gsap-3.12.5', 'ScrollTrigger-3.12.5', 'lenis-
 page = head + css + '\n</style>\n</head>\n<body>\n' + body + '\n\n' + libs + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n'
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf-8').write(page)
 
+# ---- the small pages: terms (the purchase order and its QR code point to /terms), privacy, page not found
+# When the owner has approved a text, put its version and date here, for example 'Version 1, 10 January 2027'.
+VERSIONS = {'TERMS_VERSION': 'Draft for approval. Not in force yet.', 'PRIVACY_VERSION': 'Draft for approval.'}
+SMALL = {}
+for name, root in (('terms', ''), ('privacy', ''), ('404', '/')):
+    t = read('pages', name + '.html'); meta = {k: re.search(r'<!-- %s: (.*?) -->' % k, t).group(1) for k in ('title', 'desc')}; t = re.sub(r'<!-- (title|desc): .*? -->\n', '', t)
+    for k, v in dict(VERSIONS, ROOT=root or './').items(): t = t.replace('{{%s}}' % k, v)
+    assert '{{' not in t
+    fonts = '\n'.join(f for f in FONTS.split('\n') if 'poppins-latin-' in f and 'latin-ext' not in f or 'plex-mono-500' in f).replace('url(fonts/', 'url(%sfonts/' % root)
+    SMALL[name] = ('<!DOCTYPE html>\n<html lang="en-IN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>%s</title>\n<meta name="description" content="%s">\n%s<meta name="theme-color" content="#F4F0E5">\n<link rel="icon" href="%simg/icon.svg" type="image/svg+xml">\n<style>\n%s\n%s\n</style>\n</head>\n<body>\n'
+        '<header class="top"><a href="%s" aria-label="ST Green Energy, home page"><svg viewBox="%s" aria-hidden="true">%s<use href="#s7"/></svg></a><a href="%s">Back to the website</a></header>\n%s\n'
+        '<footer class="end"><div><a href="%sterms.html">Terms and warranty</a><a href="%sprivacy.html">Privacy</a><span>© 2026 ST Green Energy</span></div></footer>\n</body>\n</html>\n') % (
+        H.escape(meta['title']), H.escape(meta['desc']), '<meta name="robots" content="noindex">\n' if name == '404' or 'Draft' in t else '<link rel="canonical" href="%s%s">\n' % (SITE, name), root, fonts, read('pages.css').strip(), root or './', box, sym, root or './', t.strip(), root, root)
+    open(os.path.join(PUB, name + '.html'), 'w', encoding='utf-8').write(SMALL[name])
+
+# ---- the contact card a visitor saves after booking, so our calls come up with our name
+import base64, io
+from PIL import Image
+im = Image.open(os.path.join(PUB, 'img', 'icon-180.png')).convert('RGBA'); bg = Image.new('RGBA', im.size, '#F4F0E5'); bg.alpha_composite(im); buf = io.BytesIO(); bg.convert('RGB').save(buf, 'JPEG', quality=86)
+photo = 'PHOTO;ENCODING=b;TYPE=JPEG:' + base64.b64encode(buf.getvalue()).decode()
+card_lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:;ST Green Energy;;;', 'FN:ST Green Energy', 'ORG:ST Green Energy', 'TEL;TYPE=WORK,VOICE:+919762669501', 'URL:' + SITE,
+              'ADR;TYPE=WORK:;;HIG/B-175\\, Shastripuram;Agra;Uttar Pradesh;;India', '\r\n '.join(photo[i:i + 74] for i in range(0, len(photo), 74)), 'END:VCARD', '']
+open(os.path.join(PUB, 'st-green-energy.vcf'), 'w', encoding='utf-8', newline='').write('\r\n'.join(card_lines))
+
 # ---- checks: every class the markup uses has a rule or a script that reads it; every file is there; words that must not come back
 used = set(re.findall(r'[A-Za-z_][\w-]*', ' '.join(re.findall(r'class="([^"]*)"', body + js))))
 ruled = set(re.findall(r'\.([A-Za-z_][\w-]*)', re.sub(r'\{[^}]*\}', '{}', css))) | set(re.findall(r"['\" .]\.?([a-z][\w-]*)", js))
 print('classes in the markup with no style rule:', sorted(c for c in used if c not in ruled and not re.search(r"['\.]%s\b" % re.escape(c), js)))
-refs = set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + body + js)) | {'img/pillar/%03d.webp' % i for i in range(len(film['cam']))} | {'img/pillar/pre-gi.webp'}
-have = {os.path.relpath(os.path.join(d, f), PUB) for d, _, fs in os.walk(PUB) for f in fs} - {'index.html', '_headers', 'robots.txt', 'sitemap.xml'}
+refs = {'st-green-energy.vcf', 'terms.html', 'privacy.html', '404.html'} | set(r for r in re.findall(r'(?:img|fonts)/[\w./-]+\.\w+', head + css + body + js)) | {'img/pillar/%03d.webp' % i for i in range(len(film['cam']))} | {'img/pillar/pre-gi.webp'}
+refs |= {'img/sky/%d%02d.webp' % (i + 1, j) for i, l in enumerate(film['loops']) for j in range(l[1])} | {'img/sky/%d-mask.webp' % (i + 1) for i in range(len(film['loops']))}
+refs |= {'img/anchor/%02d.webp' % i for i in range(STRIPS['N_ANCHOR'])} | {'img/anchor/slab.webp'} | {'img/roof/b%02d.webp' % i for i in range(STRIPS['N_BUILD'])} | {'img/roof/s%02d.webp' % i for i in range(STRIPS['N_SPIN'])} | {'img/roof/d%02d.webp' % i for i in range(13)}
+have = {os.path.relpath(os.path.join(d, f), PUB) for d, _, fs in os.walk(PUB) for f in fs} - {'index.html', '_headers', '_redirects', 'robots.txt', 'sitemap.xml'}
 print('files missing:', sorted(refs - have)[:12], '| not used:', sorted(have - refs)[:12])
+from html.parser import HTMLParser
+
+
+class Lines(HTMLParser):                          # every text on the page, and every label that is read out
+    VOID = {'img', 'input', 'br', 'use', 'path', 'circle', 'rect', 'line', 'polygon', 'meta', 'link'}
+
+    def __init__(self): super().__init__(convert_charrefs=True); self.st, self.out = [], []
+
+    def handle_starttag(self, t, a):
+        a = dict(a); own = 'data-own' in a or t in ('script', 'style', 'noscript') or a.get('class') == 'ld' or bool(self.st and self.st[-1][1])
+        for k in ('aria-label', 'alt', 'placeholder'):
+            if a.get(k) and not own: self.out.append(a[k])
+        if a.get('data-t'): self.out.append('@' + a['data-t']); own = True
+        if t not in self.VOID: self.st.append((t, own))
+
+    def handle_startendtag(self, t, a):
+        self.handle_starttag(t, a)
+        if t not in self.VOID: self.st.pop()
+
+    def handle_endtag(self, t):
+        if t in self.VOID or not any(x[0] == t for x in self.st): return
+        while self.st.pop()[0] != t: pass
+
+    def handle_data(self, d):
+        if d.strip() and not (self.st and self.st[-1][1]): self.out.append(d)
+
+
+lines = Lines(); lines.feed(body)
+need = {re.sub(r'[\s\u00a0]+', ' ', x).strip().lstrip('@') for x in lines.out} | {re.sub(r'[\s\u00a0]+', ' ', H.unescape(re.sub('<[^>]+>', '', re.search(r'id="syLine"[^>]*>(.*?)</h2>', body).group(1)))).strip(), H.unescape(TITLE)}
+need |= {t for v in labels.build().values() for l in v for t in (l['t'], l.get('u', '')) if t}
+need |= {m.group(1) for m in re.finditer(r"\btr\('((?:[^'\\]|\\.)*)'\)", js)} | {t for m in re.finditer(r"\btr\([^')]*\? '((?:[^'\\]|\\.)*)' : '((?:[^'\\]|\\.)*)'\)", js) for t in m.groups()}
+need |= {t for m in re.finditer(r"\b(?:msg|group)\((?:'\w+'|k), (?:s\.wa\.length === 10 \? )?'([^']+)'(?: : '([^']+)')?", js) for t in m.groups() if t} | set(re.findall(r"txt = '([^']+)'", js)) | {'Hello, I want solar on my roof.', 'Free site visit', 'Name', 'Monthly bill', 'PIN code', 'House', 'Roof', 'Agra', 'Mathura', '10 AM to 1 PM'} | set(re.findall(r"\bL\('([^']+)'", js))
+for name in ('BILLS', 'HOUSES', 'ROOFS', 'ROOFS_SHOWN', 'DOW', 'MON', 'TIMES', 'BIZ'):
+    m = re.search(r'var %s = ([\[{].*?[\]}]);' % name, js); need |= set(re.findall(r"'([^']+)'", m.group(1)))
+same = lambda t: not re.search(r'[A-Za-z]{3}', re.sub(r'\b(kW|GST|mm|RCS|TOPCon|HJT|Pre-GI|JSW|Magsure|ZAM|Sungrow|Fischer|Havells|Polycab|WhatsApp|ST Green( Energy)?|ICON\w+)\b', '', t))
+missing = sorted(t for t in need if t not in hindi and not same(t))
+print('lines with no Hindi yet: %d' % len(missing)); 
+if missing and '--hindi' in sys.argv: print('\n'.join(missing))
+print('Hindi that nothing uses:', sorted(k for k in hindi if k not in need and k != hindi[k])[:20])
 words = re.sub(r'<(script|style)[\s\S]*?</\1>', ' ', body); words = re.sub(r'<[^>]+>', ' ', words)
+words += re.sub(r'<[^>]+>', ' ', ' '.join(re.sub(r'<style>[\s\S]*?</style>', ' ', v) for v in SMALL.values()))
 for bad in ('in writing', 'ordinary GI', 'hot dip', '10 years product', 'first wash', '—', '–', 'lorem'):
     if bad.lower() in (words + js).lower(): print('!! found on the page:', bad)
 print('index.html %.1f KB (styles %.1f KB, script %.1f KB), %d files used' % (len(page.encode()) / 1024, len(css.encode()) / 1024, len(js.encode()) / 1024, len(refs)))

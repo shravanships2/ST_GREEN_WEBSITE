@@ -20,47 +20,51 @@
   var I_BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   var I_TICK = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  var I_DATE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1M8 3.500v4M16 3.500v4M4 10.500h16M12 13v4.500M9.700 15.250h4.600"/></svg>';
+  var I_CARD = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11.500a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7M3.500 19.500c.6-3.400 3.200-5 6.500-5c1.600 0 3 .4 4.100 1.100M18 14v6M15 17h6"/></svg>';
+
   var TOUCH = window.matchMedia('(pointer: coarse)');
   function BookingForm(host, id, after) {      // after: called each time the form has been drawn
-    var s = { step: 1, bill: -1, pin: '', wa: '', house: -1, roof: -1, day: 0, time: 0, name: '' }, days = nextDays(), popup = id === 'fm';
+    var s = { step: 1, bill: -1, pin: '', wa: '', house: -1, roof: -1, day: 0, time: 0, name: '', plan: null }, days = nextDays(), popup = id === 'fm';
     function $(q) { return host.querySelector(q); }
-    function slot() { var d = days[s.day]; return DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + ', ' + TIMES[s.time][0].toLowerCase(); }
+    function slot() { var d = days[s.day], t = tr(TIMES[s.time][0]); return tr(DOW[d.getDay()]) + ' ' + d.getDate() + ' ' + tr(MON[d.getMonth()]) + ', ' + t.toLowerCase(); }
     function ask(key, label, inner) {           // one question: its line (what is missing shows at the end of it) and what answers it
       return '<div class="fm-f' + (label.indexOf('<label') ? '" role="group" aria-labelledby="' + id + key + 'Q' : ' has-in') + '"><p class="fm-q">' + label + '<em id="' + id + key + 'Msg" aria-live="polite"></em></p>' + inner + '</div>';
     }
     function group(key, label, items, cls) {
-      return ask(key, '<span id="' + id + key + 'Q">' + label + '</span>', '<div class="fm-opts ' + cls + '">' + items.map(function (it, i) {
+      return ask(key, '<span id="' + id + key + 'Q">' + tr(label) + '</span>', '<div class="fm-opts ' + cls + '">' + items.map(function (it, i) {
         return '<button type="button" class="fm-opt" data-k="' + key + '" data-v="' + i + '" aria-pressed="' + (s[key] === i) + '">' + it + '</button>'; }).join('') + '</div>');
     }
-    function sum() { return '<p class="fm-sum"><span>Visit</span><b>' + slot() + '</b><small>' + TIMES[s.time][1] + '</small></p>'; }
+    function sum() { return '<p class="fm-sum"><span>' + tr('Visit') + '</span><b>' + slot() + '</b><small>' + tr(TIMES[s.time][1]) + (s.plan ? ', ' + s.plan.kw + ' kW ' + tr('plant') : '') + '</small></p>'; }
     function steps() {
       var o = [
-        group('bill', 'Your monthly electricity bill?', BILLS, 'c2') +
-          ask('Pin', '<label for="' + id + 'Pin">Your PIN code?</label>', '<input class="fm-in" id="' + id + 'Pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="postal-code" enterkeyhint="next" placeholder="e.g. 282005" value="' + esc(s.pin) + '">' +
+        group('bill', 'Your monthly electricity bill?', BILLS.map(tr), 'c2') +
+          ask('Pin', '<label for="' + id + 'Pin">' + tr('Your PIN code?') + '</label>', '<input class="fm-in" id="' + id + 'Pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="postal-code" enterkeyhint="next" placeholder="' + tr('e.g. 282005') + '" value="' + esc(s.pin) + '">' +
             '<p class="fm-msg" id="' + id + 'PinArea" aria-live="polite"></p>'),
-        group('house', 'Whose house is it?', HOUSES, 'c2 two') + group('roof', 'What is the roof made of?', ROOFS_SHOWN, 'c2 two'),
-        group('day', 'Which day suits you?', days.map(function (d) { return '<small>' + DOW[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + MON[d.getMonth()] + '</small>'; }), 'c5') +
-          group('time', 'What time?', TIMES.map(function (t) { return '<b>' + t[0] + '</b><small>' + t[1] + '</small>'; }), 'c3'),
-        ask('Name', '<label for="' + id + 'Name">Who should we ask for?</label>', '<input class="fm-in" id="' + id + 'Name" placeholder="Your name" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="' + esc(s.name) + '">') +
-          ask('Wa', '<label for="' + id + 'Wa">Your WhatsApp number?</label>', '<div class="fm-tel"><span>+91</span><input class="fm-in" id="' + id + 'Wa" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" enterkeyhint="done" placeholder="10-digit number" value="' + esc(s.wa) + '"></div>') +
-          sum() + '<p class="fm-note">Free visit. We never share your number.</p>'
+        group('house', 'Whose house is it?', HOUSES.map(tr), 'c2 two') + group('roof', 'What is the roof made of?', ROOFS_SHOWN.map(tr), 'c2 two'),
+        group('day', 'Which day suits you?', days.map(function (d) { return '<small>' + tr(DOW[d.getDay()]) + '</small><b>' + d.getDate() + '</b><small>' + tr(MON[d.getMonth()]) + '</small>'; }), 'c5') +
+          group('time', 'What time?', TIMES.map(function (t) { return '<b>' + tr(t[0]) + '</b><small>' + tr(t[1]) + '</small>'; }), 'c3'),
+        ask('Name', '<label for="' + id + 'Name">' + tr('Who should we ask for?') + '</label>', '<input class="fm-in" id="' + id + 'Name" placeholder="' + tr('Your name') + '" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="' + esc(s.name) + '">') +
+          ask('Wa', '<label for="' + id + 'Wa">' + tr('Your WhatsApp number?') + '</label>', '<div class="fm-tel"><span>+91</span><input class="fm-in" id="' + id + 'Wa" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" enterkeyhint="done" placeholder="' + tr('10-digit number') + '" value="' + esc(s.wa) + '"></div>') +
+          sum() + '<p class="fm-note">' + tr('Free visit. We never share your number.') + '</p>'
       ];
-      if (s.step > STEPS) o.push('<span class="fm-tick">' + I_TICK + '</span><h3>Thank you, ' + esc(s.name.split(' ')[0]) + '.</h3>' +
-        '<p class="fm-say">' + (CONFIG.FORM_ENDPOINT ? 'We will confirm your visit on WhatsApp.' : 'Press send in WhatsApp. We will confirm your visit there.') + '</p>' + sum());
+      if (s.step > STEPS) o.push('<span class="fm-tick">' + I_TICK + '</span><h3>' + tr('Thank you') + ', ' + esc(s.name.split(' ')[0]) + '.</h3>' +
+        '<p class="fm-say">' + tr(CONFIG.FORM_ENDPOINT ? 'We will confirm your visit on WhatsApp.' : 'Press send in WhatsApp. We will confirm your visit there.') + '</p>' + sum() +
+        '<p class="fm-more"><a href="' + esc(diary()) + '" target="_blank" rel="noopener">' + I_DATE + '<span>' + tr('Add to calendar') + '</span></a><a href="st-green-energy.vcf">' + I_CARD + '<span>' + tr('Save our number') + '</span></a></p>');
       return o;
     }
     function render(dir) {
       var now = s.step, done = now > STEPS, go;
-      if (now < STEPS || (now === STEPS && CONFIG.FORM_ENDPOINT)) go = '<button type="button" class="bt bt-solid fm-go" data-next>' + (now < STEPS ? 'Next' : 'Book my visit') + I_NEXT + '</button>';
-      else if (!done) go = '<a class="bt bt-solid fm-go" href="#" target="_blank" rel="noopener" data-next>Book my visit' + I_NEXT + '</a>';
-      else if (!CONFIG.FORM_ENDPOINT) go = '<a class="bt bt-solid fm-go" href="' + esc(chat()) + '" target="_blank" rel="noopener">Open WhatsApp again</a>';
-      else go = popup ? '<button type="button" class="bt bt-solid fm-go" data-close>Close</button>' : '';
+      if (now < STEPS || (now === STEPS && CONFIG.FORM_ENDPOINT)) go = '<button type="button" class="bt bt-solid fm-go" data-next>' + tr(now < STEPS ? 'Next' : 'Book my visit') + I_NEXT + '</button>';
+      else if (!done) go = '<a class="bt bt-solid fm-go" href="#" target="_blank" rel="noopener" data-next>' + tr('Book my visit') + I_NEXT + '</a>';
+      else if (!CONFIG.FORM_ENDPOINT) go = '<a class="bt bt-solid fm-go" href="' + esc(chat()) + '" target="_blank" rel="noopener">' + tr('Open WhatsApp again') + '</a>';
+      else go = popup ? '<button type="button" class="bt bt-solid fm-go" data-close>' + tr('Close') + '</button>' : '';
       var had = host.contains(document.activeElement);
       host.innerHTML = '<div class="fm" tabindex="-1" style="--dir:' + (dir < 0 ? -1 : 1) + '">' +
         '<div class="fm-top"><div class="fm-bar" aria-hidden="true">' + [1, 2, 3, 4].map(function (k) { return '<i' + (k < now || (k === now && !(dir > 0)) ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
-          '<span class="fm-count">' + (done ? 'Done' : 'Step ' + now + ' of ' + STEPS) + '</span></div>' +
+          '<span class="fm-count">' + (done ? tr('Done') : LANG === 'hi' ? now + ' / ' + STEPS : 'Step ' + now + ' of ' + STEPS) + '</span></div>' +
         '<div class="fm-body">' + steps().map(function (b, i) { return '<div class="fm-step' + (i > 3 ? ' fm-done' : '') + (i + 1 === now ? ' on' : '') + '">' + b + '</div>'; }).join('') + '</div>' +
-        '<div class="fm-foot">' + (now > 1 && !done ? '<button type="button" class="bt fm-back" data-back aria-label="Back to step ' + (now - 1) + '">' + I_BACK + 'Back</button>' : '') + go + '</div></div>';
+        '<div class="fm-foot">' + (now > 1 && !done ? '<button type="button" class="bt fm-back" data-back aria-label="' + tr('Back') + ', ' + (now - 1) + ' / ' + STEPS + '">' + I_BACK + tr('Back') + '</button>' : '') + go + '</div></div>';
       if (dir > 0 && !done) {                     // the line of the step just reached fills after the step is on screen
         var seg = host.querySelectorAll('.fm-bar i')[now - 1];
         requestAnimationFrame(function () { requestAnimationFrame(function () { seg.classList.add('on'); }); });
@@ -69,12 +73,12 @@
       if (had) $('.fm').focus({ preventScroll: true });      // the keyboard stays where the visitor is working, without opening the on-screen one
       if (after) after();
     }
-    function msg(key, text) { var m = $('#' + id + key + 'Msg'); if (m) m.textContent = text || ''; }
+    function msg(key, text) { var m = $('#' + id + key + 'Msg'); if (m) m.textContent = text ? tr(text) : ''; }
     function area(short) {                      // the line under the PIN code: do we serve it
       var m = $('#' + id + 'PinArea'), p = $('#' + id + 'Pin'), a = pinArea(s.pin), no = short || a === false;
       p.classList.toggle('err', !!short || a === false);
       m.className = 'fm-msg' + (no ? ' no' : a ? ' ok' : '');
-      m.textContent = a === false ? 'We serve Agra and Mathura only for now.' : a ? 'We serve ' + s.pin + ', ' + a + '.' : short ? 'Enter your 6-digit PIN code.' : 'Agra and Mathura PIN codes';
+      m.textContent = a === false ? tr('We serve Agra and Mathura only for now.') : a ? (LANG === 'hi' ? s.pin + ', ' + tr(a) + ': यहाँ हम काम करते हैं।' : 'We serve ' + s.pin + ', ' + a + '.') : tr(short ? 'Enter your 6-digit PIN code.' : 'Agra and Mathura PIN codes');
     }
     function check() {                          // true when the step on screen is complete; otherwise it says what is missing
       var ok = true;
@@ -98,14 +102,19 @@
       s.step += 1; render(1); return true;
     }
     function chat() {                           // the booking as a WhatsApp message to us
-      return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent([CONFIG.HELLO, '', 'Free site visit: ' + slot() + ' (' + TIMES[s.time][1] + ')', 'Name: ' + s.name.trim(), 'Monthly bill: ' + BILLS[s.bill],
-        'PIN code: ' + s.pin + ' (' + pinArea(s.pin) + ')', 'House: ' + HOUSES[s.house], 'Roof: ' + ROOFS[s.roof]].join('\n'));
+      var P = s.plan, L = function (k, v) { return tr(k) + ': ' + v; };
+      return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent([tr(CONFIG.HELLO), '', L('Free site visit', slot() + ' (' + tr(TIMES[s.time][1]) + ')'), L('Name', s.name.trim()), L('Monthly bill', P ? '₹' + P.bill.toLocaleString('en-IN') : tr(BILLS[s.bill]))]
+        .concat(P ? [L('Plant size', P.kw + ' kW' + (P.use === 'Home' ? '' : ', ' + tr(P.use)))] : [], [L('PIN code', s.pin + ' (' + tr(pinArea(s.pin)) + ')'), L('House', tr(HOUSES[s.house])), L('Roof', tr(ROOFS[s.roof]))]).join('\n'));
+    }
+    function diary() {                          // the visit, for the visitor's own Google Calendar
+      var d = days[s.day], p2 = function (n) { return (n < 10 ? '0' : '') + n; }, day = '' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()), h = [[10, 13], [13, 16], [16, 19]][s.time];
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('ST Green Energy: ' + tr('Free site visit')) + '&dates=' + day + 'T' + h[0] + '0000/' + day + 'T' + h[1] + '0000&ctz=Asia/Kolkata&details=' + encodeURIComponent(tr('Call') + ': 97626 69501');
     }
     function send() {
       var d = days[s.day], pad = function (n) { return (n < 10 ? '0' : '') + n; };
       var lead = { name: s.name, whatsapp: '91' + s.wa, pin: s.pin, area: pinArea(s.pin), bill: BILLS[s.bill], house: HOUSES[s.house] || '', roof: ROOFS[s.roof] || '',
         visit_date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), visit_slot: TIMES[s.time][0] + ' (' + TIMES[s.time][2] + ')',
-        source: popup ? 'popup' : 'form', page: location.href, at: new Date().toISOString() };
+        bill_exact: s.plan ? s.plan.bill : '', plant_kw: s.plan ? s.plan.kw : '', use: s.plan ? s.plan.use : '', language: LANG, source: popup ? 'popup' : 'form', page: location.href, at: new Date().toISOString() };
       try { fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); } catch (e) {}
     }
     host.addEventListener('click', function (e) {
@@ -113,7 +122,7 @@
       if (o && host.contains(o)) {
         var k = o.getAttribute('data-k'); s[k] = +o.getAttribute('data-v');
         Array.prototype.forEach.call(o.parentNode.children, function (x) { x.setAttribute('aria-pressed', String(x === o)); });
-        msg(k, '');
+        msg(k, ''); if (k === 'bill' && s.plan && s.plan.band !== s.bill) s.plan = null;      // another bill than the calculator's: its result no longer holds
         return;
       }
       var n = e.target.closest('[data-next]');
@@ -137,7 +146,9 @@
     });
     render(0);
     return {
-      prefill: function (o) { if (o.step === 1 || s.step > STEPS) s.step = 1; if (o.bill != null) s.bill = o.bill; if (o.pin) s.pin = o.pin; render(0); },
+      prefill: function (o) { if (o.step === 1 || s.step > STEPS) s.step = 1; if (o.bill != null) s.bill = o.bill; if (o.pin) s.pin = o.pin; if (o.plan) s.plan = o.plan; render(0); },
+      carry: function (p) { if (!p || s.step > STEPS) return; s.plan = p; s.bill = p.band; render(0); },      // the calculator's bill is this form's answer too
+      again: function () { render(0); },
       back: back,
       reset: function () { if (s.step > STEPS) { s.step = 1; render(0); } },
       get: function () { return { step: Math.min(s.step, STEPS), bill: s.bill, pin: s.pin, wa: s.wa, house: s.house, roof: s.roof, day: s.day, time: s.time, name: s.name }; },
@@ -146,4 +157,5 @@
   }
   var formInline = BookingForm(el('bookInline'), 'fi');
   var formModal = BookingForm(el('bookModal'), 'fm', function () { room(); });
+  relang.push(function () { formInline.again(); formModal.again(); });
 

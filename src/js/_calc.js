@@ -42,11 +42,12 @@
         subsidy: kind !== 'home' ? 0 : (best.kw >= 3 ? 108000 : 90000) };
     }
 
-    var S = { kind: 'home', type: 'shop', bill: 3000 };
+    var S = { kind: 'home', type: 'shop', bill: 3000 }, used = false, last = null;      // used: the visitor has set it to his own bill
+    var BIZ = { shop: 'Shop, office or hotel', school: 'School or college', hosp: 'Hospital or clinic', mill: 'Factory or workshop' };
     var range = el('calcRange'), bill = el('calcBill'), type = el('calcType'), picks = el('calcPicks'), grid = el('cxGrid'), shown = {};
     function num(n) { return Math.round(n).toLocaleString('en-IN'); }
     function rs(n) { return '₹' + num(n); }
-    function lakh(x) { return x >= 1e7 ? '₹' + (x / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' crore' : (x >= 1e5 ? '₹' + (x / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh' : rs(x)); }
+    function lakh(x) { return x >= 1e7 ? '₹' + (x / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' ' + tr('crore') : (x >= 1e5 ? '₹' + (x / 1e5).toFixed(1).replace(/\.0$/, '') + ' ' + tr('lakh') : rs(x)); }
     function roll(id, to, fmt) {                  // numbers run to their new value instead of jumping
       var node = el(id), from = shown[id] == null ? to : shown[id], t0 = performance.now();
       shown[id] = to; cancelAnimationFrame(node._raf);
@@ -54,7 +55,7 @@
       (function step(now) { var p = Math.min(1, (now - t0) / 320), e = 1 - Math.pow(1 - p, 3); node.textContent = fmt(from + (to - from) * e); if (p < 1) node._raf = requestAnimationFrame(step); })(t0);
     }
     function show() {
-      var R = RANGE[S.kind], B = Math.max(R.min, Math.min(R.max, S.bill)), r = plantFor(B, S.kind, S.type), home = S.kind === 'home';
+      var R = RANGE[S.kind], B = Math.max(R.min, Math.min(R.max, S.bill)), r = plantFor(B, S.kind, S.type), home = S.kind === 'home'; last = r; last.bill = B;
       roll('cxSize', r.kw, function (x) { return String(Math.round(x)); });
       roll('cxMonth', r.monthly, function (x) { return rs(Math.round(x / 10) * 10); });
       roll('cxYear', r.yearly, function (x) { return rs(Math.round(x / 10) * 10); });
@@ -65,6 +66,14 @@
       if (grid.childElementCount !== n) { grid.innerHTML = new Array(n + 1).join('<i></i>'); grid.style.setProperty('--cols', Math.ceil(n / (n > 16 ? 3 : 2)) || 1); }
       range.style.setProperty('--p', ((B - R.min) / (R.max - R.min) * 100).toFixed(1) + '%');
       Array.prototype.forEach.call(picks.children, function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-v') === B)); });
+    }
+    function plan() {                             // what the forms carry along, once the visitor has put in his own bill
+      return used ? { bill: last.bill, kw: last.kw, monthly: last.monthly, use: S.kind === 'home' ? 'Home' : BIZ[S.type], band: last.bill < 1500 ? 0 : last.bill <= 3000 ? 1 : last.bill <= 6000 ? 2 : 3 } : null;
+    }
+    function mine() { used = true; store('calc', { kind: S.kind, type: S.type, bill: last.bill }); formInline.carry(plan()); formModal.carry(plan()); }
+    function link() {                             // this very result, for somebody else to open
+      var real = /^https?:$/.test(location.protocol) && !/claude|localhost|^127\./.test(location.hostname);
+      return (real ? location.origin + '/' : 'https://stgreenenergy.in/') + '?bill=' + last.bill + (S.kind === 'home' ? '' : '&for=' + S.type) + (LANG === 'hi' ? '&lang=hi' : '') + '#calc';
     }
     function setKind(kind, keepBill) {
       var R = RANGE[kind]; S.kind = kind;
@@ -82,21 +91,29 @@
       if (!typing) { S.bill = B; bill.value = num(B); }
       show();
     }
-    el('calcHome').addEventListener('change', function () { setKind('home'); });
-    el('calcBiz').addEventListener('change', function () { setKind('biz'); });
-    type.addEventListener('change', function () { S.type = type.value; show(); });
-    range.addEventListener('input', function () { setBill(+range.value); });
+    el('calcHome').addEventListener('change', function () { setKind('home'); if (used) mine(); });
+    el('calcBiz').addEventListener('change', function () { setKind('biz'); if (used) mine(); });
+    type.addEventListener('change', function () { S.type = type.value; show(); mine(); });
+    range.addEventListener('input', function () { setBill(+range.value); }); range.addEventListener('change', mine);
     bill.addEventListener('input', function () { var d = bill.value.replace(/\D/g, '').slice(0, 7); bill.value = d ? num(+d) : ''; setBill(+d, true); });
-    bill.addEventListener('blur', function () { setBill(S.bill); });
+    bill.addEventListener('blur', function () { setBill(S.bill); }); bill.addEventListener('change', function () { setBill(S.bill); mine(); });
     bill.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bill.blur(); } });
-    picks.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setBill(+b.getAttribute('data-v')); });
+    picks.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { setBill(+b.getAttribute('data-v')); mine(); } });
     el('calcForm').addEventListener('submit', function (e) { e.preventDefault(); });
-    el('calcBook').addEventListener('click', function () {
-      var B = S.bill, band = B < 1500 ? 0 : (B <= 3000 ? 1 : (B <= 6000 ? 2 : 3));
-      openModal({ step: 1, bill: band, pin: '' });
+    el('calcBook').addEventListener('click', function () { mine(); openModal({ step: 1, bill: plan().band, plan: plan() }); });
+    el('calcSend').addEventListener('click', function () {       // on WhatsApp, to whoever decides at home
+      var home = S.kind === 'home';
+      this.href = 'https://wa.me/?text=' + encodeURIComponent([tr(home ? 'Solar for our roof:' : 'Solar for our building:'), '', tr('Our bill now') + ': ' + rs(last.bill) + ' ' + tr('a month'), tr('Plant size') + ': ' + last.kw + ' kW',
+        tr('We keep') + ': ' + rs(last.monthly) + ' ' + tr('every month')].concat(home ? [tr('Subsidy') + ': ' + rs(last.subsidy)] : [], ['', link()]).join('\n'));
     });
     setKind('home');
+    (function () {                                // a result somebody sent, or the one this visitor left here last time
+      var q = /[?&]bill=(\d{3,7})/.exec(location.search), f = /[?&]for=(shop|school|hosp|mill)/.exec(location.search), o = q ? { bill: +q[1], kind: f ? 'biz' : 'home', type: f ? f[1] : 'shop' } : store('calc');
+      if (!o || !+o.bill) return; if (T[o.type] && o.type !== 'home') { S.type = o.type; type.value = o.type; } S.bill = +o.bill; setKind(o.kind === 'biz' ? 'biz' : 'home', true); used = true; formInline.carry(plan()); formModal.carry(plan());
+    })();
+    relang.push(show);
     return {
+      plan: plan,
       get: function () { return { kind: S.kind, type: S.type, bill: S.bill }; },
       set: function (o) { if (!o) return; if (T[o.type] && o.type !== 'home') { S.type = o.type; type.value = o.type; } S.bill = +o.bill || S.bill; setKind(o.kind === 'biz' ? 'biz' : 'home', true); },
       plantFor: plantFor

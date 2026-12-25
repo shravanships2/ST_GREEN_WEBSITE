@@ -24,6 +24,9 @@
 <link rel="preload" as="image" href="img/hero-1200.webp" imagesrcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1600.webp 1600w" imagesizes="(max-width:1023px) 100vw, 58vw" fetchpriority="high">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"LocalBusiness","name":"ST Green Energy","url":"https://stgreenenergy.in/","image":"https://stgreenenergy.in/img/share.jpg","telephone":"+91 97626 69501","description":"JSW Magsure steel that heals itself, leak-proof anchoring and 5 years of service by our own Agra team. Book a free site visit.","address":{"@type":"PostalAddress","streetAddress":"HIG/B-175, Shastripuram","addressLocality":"Agra","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"areaServed":["Agra","Mathura"],"openingHours":"Mo-Sa 10:00-19:00"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my roof leak?","acceptedAnswer":{"@type":"Answer","text":"Not from our anchors. The chemical seals every hole we drill, and we guarantee it leak-proof for 1 year."}},{"@type":"Question","name":"Will it hold in a storm?","acceptedAnswer":{"@type":"Answer","text":"Every pillar is bonded into the slab at four points. The design of the structure carries a 25-year warranty."}},{"@type":"Question","name":"How much is the subsidy?","acceptedAnswer":{"@type":"Answer","text":"₹1,08,000 on a home plant of 3 kW or more: ₹78,000 from the centre and ₹30,000 from UP. It is paid into your bank account."}},{"@type":"Question","name":"Who does the paperwork?","acceptedAnswer":{"@type":"Answer","text":"We do: the subsidy, the net meter, and a name or load change if you need one."}},{"@type":"Question","name":"Can I take a bank loan?","acceptedAnswer":{"@type":"Answer","text":"Yes. We help you with the bank’s papers."}},{"@type":"Question","name":"What if it stops working?","acceptedAnswer":{"@type":"Answer","text":"Call us. Our own Agra team looks after your plant for five years."}}]}]</script>
 <style>
+@font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-devanagari-400.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/poppins-devanagari-500.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/poppins-devanagari-600.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/poppins-latin-ext-500.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/poppins-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
@@ -66,6 +69,8 @@ html,body{background:var(--ivory)}
 .nv :focus-visible,.hr :focus-visible,.sy :focus-visible,.stry :focus-visible,.cx-form :focus-visible{outline-color:var(--deep)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lg{display:block}
+.skip{position:fixed;left:12px;top:12px;z-index:120;padding:12px 18px;border-radius:999px;background:var(--deep);color:#fff;font:500 15px/1.2 var(--disp);text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
 .l1{fill:var(--lg1,#1B5E20)}.l2{fill:var(--lg2,#2E7D32)}.l3{fill:#F9B233}
 .eb{margin:0;display:flex;align-items:center;gap:10px;font:500 12.5px/1.3 var(--code);letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
 .eb::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sun)}
@@ -115,11 +120,16 @@ html,body{background:var(--ivory)}
 .nv-links a{padding:8px 0;border-bottom:1px solid transparent;font:500 14.5px/1 var(--disp);color:var(--text);text-decoration:none;transition:border-color .2s,color .2s}
 .nv-links a:hover{color:var(--deep);border-color:var(--deep)}
 .nv-call{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);color:var(--deep);text-decoration:none}
+.nv-lang{height:44px;padding:0 4px;border:0;background:none;font:500 14.5px/1 var(--disp),"Noto Sans Devanagari","Nirmala UI",sans-serif;color:var(--deep);cursor:pointer;white-space:nowrap}
+.nv-lang[lang="hi"],.ft-lang[lang="hi"]{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif}
+.nv-lang:hover{color:var(--text)}
 .nv .bt{height:44px;padding:0 22px;font-size:14.5px}
 @media (max-width:860px){
   :root{--nvh:64px}
   .nv-links,.nv .bt{display:none}
   .nv-call{display:inline-flex}
+  .nv-in{gap:14px}
+  .nv-lang{padding:0 10px;font-size:15px}
   .nv-logo .lg{height:40px}
 }
 
@@ -188,11 +198,14 @@ html,body{background:var(--ivory)}
   font:600 clamp(16px,1.35vw,20px)/1.2 var(--disp);letter-spacing:-.015em;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:var(--v,1)}
 .lb.r{transform:translate(0,-50%)}.lb.l{transform:translate(-100%,-50%)}.lb.t{transform:translate(-50%,-100%)}.lb.b{transform:translate(-50%,0)}.lb.bl{transform:translate(-100%,0)}
 .lb small{display:block;margin-top:2px;font:400 clamp(13px,1vw,14.5px)/1.3 var(--disp);letter-spacing:0;color:var(--text2)}
-.fx-all > img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.fx-all > img,.fx-all > canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 /* the pillar fades out upwards, where the words stand; on wide screens the slab fades out to both sides as well */
-.fx-foot > img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 19%,#000 39%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 19%,#000 39%);mask-composite:intersect}
+.fx-foot > img,.fx-foot > canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 19%,#000 39%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 19%,#000 39%);mask-composite:intersect}
 .say{position:absolute;left:50%;top:-3.6%;z-index:2;transform:translateX(-50%);margin:0;text-align:center;white-space:nowrap;color:var(--text);font:500 clamp(14px,1.35vw,20px)/1.2 var(--disp);letter-spacing:-.01em}
 .say span,.say b{display:block}
+.beat{display:none}
+.stry.is-live .beat{display:grid;justify-items:center}
+.beat b{grid-area:1/1;visibility:hidden}
 .say b{margin:2px 0 .13em;font:600 clamp(38px,4.6vw,68px)/1.02 var(--disp);letter-spacing:-.045em;color:var(--deep)}
 
 /* ---------------- the story: five parts ---------------- */
@@ -216,6 +229,10 @@ html,body{background:var(--ivory)}
   linear-gradient(0deg,var(--ivory) 0,rgba(244,240,229,.55) 3.5%,rgba(244,240,229,0) 9%),
   linear-gradient(90deg,var(--ivory) 0,rgba(244,240,229,.6) 3.5%,rgba(244,240,229,0) 10%),
   linear-gradient(270deg,var(--ivory) 0,rgba(244,240,229,.6) 3.5%,rgba(244,240,229,0) 10%)}
+/* a strip: pictures played on a canvas in the place of the still one, which comes back sharp at the end (--end) */
+.strip{display:none;position:absolute;inset:0;width:100%;height:100%}
+.stry.is-live .strip{display:block}
+.stry.is-live .has-strip img.base{opacity:var(--end,1)}
 .fl-w{margin:14px 0 0;font:600 clamp(24px,2.9vw,42px)/1.1 var(--disp);letter-spacing:-.035em;color:var(--text)}
 .fl-w span{display:block}
 /* the names of the two steels stand on their blocks; the script keeps them there while the camera moves */
@@ -228,6 +245,14 @@ html,body{background:var(--ivory)}
   .lb{padding:7px 11px 8px;border-radius:10px}
 }
 
+/* the story as a film: one button that lets it run by itself */
+.stry-play{display:none}
+.stry.is-live .stry-play{position:absolute;z-index:4;left:calc(max(var(--pad),calc((100% - var(--mw)) / 2)) + min(460px,calc(100% - 2 * var(--pad))) + 22px);top:calc(var(--nvh) + 17px);display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 15px 0 6px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--rule);font:500 13.5px/1 var(--disp);color:var(--text);cursor:pointer;transition:box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.stry-play:hover{background:rgba(27,94,32,.06);box-shadow:inset 0 0 0 1px rgba(27,94,32,.4) !important}
+.stry-play i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff}
+.stry-play svg{display:block}
+.stry-play .p2,.stry-play.on .p1{display:none}
+.stry-play.on .p2{display:block}
 /* live (set by the script): one screen that stays put while the parts play through it.
    is-swap (also set by the script): the words stand under the picture. Without it they stand beside it, also on a phone held sideways */
 .stry.is-live{height:calc(100vh + var(--len,700vh));height:calc(100dvh + var(--len,700svh))}
@@ -261,6 +286,8 @@ html,body{background:var(--ivory)}
   /* low windows and phones held sideways: smaller words, the picture takes the height there is */
   .stry.is-live:not(.is-swap) .stry-rail{top:calc(var(--nvh) + 8px);width:min(300px,calc(42% - var(--pad)))}
   .stry.is-live:not(.is-swap) .stry-rail a span{display:none}
+  .stry.is-live:not(.is-swap) .stry-play{left:calc(max(var(--pad),calc((100% - var(--mw)) / 2)) + min(300px,calc(42% - var(--pad))) + 8px);top:calc(var(--nvh) - 2px);width:36px;padding:0;justify-content:center;box-shadow:none}
+  .stry.is-live:not(.is-swap) .stry-play span{display:none}
   .stry.is-live:not(.is-swap) .ch{gap:20px;padding-top:calc(var(--nvh) + 6px);padding-bottom:8px}
   .stry.is-live:not(.is-swap) .ch-copy{gap:8px;padding-top:22px}
   .stry.is-live:not(.is-swap) .ch-h{font-size:clamp(22px,7.2vh,34px);line-height:1.08}
@@ -278,13 +305,17 @@ html,body{background:var(--ivory)}
 @media (max-width:760px) and (max-height:540px){
   /* a small phone held sideways: the header is away and the booking bar sits at the bottom */
   .stry.is-live:not(.is-swap) .stry-rail{top:8px}
+  .stry.is-live:not(.is-swap) .stry-play{top:-2px}
   .stry.is-live:not(.is-swap) .ch{padding-top:8px;padding-bottom:80px}
 }
-.stry.is-swap .shot:not(.is-inset) .fx-foot > img{-webkit-mask-image:linear-gradient(180deg,transparent 19%,#000 39%);mask-image:linear-gradient(180deg,transparent 19%,#000 39%)}      /* it runs off both sides of the screen */
+.stry.is-swap .shot:not(.is-inset) .fx-foot > img,.stry.is-swap .shot:not(.is-inset) .fx-foot > canvas{-webkit-mask-image:linear-gradient(180deg,transparent 19%,#000 39%);mask-image:linear-gradient(180deg,transparent 19%,#000 39%)}      /* it runs off both sides of the screen */
 .stry.is-swap .stry-rail{top:calc(var(--nvh) + 10px);left:var(--pad);width:calc(100% - 2 * var(--pad))}
 .stry.is-swap .stry-rail a{padding:8px 0}
 .stry.is-swap .stry-rail a span{display:none}
 .stry.is-swap .stry-rail i{margin:0}
+.stry.is-live.is-swap .stry-play{left:auto;right:calc(var(--pad) - 9px);top:calc(var(--nvh) - 3px);width:44px;height:44px;padding:0;justify-content:center;background:none;box-shadow:none !important}
+.stry.is-swap .stry-play span{display:none}
+.stry.is-swap .stry-rail.has-play{width:calc(100% - 2 * var(--pad) - 40px)}
 .stry.is-live.is-swap .ch{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;align-items:stretch;padding:calc(var(--nvh) + 34px) 0 22px}
 .stry.is-live.is-swap .ch-stage{grid-row:1}
 .stry.is-live.is-swap .ch-stage .shot{inset:4px 0 10px}
@@ -299,6 +330,7 @@ html,body{background:var(--ivory)}
 @media (max-width:760px){
   /* phones: the header is away and the booking bar sits at the bottom */
   .stry.is-live.is-swap .stry-rail{top:calc(10px + env(safe-area-inset-top,0px))}
+  .stry.is-live.is-swap .stry-play{top:calc(-3px + env(safe-area-inset-top,0px))}
   .stry.is-live.is-swap .ch{padding:calc(30px + env(safe-area-inset-top,0px)) 0 calc(82px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:760px) and (max-height:620px){
@@ -311,6 +343,61 @@ html,body{background:var(--ivory)}
   .say{font-size:13px}
   .say b{font-size:33px;margin:0 0 2px}
 }
+
+/* ---- signs of life on the pictures: a glint over the panels, current in the wires, the inverter's light and display ---- */
+.glint,.flow,.inv{position:absolute;inset:0;pointer-events:none}
+.glint{overflow:hidden;mix-blend-mode:screen}
+.glint.on{-webkit-mask:url(img/kw3b-panels-640.webp) center/100% 100% no-repeat;mask:url(img/kw3b-panels-640.webp) center/100% 100% no-repeat}
+.glint i{position:absolute;left:-46%;top:-20%;bottom:-20%;width:40%;background:linear-gradient(90deg,transparent,rgba(214,230,255,.16) 30%,rgba(255,255,255,.62) 62%,rgba(214,230,255,.2) 72%,transparent);transform:skewX(-28deg);opacity:0}
+.glint.on i{animation:glint 6s .5s linear infinite}
+@keyframes glint{0%{transform:translateX(0) skewX(-28deg);opacity:1}26%{transform:translateX(420%) skewX(-28deg);opacity:1}26.1%,100%{transform:translateX(420%) skewX(-28deg);opacity:0}}
+.flow{width:100%;height:100%;mix-blend-mode:screen}
+.inv{container-type:inline-size}
+.inv i{position:absolute;left:53.8%;top:64.7%;width:6.4%;aspect-ratio:1;margin:-3.2% 0 0 -3.2%;border-radius:50%;background:radial-gradient(circle,#C9FFD6 0 12%,#4BE37A 22%,rgba(60,220,110,.34) 38%,transparent 68%);opacity:0;transition:opacity .5s}
+.inv.on i{opacity:1;animation:led 2.6s .6s ease-in-out infinite}
+@keyframes led{50%{opacity:.45}}
+.inv p{position:absolute;left:56.3%;top:61.6%;width:21.9%;height:8.8%;margin:0;display:flex;align-items:center;justify-content:center;gap:.4em;font:500 16px/1 var(--code);font-size:4.5cqw;color:#B6F5C6;text-shadow:0 0 .5em rgba(90,235,130,.55);transform:skewY(4.7deg);opacity:0;transition:opacity .5s;font-variant-numeric:tabular-nums;white-space:nowrap}
+.inv p b{font-weight:500}
+.inv.on p{opacity:1}
+@media (prefers-reduced-motion:reduce){.inv i,.inv p{opacity:1}}
+
+/* ---- the steel test: two plates, one scratch ---- */
+.tr{background:var(--ivory);font-family:var(--disp);color:var(--text);color-scheme:light;padding:clamp(72px,11vh,140px) 0 clamp(20px,4vh,48px)}
+.tr[hidden]{display:none}
+.tr-in{max-width:var(--mw);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,6vw,96px);align-items:center}
+.tr-head{display:flex;flex-direction:column;gap:18px}
+.tr-sub{margin:4px 0 0;max-width:20em;font:400 clamp(17px,1.4vw,20px)/1.5 var(--disp);color:var(--text2);text-wrap:balance}
+.tr-fig{margin:0;width:100%;max-width:min(100%,calc((100svh - 260px) * 1.64));justify-self:end}
+.tr-plates{--gap:18px;position:relative;aspect-ratio:1.64/1;border-radius:14px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(90deg,#D9D5CA calc(50% - 9px),transparent calc(50% - 9px) calc(50% + 9px),#D9D5CA calc(50% + 9px));overflow:hidden}
+.is-ready .tr-plates{background:none}
+.tr-plates canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}
+.is-ready .tr-plates canvas{opacity:1}
+.tr-tip{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2px solid var(--sun);background:rgba(249,178,51,.22);box-shadow:0 0 0 5px rgba(249,178,51,.16);opacity:0;transition:opacity .25s;pointer-events:none}
+.tr-tip.on{opacity:1}
+.tr-names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.tr-names p{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:500 clamp(14.5px,1.15vw,17px)/1.35 var(--disp);color:var(--text)}
+.tr-names .our{color:var(--deep)}
+.tr-names b{font-weight:600;font-size:1.22em;letter-spacing:-.015em;opacity:0;transform:translateY(8px);transition:opacity .5s var(--out),transform .6s var(--out);color:#9A4A1B}
+.tr-names .our b{color:var(--deep);transition-delay:.18s}
+.tr-names.on b{opacity:1;transform:none}
+.tr-fig .cap{margin-top:12px}
+@media (max-width:900px){
+  .tr-in{grid-template-columns:minmax(0,1fr);gap:28px}
+  .tr-fig{max-width:min(100%,680px);justify-self:start}
+}
+@media (max-height:540px) and (min-width:600px){
+  .tr{padding-top:calc(var(--nvh) + 14px)}
+  .tr-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+  .tr-fig{max-width:min(100%,max(300px,calc((100svh - 150px) * 1.64)));justify-self:end}
+}
+@media (max-width:560px){
+  .tr-head{gap:14px}
+  .tr-plates{--gap:10px;aspect-ratio:1.18/1;background:linear-gradient(90deg,#D9D5CA calc(50% - 5px),transparent calc(50% - 5px) calc(50% + 5px),#D9D5CA calc(50% + 5px))}
+  .tr-names{gap:10px;margin-top:12px}
+  .tr-names p{flex-direction:column;gap:2px;font-size:14.5px}
+  .tr-names b{font-size:21px;line-height:1.2}
+}
+@media (prefers-reduced-motion:reduce){.tr-plates canvas,.tr-names b{transition:none}}
 
 /* ---------------- with every plant: five years on one line, the sun moving along it ---------------- */
 .ev{background:var(--ivory);font-family:var(--disp);color:var(--text);color-scheme:light;padding:clamp(72px,11vh,140px) 0}
@@ -407,14 +494,18 @@ html,body{background:var(--ivory)}
 .cx-nums dt{font:500 11.5px/1.3 var(--code);letter-spacing:.1em;text-transform:uppercase;color:#C8E6C9}
 .cx-nums dd{margin:8px 0 0;font:600 clamp(22px,2.1vw,28px)/1 var(--disp);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
 .cx-nums .big dd{font-size:clamp(46px,5.2vw,72px);letter-spacing:-.04em;color:var(--sun)}
-.cx-out .bt{align-self:flex-start;margin-top:auto}
+.cx-do{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:auto}
+.cx-send{display:inline-flex;align-items:center;gap:9px;height:44px;font:500 15.5px/1 var(--disp);color:#F4F1E8;text-decoration:none;white-space:nowrap}
+.cx-send span{padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.36);transition:border-color .2s}
+.cx-send:hover span{border-color:#fff}
 @media (max-width:480px){
   .cx-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .cx-picks button{padding:0;font-size:13px}
 }
 @media (max-width:900px){
   .cx-card{grid-template-columns:minmax(0,1fr);border-radius:24px}
-  .cx-out .bt{align-self:stretch}
+  .cx-do{flex-direction:column;align-items:stretch;gap:6px}
+  .cx-send{justify-content:center}
 }
 
 /* ---------------- design software: the same story parts on deep green (the colours are swapped, the rules are shared) ---------------- */
@@ -432,14 +523,23 @@ html,body{background:var(--ivory)}
 .ap .stry.is-live .ch-copy{background:none}
 .ap .lb{background:rgba(11,42,15,.92);border-color:rgba(200,230,201,.42);font-weight:500;font-size:clamp(14px,1.1vw,16px)}
 .ap :focus-visible{outline-color:var(--sun)}
-.fx-roof{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent);mask-composite:intersect}
-/* the day's frames lie on top of each other; at rest only the noon one shows */
-.shot .fr:not(.rest){display:none}
-.stry.is-live .shot .fr{display:block}
+.fx-roof{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent);mask-composite:intersect}
+/* the finished roof can be taken round by hand */
+.is-turn.is-free{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.is-turn.is-held{cursor:grabbing}
+.hint{position:absolute;z-index:3;left:50%;bottom:7%;transform:translateX(-50%);display:none;align-items:center;gap:9px;margin:0;padding:10px 17px 10px 13px;border-radius:999px;background:rgba(9,36,13,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(200,230,201,.3);font:500 14px/1 var(--disp);color:var(--text);white-space:nowrap;pointer-events:none}
+.hint svg{color:var(--sun)}
+.stry.is-live .has-strip ~ .hint,.stry.is-live .has-strip .hint{display:flex}
+.hint.done{opacity:0 !important;transition:opacity .4s}
 .clock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 12px;margin-top:14px;font:500 11.5px/1 var(--code);letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
 .clock > span,.clock > i{grid-row:2}
 .clock i{position:relative;height:2px;border-radius:2px;background:var(--rule)}
-.clock i b{position:absolute;left:calc(7px + var(--day,.5) * (100% - 14px));top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(249,178,51,.22)}
+.clock i::before{content:"";position:absolute;inset:-20px -8px}      /* room for a finger */
+.clock i::after{content:"";position:absolute;left:0;top:0;height:2px;width:calc(7px + var(--day,.5) * (100% - 14px));border-radius:2px;background:var(--sun);opacity:.75}
+.clock i b{position:absolute;z-index:1;left:calc(7px + var(--day,.5) * (100% - 14px));top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 5px rgba(249,178,51,.22);transition:box-shadow .2s}
+.stry.is-live .clock i{cursor:grab;touch-action:none;outline-offset:14px;border-radius:8px}
+.clock i:hover b,.clock.is-held i b{box-shadow:0 0 0 9px rgba(249,178,51,.24)}
+.clock.is-held i{cursor:grabbing}
 .clock output{grid-column:1 / -1;grid-row:1;font:500 clamp(20px,2vw,26px)/1 var(--disp);letter-spacing:-.01em;text-transform:none;color:var(--text);font-variant-numeric:tabular-nums}
 .clock output small{margin-left:10px;font:500 11.5px/1 var(--code);letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
 .stry.is-live .shot .clock{position:absolute;left:0;right:0;bottom:-34px;grid-template-columns:auto auto minmax(0,1fr) auto;margin:0}
@@ -696,6 +796,9 @@ html,body{background:var(--ivory)}
 @keyframes fmTick{to{stroke-dashoffset:0}}
 .fm-done h3{margin:4px 0 0;font:600 clamp(26px,2.4vw,32px)/1.1 var(--disp);letter-spacing:-.025em;color:var(--text)}
 .fm-done .fm-sum{justify-self:stretch}
+.fm-more{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
+.fm-more a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 15px/1.2 var(--disp);color:var(--deep);text-decoration:none}
+.fm-more a:hover span{text-decoration:underline;text-underline-offset:4px}
 .fm-say{margin:0;font:400 15.5px/1.5 var(--disp);color:var(--text2)}
 @media (prefers-reduced-motion:reduce){
   .fm-step.on{animation:none}
@@ -728,7 +831,11 @@ html,body{background:var(--ivory)}
 .pop:is([data-fit="3"],[data-fit="4"]) .fm-opts{gap:6px}
 .pop:is([data-fit="3"],[data-fit="4"]) .fm-opt{font-size:13.5px;border-radius:10px}
 .pop:is([data-fit="3"],[data-fit="4"]) .fm-note{display:none}
-.pop:is([data-fit="3"],[data-fit="4"]) .fm-tick{width:44px;height:44px}
+.pop:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) .fm-tick{width:44px;height:44px}
+@media (min-height:481px),(max-width:599px){
+  .pop:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) .fm-done{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px 14px}
+  .pop:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) .fm-done :is(.fm-say,.fm-sum,.fm-more){grid-column:1 / -1}
+}
 .pop[data-fit="4"] .fm-body{overflow:auto;touch-action:pan-y}      /* a screen lower than any phone: the buttons stay, the questions move */
 @media (max-width:760px){
   .pop{place-items:end stretch;padding:8px 0 0}
@@ -739,10 +846,11 @@ html,body{background:var(--ivory)}
   .pop{padding:8px 16px;place-items:center}
   .pop-sheet{width:min(780px,100%);border-radius:20px}
   .pop .fm-step:not(.fm-done){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-  .pop .fm-sum,.pop .fm-note{grid-column:1 / -1}
+  .pop .fm-sum,.pop .fm-note,.pop .fm-more{grid-column:1 / -1}
+  .pop .fm-more a{min-height:38px}
   .pop .fm-done{grid-template-columns:auto minmax(0,1fr);align-content:center;gap:4px 20px}
   .pop .fm-tick{grid-row:1 / span 2;align-self:center}
-  .pop .fm-done .fm-sum{margin-top:12px}
+  .pop .fm-done .fm-sum{margin-top:8px}
 }
 .pop.typing .pop-head,.pop.typing .fm-step:not(.on),.pop.typing .fm-f:not(.has-in),.pop.typing .fm-sum,.pop.typing .fm-note{display:none}
 @media (prefers-reduced-motion:reduce){
@@ -758,6 +866,8 @@ html,body{background:var(--ivory)}
 .ft-cols h3{margin:0 0 12px;font:500 11.5px/1.3 var(--code);letter-spacing:.14em;text-transform:uppercase;color:#9FB7A2}
 .ft-cols a,.ft-cols p{display:block;margin:0;padding:5px 0;font:400 15.5px/1.4 var(--disp);font-variant-numeric:tabular-nums;color:#DDE7DB;text-decoration:none}
 .ft-cols a{transition:color .2s}
+.ft-lang{padding:5px 0;border:0;background:none;font:400 15.5px/1.4 var(--disp);color:#DDE7DB;cursor:pointer;text-align:left}
+.ft-lang:hover{color:#fff}
 .ft-cols a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:5px}
 .ft-fine{grid-column:1 / -1;margin:0;padding-top:24px;border-top:1px solid rgba(244,240,229,.16);font:400 13px/1.6 var(--disp);color:#9FB7A2}
 .ft :focus-visible{outline-color:var(--sun)}
@@ -766,11 +876,26 @@ html,body{background:var(--ivory)}
   .ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
   .ft-lg{height:64px}
 }
+
+/* ---- Hindi: the same page, with room for the marks above and below the letters and no letter spacing, which would break the line on top of the words ---- */
+html[lang^="hi"]{--code:var(--disp)}
+html[lang^="hi"] body *{letter-spacing:0!important;text-transform:none!important}
+html[lang^="hi"] :is(.hr-h,.h2n,.ch-h,.sy-st){line-height:1.27!important}
+html[lang^="hi"] .hr-h{font-size:clamp(39px,4.4vw,66px)}
+html[lang^="hi"] .h2n{font-size:clamp(29px,3.6vw,48px)}
+html[lang^="hi"] .sy-st{font-size:clamp(28px,3.3vw,46px)}
+html[lang^="hi"] :is(.eb,.cx-lab,.cx-nums dt,.fm-sum span){font-size:14px;line-height:1.4}
+html[lang^="hi"] .cap{font-size:12.5px}
+html[lang^="hi"] .say b{line-height:1.36;font-size:clamp(26px,3.1vw,42px)}
+html[lang^="hi"] .stry-rail span{font-size:12.5px;line-height:1.3}
+html[lang^="hi"] .ft-cols h3{font-size:14px}
 </style>
 </head>
 <body>
 <!-- the logo, drawn once and reused in the loader, the header and the footer -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="s7" viewBox="3.2 -158 323.1 204"><circle class="l3" cx="231.35" cy="-118" r="40"/><path class="l1" d="M6.7 -107.9H27.6Q27.900000000000002 -104.2 29.8 -102.5Q31.7 -100.8 34.7 -100.8Q37.400000000000006 -100.8 39.150000000000006 -102.15Q40.900000000000006 -103.5 40.900000000000006 -105.9Q40.900000000000006 -109.0 38.0 -110.7Q35.1 -112.4 28.6 -114.5Q21.7 -116.8 17.45 -118.94999999999999Q13.2 -121.1 10.05 -125.25Q6.9 -129.4 6.9 -136.1Q6.9 -142.9 10.3 -147.75Q13.7 -152.60000000000002 19.7 -155.10000000000002Q25.7 -157.60000000000002 33.300000000000004 -157.60000000000002Q45.60000000000001 -157.60000000000002 52.95 -151.85000000000002Q60.300000000000004 -146.1 60.800000000000004 -135.7H39.50000000000001Q39.400000000000006 -138.9 37.550000000000004 -140.5Q35.7 -142.1 32.800000000000004 -142.1Q30.6 -142.1 29.200000000000003 -140.8Q27.8 -139.5 27.8 -137.1Q27.8 -135.1 29.35 -133.64999999999998Q30.900000000000002 -132.2 33.2 -131.14999999999998Q35.50000000000001 -130.1 40.00000000000001 -128.5Q46.7 -126.2 51.050000000000004 -123.95Q55.400000000000006 -121.7 58.550000000000004 -117.65Q61.7 -113.6 61.7 -107.4Q61.7 -101.1 58.550000000000004 -96.1Q55.400000000000006 -91.1 49.45 -88.19999999999999Q43.50000000000001 -85.3 35.400000000000006 -85.3Q23.1 -85.3 15.200000000000001 -91.15Q7.300000000000001 -97.0 6.7 -107.9ZM123.9 -156.5V-140.9H105.10000000000001V-86.0H85.5V-140.9H66.9V-156.5Z" transform="translate(-3.50 0)"/><path class="l2" d="M50.6 -47.300000000000004Q48.900000000000006 -50.1 45.95 -51.6Q43.0 -53.1 39.0 -53.1Q31.6 -53.1 27.35 -48.3Q23.1 -43.5 23.1 -35.4Q23.1 -26.3 27.650000000000002 -21.55Q32.2 -16.8 40.900000000000006 -16.8Q51.2 -16.8 55.6 -26.1H35.9V-40.2H72.5V-21.200000000000003Q70.2 -15.600000000000001 65.75 -10.700000000000001Q61.300000000000004 -5.800000000000001 54.5 -2.6500000000000004Q47.7 0.5 39.0 0.5Q28.400000000000002 0.5 20.25 -4.05Q12.100000000000001 -8.6 7.65 -16.75Q3.2 -24.900000000000002 3.2 -35.4Q3.2 -45.800000000000004 7.65 -53.95Q12.100000000000001 -62.1 20.200000000000003 -66.65Q28.3 -71.2 38.900000000000006 -71.2Q52.2 -71.2 60.900000000000006 -64.80000000000001Q69.60000000000001 -58.400000000000006 71.7 -47.300000000000004ZM118.0 0.0 104.0 -26.0H101.9V0.0H82.3V-70.5H113.2Q121.7 -70.5 127.6 -67.55000000000001Q133.5 -64.60000000000001 136.5 -59.45Q139.5 -54.300000000000004 139.5 -47.900000000000006Q139.5 -40.7 135.55 -35.25Q131.60000000000002 -29.8 124.0 -27.5L139.9 0.0ZM101.9 -39.400000000000006H111.6Q115.60000000000001 -39.400000000000006 117.60000000000001 -41.300000000000004Q119.60000000000001 -43.2 119.60000000000001 -46.800000000000004Q119.60000000000001 -50.2 117.55000000000001 -52.150000000000006Q115.5 -54.1 111.6 -54.1H101.9ZM169.0 -54.800000000000004V-43.300000000000004H191.5V-28.400000000000002H169.0V-15.700000000000001H194.5V0.0H149.4V-70.5H194.5V-54.800000000000004ZM224.8 -54.800000000000004V-43.300000000000004H247.3V-28.400000000000002H224.8V-15.700000000000001H250.3V0.0H205.20000000000002V-70.5H250.3V-54.800000000000004ZM326.30000000000007 0.0H306.70000000000005L280.6 -39.400000000000006V0.0H261.00000000000006V-70.5H280.6L306.70000000000005 -30.6V-70.5H326.30000000000007Z"/><path class="l2" d="M1.2750000000000001 40.975H5.025Q5.1000000000000005 42.05 5.7875000000000005 42.675Q6.4750000000000005 43.3 7.675000000000001 43.3Q8.9 43.3 9.600000000000001 42.7125Q10.3 42.125 10.3 41.175Q10.3 40.4 9.825 39.9Q9.35 39.4 8.6375 39.1125Q7.925000000000001 38.825 6.675000000000001 38.475Q4.9750000000000005 37.975 3.9125000000000005 37.4875Q2.85 37.0 2.0875000000000004 36.0125Q1.3250000000000002 35.025 1.3250000000000002 33.375Q1.3250000000000002 31.825 2.1 30.674999999999997Q2.875 29.525 4.275 28.9125Q5.675000000000001 28.3 7.4750000000000005 28.3Q10.175 28.3 11.8625 29.612499999999997Q13.55 30.924999999999997 13.725000000000001 33.275H9.875Q9.825000000000001 32.375 9.1125 31.7875Q8.4 31.2 7.2250000000000005 31.2Q6.2 31.2 5.5875 31.725Q4.9750000000000005 32.25 4.9750000000000005 33.25Q4.9750000000000005 33.95 5.4375 34.4125Q5.9 34.875 6.5875 35.1625Q7.275 35.45 8.525 35.825Q10.225000000000001 36.325 11.3 36.825Q12.375 37.325 13.15 38.325Q13.925 39.325 13.925 40.95Q13.925 42.35 13.200000000000001 43.55Q12.475000000000001 44.75 11.075000000000001 45.4625Q9.675 46.175 7.75 46.175Q5.925000000000001 46.175 4.4625 45.55Q3.0 44.925 2.15 43.75Q1.3 42.575 1.2750000000000001 40.975ZM29.043181818181825 37.225Q29.043181818181825 34.675 30.243181818181824 32.6375Q31.443181818181827 30.6 33.493181818181824 29.450000000000003Q35.54318181818182 28.3 37.993181818181824 28.3Q40.468181818181826 28.3 42.50568181818183 29.450000000000003Q44.54318181818182 30.6 45.73068181818182 32.6375Q46.91818181818182 34.675 46.91818181818182 37.225Q46.91818181818182 39.8 45.73068181818182 41.8375Q44.54318181818182 43.875 42.493181818181824 45.025Q40.44318181818183 46.175 37.993181818181824 46.175Q35.54318181818182 46.175 33.493181818181824 45.025Q31.443181818181827 43.875 30.243181818181824 41.8375Q29.043181818181825 39.8 29.043181818181825 37.225ZM43.31818181818183 37.225Q43.31818181818183 35.475 42.64318181818183 34.1625Q41.968181818181826 32.85 40.76818181818183 32.15Q39.56818181818183 31.45 37.993181818181824 31.45Q36.41818181818182 31.45 35.20568181818182 32.15Q33.993181818181824 32.85 33.31818181818183 34.1625Q32.64318181818182 35.475 32.64318181818182 37.225Q32.64318181818182 38.975 33.31818181818183 40.3Q33.993181818181824 41.625 35.20568181818182 42.3375Q36.41818181818182 43.05 37.993181818181824 43.05Q39.56818181818183 43.05 40.76818181818183 42.3375Q41.968181818181826 41.625 42.64318181818183 40.3Q43.31818181818183 38.975 43.31818181818183 37.225ZM65.96136363636364 43.225H71.71136363636364V46.0H62.46136363636365V28.55H65.96136363636364ZM97.57954545454547 42.675H90.62954545454546L89.47954545454547 46.0H85.80454545454548L92.07954545454547 28.525H96.15454545454547L102.42954545454548 46.0H98.72954545454547ZM96.62954545454548 39.875 94.10454545454547 32.575 91.57954545454547 39.875ZM126.7227272727273 46.0 122.8727272727273 39.2H121.2227272727273V46.0H117.7227272727273V28.55H124.27272727272731Q126.2977272727273 28.55 127.7227272727273 29.2625Q129.1477272727273 29.974999999999998 129.8602272727273 31.1875Q130.5727272727273 32.4 130.5727272727273 33.9Q130.5727272727273 35.625 129.5727272727273 37.0125Q128.5727272727273 38.4 126.5977272727273 38.925L130.7727272727273 46.0ZM121.2227272727273 36.575H124.14772727272731Q125.5727272727273 36.575 126.27272727272731 35.8875Q126.9727272727273 35.2 126.9727272727273 33.975Q126.9727272727273 32.775 126.27272727272731 32.1125Q125.5727272727273 31.45 124.14772727272731 31.45H121.2227272727273ZM169.08409090909092 31.375V35.75H174.95909090909092V38.525H169.08409090909092V43.15H175.70909090909092V46.0H165.58409090909092V28.525H175.70909090909092V31.375ZM206.75227272727275 46.0H203.25227272727275L195.32727272727274 34.025V46.0H191.82727272727274V28.525H195.32727272727274L203.25227272727275 40.525V28.525H206.75227272727275ZM226.64545454545456 31.375V35.75H232.52045454545456V38.525H226.64545454545456V43.15H233.27045454545456V46.0H223.14545454545456V28.525H233.27045454545456V31.375ZM258.3886363636364 46.0 254.53863636363639 39.2H252.88863636363638V46.0H249.38863636363638V28.55H255.9386363636364Q257.9636363636364 28.55 259.38863636363635 29.2625Q260.81363636363636 29.974999999999998 261.5261363636364 31.1875Q262.2386363636364 32.4 262.2386363636364 33.9Q262.2386363636364 35.625 261.2386363636364 37.0125Q260.2386363636364 38.4 258.2636363636364 38.925L262.43863636363636 46.0ZM252.88863636363638 36.575H255.8136363636364Q257.2386363636364 36.575 257.9386363636364 35.8875Q258.6386363636364 35.2 258.6386363636364 33.975Q258.6386363636364 32.775 257.9386363636364 32.1125Q257.2386363636364 31.45 255.8136363636364 31.45H252.88863636363638ZM290.5068181818182 33.8Q289.90681818181815 32.7 288.8568181818182 32.125Q287.8068181818182 31.549999999999997 286.40681818181815 31.549999999999997Q284.8568181818182 31.549999999999997 283.65681818181815 32.25Q282.45681818181816 32.95 281.78181818181815 34.25Q281.1068181818182 35.55 281.1068181818182 37.25Q281.1068181818182 39.0 281.7943181818182 40.3Q282.4818181818182 41.6 283.7068181818182 42.3Q284.9318181818182 43.0 286.5568181818182 43.0Q288.5568181818182 43.0 289.8318181818182 41.9375Q291.1068181818182 40.875 291.5068181818182 38.975H285.5068181818182V36.3H294.95681818181816V39.35Q294.6068181818182 41.175 293.4568181818182 42.724999999999994Q292.3068181818182 44.275 290.4943181818182 45.2125Q288.6818181818182 46.15 286.4318181818182 46.15Q283.90681818181815 46.15 281.86931818181813 45.0125Q279.83181818181816 43.875 278.6693181818182 41.85Q277.5068181818182 39.825 277.5068181818182 37.25Q277.5068181818182 34.675 278.6693181818182 32.6375Q279.83181818181816 30.6 281.86931818181813 29.4625Q283.90681818181815 28.325 286.40681818181815 28.325Q289.3568181818182 28.325 291.53181818181815 29.7625Q293.70681818181816 31.2 294.53181818181815 33.8ZM324.375 28.55 318.47499999999997 39.925V46.0H314.97499999999997V39.925L309.04999999999995 28.55H313.0L316.75 36.525L320.47499999999997 28.55Z" transform="translate(1.93 0)"/></symbol></svg>
+
+<a class="skip" href="#system" data-go>Skip to the page</a>
 
 <div class="ld" id="ld" aria-hidden="true">
   <div class="ld-in">
@@ -824,6 +949,7 @@ html,body{background:var(--ivory)}
       <a href="#work" data-go>Our work</a>
       <a href="#book" data-go>Contact</a>
     </nav>
+    <button class="nv-lang js-lang" type="button" lang="hi" aria-label="यह पेज हिन्दी में पढ़ें" data-own>हिन्दी</button>
     <a class="nv-call" href="tel:+919762669501" aria-label="Call 97626 69501"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
     <button class="bt bt-solid" type="button" data-book>Book a free site visit</button>
   </div>
@@ -859,7 +985,7 @@ html,body{background:var(--ivory)}
   <div class="sy-in">
     <div class="sy-lead">
       <p class="eb">Our system</p>
-      <h2 class="sy-st" id="syLine">Here’s what happens when your roof goes ST&nbsp;Green.</h2>
+      <h2 class="sy-st" id="syLine" data-own>Here’s what happens when your roof goes ST&nbsp;Green.</h2>
     </div>
     <ol class="sy-list" id="syList">
       <li><a href="#ch-panels" data-ch="0"><span class="n">01</span><span class="t">Panels</span><span class="s">TOPCon/HJT, from top brands like Adani/Waaree</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -875,13 +1001,14 @@ html,body{background:var(--ivory)}
      data-bleed: how wide the picture may stand on a phone, against the screen. data-top: room kept above it for its label, as a share of its height. -->
 <section class="stry st5" id="story" aria-label="What goes on your roof, part by part">
   <div class="stry-pin">
-    <ol class="stry-rail" id="stRail">
+    <ol class="stry-rail has-play" id="stRail">
       <li><a href="#ch-panels" data-ch="0" aria-label="Go to Panels"><i><b></b></i><span>Panels</span></a></li>
       <li><a href="#ch-structure" data-ch="1" aria-label="Go to Structure"><i><b></b></i><span>Structure</span></a></li>
       <li><a href="#ch-anchoring" data-ch="2" aria-label="Go to Anchoring"><i><b></b></i><span>Anchoring</span></a></li>
       <li><a href="#ch-wire" data-ch="3" aria-label="Go to Wire"><i><b></b></i><span>Wire</span></a></li>
       <li><a href="#ch-inverter" data-ch="4" aria-label="Go to Inverter"><i><b></b></i><span>Inverter</span></a></li>
     </ol>
+    <button class="stry-play" id="stPlay" type="button" aria-pressed="false"><i><svg class="p1" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.200 1.700v8.600L10.200 6z" fill="currentColor"/></svg><svg class="p2" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 2h2.400v8H2.500zM7.100 2h2.400v8H7.100z" fill="currentColor"/></svg></i><span data-own>Play</span></button>
 
     <article class="ch" id="ch-panels">
       <div class="ch-copy">
@@ -893,6 +1020,7 @@ html,body{background:var(--ivory)}
         <figure class="shot">
           <div class="shot-box" data-fig="panels" data-ar="1" data-top=".09" style="--ar:1">
             <img class="base" src="img/kw3b-full-640.webp" srcset="img/kw3b-full-640.webp 640w, img/kw3b-full-1000.webp 1000w, img/kw3b-full-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1600" height="1600" alt="A 3 kW rooftop plant of five solar panels" loading="lazy" decoding="async">
+            <div class="glint" data-live="panels" aria-hidden="true"><i></i></div>
           </div>
         </figure>
       </div>
@@ -902,7 +1030,7 @@ html,body{background:var(--ivory)}
       <div class="ch-copy">
         <p class="eb"><b>02</b>Structure</p>
         <h2 class="ch-h">Steel that heals&nbsp;itself.</h2>
-        <p class="ch-p">JSW Magsure ZAM closes its own scratches and withstands rust up to 5 times better than <span class="nb">Pre-GI</span>.</p>
+        <p class="ch-p" data-t="zam-p">JSW Magsure ZAM closes its own scratches and withstands rust up to 5 times better than <span class="nb">Pre-GI</span>.</p>
       </div>
       <div class="ch-stage">
         <figure class="shot">
@@ -934,7 +1062,9 @@ html,body{background:var(--ivory)}
       <div class="ch-stage">
         <figure class="shot" data-zoom=".345 .78 1.7">
           <div class="shot-box fx-foot" data-fig="anchor" data-ar="1.1795" data-bleed="1.36" data-top=".05" style="--ar:1840/1560">
+            <canvas class="strip" data-strip="anchor" aria-hidden="true"></canvas>
             <img class="base" src="img/anchor-front-900.webp" srcset="img/anchor-front-900.webp 900w, img/anchor-front-1400.webp 1400w, img/anchor-front-1840.webp 1840w" sizes="(max-width:900px) 124vw, 48vw" width="1840" height="1560" alt="The foot of a pillar on its four bolts, with the roof slab cut open: Fischer chemical fills each drilled hole to the top and spills over round the bolt" loading="lazy" decoding="async">
+            <p class="say beat" aria-hidden="true"><b>Drill.</b><b>Fill.</b><b>Bolt.</b><b>Done.</b></p>
             <p class="say"><span>Chemical anchoring is</span><b>2× stronger</b><span>than mechanical</span></p>
           </div>
         </figure>
@@ -951,6 +1081,7 @@ html,body{background:var(--ivory)}
         <figure class="shot" data-zoom=".9 .16 1.5">
           <div class="shot-box fx-all" data-fig="wire" data-ar="1.3333" data-bleed="1.22" style="--ar:4/3">
             <img class="base" src="img/cable-800.webp" srcset="img/cable-800.webp 800w, img/cable-1200.webp 1200w, img/cable-1600.webp 1600w" sizes="(max-width:900px) 120vw, 50vw" width="1600" height="1200" alt="Two copper wires, one marked Havells and one marked Polycab, both 4 sq mm" loading="lazy" decoding="async">
+            <canvas class="flow" data-live="wire" aria-hidden="true"></canvas>
           </div>
         </figure>
       </div>
@@ -966,6 +1097,7 @@ html,body{background:var(--ivory)}
         <figure class="shot">
           <div class="shot-box" data-ar="1" data-bleed=".86" style="--ar:1">
             <img class="base" src="img/sungrow-720.webp" srcset="img/sungrow-720.webp 720w, img/sungrow-1080.webp 1080w, img/sungrow-1440.webp 1440w" sizes="(max-width:900px) 84vw, 42vw" width="1440" height="1440" alt="A solar inverter with the Sungrow name on its front" loading="lazy" decoding="async">
+            <div class="inv" data-live="inverter" data-own aria-hidden="true"><i></i><p><b>2.94</b>kW</p></div>
           </div>
         </figure>
       </div>
@@ -980,6 +1112,24 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img'), function (
   im.removeAttribute('srcset'); im.removeAttribute('src');
 });
 </script>
+
+<!-- The steel test: a line drawn on one plate is cut into both, then years of rain pass over them. With nobody touching it, it shows itself, over and over. -->
+<section class="tr" id="try" aria-label="Scratch test">
+  <div class="tr-in">
+    <div class="tr-head">
+      <p class="eb">Try it</p>
+      <h2 class="h2n">Go on. Scratch&nbsp;it.</h2>
+      <p class="tr-sub">Draw a line on the steel. Both plates get the same&nbsp;rain.</p>
+    </div>
+    <figure class="tr-fig">
+      <div class="tr-plates" id="tryPlates" role="img" aria-label="Two steel plates with the same scratch after the same rain. The Pre-GI plate rusts. The JSW Magsure ZAM plate closes its scratch.">
+        <canvas id="tryCv"></canvas><canvas id="tryRain"></canvas><b class="tr-tip" id="tryTip"></b>
+      </div>
+      <div class="tr-names" id="tryNames"><p><span>Pre-GI</span><b>Rusts.</b></p><p class="our"><span>JSW Magsure ZAM</span><b>Heals.</b></p></div>
+      <figcaption class="cap">Illustration. Years pass in seconds.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section class="ev" id="care" aria-label="With every plant">
   <div class="ev-in">
@@ -997,7 +1147,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img'), function (
   </div>
 </section>
 
-<!-- 3D design: one scene that the scroll plays. The sun crosses the finished design from 9 to 3, then its PDF pages come in. -->
+<!-- 3D design: the scroll builds the plant up on its roof while the roof turns, then it can be turned by hand; the sun crosses it from 9 to 3 (the clock can be dragged), then its PDF pages come in. -->
 <section class="ap" id="design" aria-label="3D design">
   <div class="ap-in">
     <div class="ap-lead">
@@ -1007,31 +1157,36 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img'), function (
   </div>
   <div class="stry" id="plan">
     <div class="stry-pin">
-      <article class="ch" id="ds-day">
+      <article class="ch" id="ds-build">
+        <div class="ch-copy">
+          <h3 class="ch-h">Built on screen. Then on your&nbsp;roof.</h3>
+        </div>
+        <div class="ch-stage">
+          <figure class="shot has-clock">
+            <div class="shot-box is-turn" data-ar="1.3333" data-bleed="1.03" style="--ar:4/3">
+              <div class="lay fx-roof">
+                <canvas class="strip" data-strip="build" aria-hidden="true"></canvas>
+                <img class="base" src="img/roof/home-800.webp" srcset="img/roof/home-800.webp 800w, img/roof/home-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="A house with a rooftop solar plant, drawn in 3D" loading="lazy" decoding="async">
+              </div>
+              <p class="hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.800 9 4-4 4-9 4M12 16l3-2.600M12 16l3 2.600"/></svg>Drag to turn</p>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="ch" id="ds-day" data-steady>
         <div class="ch-copy">
           <h3 class="ch-h">Follow the sun across your&nbsp;roof.</h3>
         </div>
         <div class="ch-stage">
           <figure class="shot has-clock">
-            <div class="shot-box" data-ar="1.3333" style="--ar:4/3">
+            <div class="shot-box" data-ar="1.3333" data-bleed="1.03" style="--ar:4/3">
               <div class="lay fx-roof">
-                <img class="fr" src="img/sun-0900.webp" width="1000" height="750" alt="The roof with its panels on 21 December, shadows moving from morning to afternoon" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-0930.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1000.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1030.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1100.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1130.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr rest" src="img/sun-1200.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1230.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1300.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1330.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1400.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1430.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="fr" src="img/sun-1500.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
-                <img class="over" src="img/roof-1200-800.webp" srcset="img/roof-1200-800.webp 800w, img/roof-1200-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="" loading="lazy" decoding="async">
+                <canvas class="strip" data-strip="day" aria-hidden="true"></canvas>
+                <img class="base" src="img/roof/home-800.webp" srcset="img/roof/home-800.webp 800w, img/roof/home-1400.webp 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="1050" alt="The same roof on 21 December; its shadows move from morning to afternoon" loading="lazy" decoding="async">
               </div>
             </div>
-            <div class="clock" aria-hidden="true"><span>9 AM</span><output>12:00 PM<small>21 December</small></output><i><b></b></i><span>3 PM</span></div>
+            <div class="clock"><span aria-hidden="true">9 AM</span><output aria-hidden="true">12:00 PM<small>21 December</small></output><i role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="12" aria-valuenow="6" aria-valuetext="12:00 PM"><b></b></i><span aria-hidden="true">3 PM</span></div>
           </figure>
         </div>
       </article>
@@ -1048,9 +1203,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img'), function (
                   <div class="pg-top"><svg class="lg" viewBox="0 0 323.1 204" aria-hidden="true"><use href="#s7"/></svg><span>Sun and shade</span></div>
                   <h3>21 December</h3>
                   <div class="pg-row">
-                    <figure><div class="pg-pic"><img src="img/sun-0900.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>9 AM<small>No panel in shade</small></figcaption></figure>
-                    <figure><div class="pg-pic"><img src="img/sun-1200.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>12 noon<small>No panel in shade</small></figcaption></figure>
-                    <figure><div class="pg-pic"><img src="img/sun-1500.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><figcaption>3 PM<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d00.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>9 AM<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d06.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>12 noon<small>No panel in shade</small></figcaption></figure>
+                    <figure><div class="pg-pic"><img src="img/roof/d12.webp" width="1120" height="840" alt="" loading="lazy" decoding="async"></div><figcaption>3 PM<small>No panel in shade</small></figcaption></figure>
                   </div>
                   <span class="pg-no">Sun and shade</span>
                 </div>
@@ -1062,7 +1217,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#story img'), function (
                 </div>
                 <div class="pg pgF" data-rise>
                   <div class="pg-top"><svg class="lg" viewBox="0 0 323.1 204" aria-hidden="true"><use href="#s7"/></svg><span>Solar design</span></div>
-                  <div class="pg-pic"><img src="img/roof-1200-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"></div>
+                  <div class="pg-pic"><img src="img/roof/home-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"></div>
                   <div class="pg-tiles">
                     <div><small>System size</small><b>6.25 kW</b></div>
                     <div><small>Panels</small><b>10 × 625 W</b></div>
@@ -1120,7 +1275,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#design img'), function 
       <div class="cx-out">
         <p class="cx-lab">Your plant</p>
         <div class="cx-top">
-          <p class="cx-size"><b id="cxSize"></b>kW</p>
+          <p class="cx-size"><b id="cxSize" data-own></b>kW</p>
           <div class="cx-grid" id="cxGrid" aria-hidden="true"></div>
         </div>
         <dl class="cx-nums">
@@ -1129,7 +1284,10 @@ Array.prototype.forEach.call(document.querySelectorAll('#design img'), function 
           <div><dt>In 25 years</dt><dd id="cxLife"></dd></div>
           <div class="wide" id="cxSubRow"><dt>Subsidy</dt><dd id="cxSub"></dd></div>
         </dl>
-        <button class="bt bt-gold bt-lg" type="button" id="calcBook">Book a free site visit</button>
+        <div class="cx-do">
+          <button class="bt bt-gold bt-lg" type="button" id="calcBook">Book a free site visit</button>
+          <a class="cx-send" id="calcSend" href="https://wa.me/" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Send to family</span></a>
+        </div>
       </div>
     </div>
   </div>
@@ -1206,7 +1364,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       <h2 class="h2n">Let us look at your&nbsp;roof.</h2>
       <p class="bk-sub">A free visit, on the day you choose.</p>
     </div>
-    <div class="bk-form"><div class="fm-card" id="bookInline"></div></div>
+    <div class="bk-form"><div class="fm-card" id="bookInline" data-own></div></div>
     <ol class="bk-steps" aria-label="How a visit works">
       <li><span class="n">01</span><div><h3>Pick a day.</h3><p>It takes about a minute.</p></div></li>
       <li><span class="n">02</span><div><h3>We confirm on WhatsApp.</h3><p>Monday to Saturday, 10 AM to 7 PM.</p></div></li>
@@ -1218,7 +1376,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
         <a class="bk-line" href="tel:+919762669501"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>97626 69501</span></a>
         <a class="bk-line" href="https://wa.me/919762669501?text=Hello%2C%20I%20want%20solar%20on%20my%20roof." target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="" width="22" height="22" loading="lazy" decoding="async"><span>WhatsApp</span></a>
       </div>
-      <p class="bk-hours" id="openNow"><i></i><span>Monday to Saturday, 10 AM to 7 PM</span></p>
+      <p class="bk-hours" id="openNow"><i></i><span data-own>Monday to Saturday, 10 AM to 7 PM</span></p>
     </div>
   </div>
 </section>
@@ -1248,16 +1406,19 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
         <p>Agra outskirts</p>
         <p>Mathura</p>
       </div>
-      <nav aria-label="On this page">
-        <h3>On this page</h3>
+      <nav aria-label="This website">
+        <h3>This website</h3>
         <a href="#system" data-go>Our system</a>
         <a href="#design" data-go>3D design</a>
         <a href="#calc" data-go>Savings</a>
         <a href="#work" data-go>Our work</a>
         <a href="#book" data-go>Contact</a>
+        <a href="terms.html">Terms and warranty</a>
+        <a href="privacy.html">Privacy</a>
+        <button class="ft-lang js-lang" type="button" lang="hi" aria-label="यह पेज हिन्दी में पढ़ें" data-own>हिन्दी</button>
       </nav>
     </div>
-    <p class="ft-fine">Subsidy: ₹78,000 from the centre and ₹30,000 from UP on home plants of 3&nbsp;kW and above, as per eligibility. 2× stronger: pull-out load of a 12&nbsp;mm Fischer chemical anchor against a 12&nbsp;mm Fischer wedge anchor in the same concrete, from Fischer’s load tables. Rust: up to 5 times better than <span class="nb">Pre-GI</span>, as stated by JSW for Magsure. No.&nbsp;1 inverter: solar inverter shipments in 2025, S&amp;P Global. 3D designs are made after the order. Pictures of the plant are 3D renders. © 2026 ST Green Energy</p>
+    <p class="ft-fine" data-t="fine">Subsidy: ₹78,000 from the centre and ₹30,000 from UP on home plants of 3&nbsp;kW and above, as per eligibility. 2× stronger: pull-out load of a 12&nbsp;mm Fischer chemical anchor against a 12&nbsp;mm Fischer wedge anchor in the same concrete, from Fischer’s load tables. Rust: up to 5 times better than <span class="nb">Pre-GI</span>, as stated by JSW for Magsure. No.&nbsp;1 inverter: solar inverter shipments in 2025, S&amp;P Global. 3D designs are made after the order. Pictures of the plant are 3D renders. © 2026 ST Green Energy</p>
   </div>
 </footer>
 
@@ -1274,7 +1435,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       <h2 id="popT">Book a free site visit</h2>
       <button class="pop-x" type="button" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div id="bookModal"></div>
+    <div id="bookModal" data-own></div>
   </div>
 </div>
 
@@ -1315,6 +1476,42 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     return false;
   }
 
+
+  /* ---------------- two languages ----------------
+     The page is written in English. HI holds the Hindi of every line on it (src/data/hi.json). tr() gives a line of the script in the
+     language on show; setLang() turns every text of the page over in place, so the visitor stays where he is. */
+  var HI = {"Rooftop solar in Agra and Mathura | ST Green Energy":"आगरा और मथुरा में रूफ़टॉप सोलर | ST Green Energy","Main":"मुख्य","Introduction":"परिचय","ST Green Solar Energy, back to top":"ST Green Solar Energy, पेज के ऊपर जाएँ","ST Green Solar Energy":"ST Green Solar Energy","Our system":"हमारा सिस्टम","3D design":"3D डिज़ाइन","Savings":"बचत","Our work":"हमारा काम","Contact":"संपर्क","Book a free site visit":"फ्री साइट विज़िट बुक करें","Call 97626 69501":"97626 69501 पर कॉल करें","Call ST Green Energy on 97626 69501":"ST Green Energy को 97626 69501 पर कॉल करें","Call":"कॉल","Rooftop solar in Agra and Mathura":"आगरा और मथुरा में रूफ़टॉप सोलर","Solar worth showing off.":"ऐसा सोलर, कि पड़ोसी भी पूछें।","India’s biggest panel brands, the world’s No. 1 inverter and JSW Magsure steel that heals itself. Fitted and looked after by our own Agra team.":"देश के सबसे बड़े ब्रांड के पैनल, दुनिया का नं. 1 इन्वर्टर और खुद को ठीक करने वाला JSW Magsure स्टील। लगाती भी हमारी आगरा टीम है, सँभालती भी वही है।","See what goes on your roof":"देखिए, छत पर क्या लगता है","comes back as subsidy, on home plants of 3 kW and above":"सब्सिडी में वापस, 3 kW और उससे बड़े घरेलू प्लांट पर","100+ homes":"100+ घर","in Agra run on our plants":"आगरा में हमारे प्लांट पर चलते हैं","5 years":"5 साल","of service by our own team":"की सर्विस, हमारी अपनी टीम से","A rooftop solar plant on its steel structure, anchored to the roof":"स्टील स्ट्रक्चर पर लगा रूफ़टॉप सोलर प्लांट","The five parts of the system":"सिस्टम के पाँच हिस्से","Here’s what happens when your roof goes ST Green.":"देखिए, जब आपकी छत ST Green होती है तो क्या होता है।","Panels":"पैनल","Structure":"स्ट्रक्चर","Anchoring":"एंकरिंग","Wire":"वायर","Inverter":"इन्वर्टर","TOPCon/HJT, from top brands like Adani/Waaree":"TOPCon/HJT, Adani/Waaree जैसे टॉप ब्रांड से","JSW Magsure ZAM, steel that heals itself":"JSW Magsure ZAM, खुद को ठीक करने वाला स्टील","Leak-proof, with Fischer chemical":"लीक-प्रूफ़, Fischer केमिकल के साथ","Havells/Polycab copper, 4 sq mm minimum":"Havells/Polycab कॉपर, कम से कम 4 sq mm","Sungrow, the world’s No. 1":"Sungrow, दुनिया का नं. 1","What goes on your roof, part by part":"आपकी छत पर क्या लगता है, एक एक करके","Go to Panels":"पैनल पर जाएँ","Go to Structure":"स्ट्रक्चर पर जाएँ","Go to Anchoring":"एंकरिंग पर जाएँ","Go to Wire":"वायर पर जाएँ","Go to Inverter":"इन्वर्टर पर जाएँ","Play":"चलाएँ","Pause":"रोकें","TOPCon on top.":"सबसे ऊपर, TOPCon।","Latest-gen TOPCon/HJT from top brands like Adani/Waaree.":"लेटेस्ट TOPCon/HJT पैनल, Adani/Waaree जैसे टॉप ब्रांड से।","30-year output warranty":"30 साल की आउटपुट वॉरंटी","A 3 kW rooftop plant of five solar panels":"पाँच पैनल का 3 kW रूफ़टॉप प्लांट","Steel that heals itself.":"स्टील, जो खुद को ठीक करे।","zam-p":"JSW Magsure ZAM अपनी खरोंच खुद भर लेता है और <span class=\"nb\">Pre-GI</span> के मुकाबले जंग को 5 गुना तक ज़्यादा झेलता&nbsp;है।","25-year design warranty":"25 साल की डिज़ाइन वॉरंटी","The steel structure of the same 3 kW plant, without its panels":"उसी 3 kW प्लांट का स्टील स्ट्रक्चर, बिना पैनल के","Two steel pillars after the same rain and the same scratch: the Pre-GI one has rusted, the JSW Magsure ZAM one has healed":"एक जैसी बारिश और एक जैसी खरोंच के बाद दो पिलर: Pre-GI में जंग लगी, JSW Magsure ZAM की खरोंच भर गई","Same rain. One rusts.":"बारिश वही। एक में जंग।","Same scratch. One heals.":"खरोंच वही। एक भर गई।","Illustration. Years pass in seconds.":"सांकेतिक चित्रण। कई साल, कुछ सेकंड में।","Every hole we drill, we fill.":"जो छेद हम करते हैं, उसे भरते भी हैं।","With Fischer chemical, right to the top, so rain has no way in. Leak-proof, guaranteed for 1 year.":"Fischer केमिकल से, ऊपर तक, ताकि बारिश का पानी अंदर जा ही न सके। लीक-प्रूफ़, 1 साल की गारंटी।","Fischer chemical":"Fischer केमिकल","Leak-proof seal":"लीक-प्रूफ़ सील","Chemical anchoring is":"केमिकल एंकरिंग","2× stronger":"2 गुना मज़बूत","than mechanical":"मैकेनिकल के मुकाबले","The foot of a pillar on its four bolts, with the roof slab cut open: Fischer chemical fills each drilled hole to the top and spills over round the bolt":"चार बोल्ट पर खड़ा पिलर और कटी हुई छत: हर छेद ऊपर तक Fischer केमिकल से भरा है","We don’t do thin wires.":"पतले तार हम नहीं लगाते।","Thin wires waste units. Ours are Havells/Polycab copper, 4 sq mm or thicker.":"पतले तार यूनिट खा जाते हैं। हमारे तार Havells/Polycab कॉपर के हैं, 4 sq mm या उससे मोटे।","4 sq mm minimum":"कम से कम 4 sq mm","Two copper wires, one marked Havells and one marked Polycab, both 4 sq mm":"कॉपर के दो तार, एक Havells और एक Polycab, दोनों 4 sq mm","Your plant runs on the world’s No. 1 inverter.":"आपका प्लांट, दुनिया के नं. 1 इन्वर्टर पर।","Sungrow, the brand behind India’s big solar parks. Havells on request.":"Sungrow, जिस पर देश के बड़े सोलर पार्क चलते हैं। आप चाहें तो Havells भी।","A solar inverter with the Sungrow name on its front":"Sungrow नाम वाला सोलर इन्वर्टर","Scratch test":"खरोंच का टेस्ट","Try it":"आज़माइए","Go on. Scratch it.":"लीजिए, खरोंच कर देखिए।","Draw a line on the steel. Both plates get the same rain.":"स्टील पर एक लकीर खींचिए। बारिश दोनों प्लेट पर बराबर होगी।","Rusts.":"जंग लगी।","Heals.":"भर गई।","Two steel plates with the same scratch after the same rain. The Pre-GI plate rusts. The JSW Magsure ZAM plate closes its scratch.":"एक जैसी खरोंच और एक जैसी बारिश वाली दो प्लेट। Pre-GI में जंग लगती है। JSW Magsure ZAM की खरोंच भर जाती है।","With every plant":"हर प्लांट के साथ","The next 5 years are on us.":"अगले 5 साल हमारी ज़िम्मेदारी।","5 years of service by our own team in Agra":"5 साल की सर्विस, आगरा की हमारी अपनी टीम से","Subsidy and net meter papers, filed by us":"सब्सिडी और नेट मीटर के कागज़ हम जमा करते हैं","Help with the papers for a bank loan":"बैंक लोन के कागज़ों में मदद","25-year design warranty on the structure":"स्ट्रक्चर पर 25 साल की डिज़ाइन वॉरंटी","Your rooftop system, designed in 3D.":"आपका सोलर सिस्टम, 3D में डिज़ाइन किया हुआ।","Built on screen. Then on your roof.":"पहले स्क्रीन पर। फिर आपकी छत पर।","Drag to turn":"घुमाकर देखिए","Follow the sun across your roof.":"देखिए, धूप आपकी छत पर कैसे चलती है।","Then it lands on your WhatsApp.":"फिर पूरा डिज़ाइन आपके WhatsApp पर।","A house with a rooftop solar plant, drawn in 3D":"3D में बना घर, जिसकी छत पर सोलर प्लांट है","The same roof on 21 December; its shadows move from morning to afternoon":"21 दिसंबर को वही छत; सुबह से दोपहर तक छाया चलती है","Time of day":"दिन का समय","21 December":"21 दिसंबर","Sun and shade":"धूप और छाया","No panel in shade":"कोई पैनल छाया में नहीं","12 noon":"दोपहर 12","Top view":"ऊपर से","Roof":"छत",", inside the parapet.":", मुंडेर के अंदर।","Solar design":"सोलर डिज़ाइन","System size":"सिस्टम","Facing":"दिशा","South":"दक्षिण","Shade, 9 to 3":"छाया, 9 से 3","None":"नहीं","Design summary":"डिज़ाइन, एक नज़र में","Plan of the sample roof with ten panels in its north-east part":"नमूना छत का नक्शा, दस पैनल के साथ","Three pages of a design document for the sample roof: the design summary in front, with the sun and shade page and the top view behind it":"नमूना छत के डिज़ाइन के तीन पन्ने","What did you pay last month?":"पिछले महीने बिल कितना आया?","Slide to your electricity bill.":"अपने बिजली के बिल तक खिसकाइए।","Where the plant goes":"प्लांट कहाँ लगेगा","Home":"घर","Business":"बिज़नेस","Type of business":"कैसा बिज़नेस","Shop, office or hotel":"दुकान, ऑफ़िस या होटल","School or college":"स्कूल या कॉलेज","Hospital or clinic":"हॉस्पिटल या क्लिनिक","Factory or workshop":"फ़ैक्ट्री या वर्कशॉप","Your monthly electricity bill in rupees":"महीने का बिजली का बिल, रुपये में","Common bill amounts":"आम बिल","Your plant":"आपका प्लांट","You keep every month":"हर महीने आपकी बचत","Every year":"हर साल","In 25 years":"25 साल में","Subsidy":"सब्सिडी","Send to family":"घर वालों को भेजें","lakh":"लाख","crore":"करोड़","Solar for our roof:":"हमारी छत पर सोलर:","Solar for our building:":"हमारी बिल्डिंग पर सोलर:","Our bill now":"अभी का बिल","a month":"महीना","Plant size":"प्लांट","We keep":"बचत","every month":"हर महीने","You have probably driven past our work.":"हमारे काम के सामने से आप शायद रोज़ गुज़रते हैं।","Spandan Hospital, Symbiosis School and RCS College run on it.":"स्पंदन हॉस्पिटल, सिम्बायोसिस स्कूल और RCS कॉलेज इसी पर चलते हैं।","homes in Agra":"आगरा के घर","business roofs in 2026":"बिज़नेस की छतें, 2026 में","our largest so far":"अब तक का सबसे बड़ा प्लांट","Schools, colleges and hospitals":"स्कूल, कॉलेज और हॉस्पिटल","Site photos: schools, colleges and hospitals":"साइट की तस्वीरें: स्कूल, कॉलेज और हॉस्पिटल","Previous photo":"पिछली तस्वीर","Next photo":"अगली तस्वीर","Site photos. Use the left and right arrow keys to move.":"साइट की तस्वीरें। दाएँ और बाएँ ऐरो से आगे बढ़ें।","Sample image":"नमूना तस्वीर","Questions":"सवाल","What people ask us on the roof.":"छत पर लोग हमसे यही पूछते हैं।","Will my roof leak?":"क्या छत टपकेगी?","Not from our anchors. The chemical seals every hole we drill, and we guarantee it leak-proof for 1 year.":"हमारी एंकरिंग से नहीं। हर छेद केमिकल से सील होता है, और लीक-प्रूफ़ की 1 साल की गारंटी है।","Will it hold in a storm?":"आँधी में टिकेगा?","Every pillar is bonded into the slab at four points. The design of the structure carries a 25-year warranty.":"हर पिलर छत में चार जगह से जुड़ा होता है। स्ट्रक्चर के डिज़ाइन पर 25 साल की वॉरंटी है।","How much is the subsidy?":"सब्सिडी कितनी मिलती है?","₹1,08,000 on a home plant of 3 kW or more: ₹78,000 from the centre and ₹30,000 from UP. It is paid into your bank account.":"3 kW या उससे बड़े घरेलू प्लांट पर ₹1,08,000: ₹78,000 केंद्र से और ₹30,000 यूपी से। पैसा सीधे आपके बैंक खाते में आता है।","Who does the paperwork?":"कागज़ी काम कौन करता है?","We do: the subsidy, the net meter, and a name or load change if you need one.":"हम। सब्सिडी, नेट मीटर, और ज़रूरत हो तो नाम या लोड बदलवाना भी।","Can I take a bank loan?":"क्या बैंक लोन मिल सकता है?","Yes. We help you with the bank’s papers.":"हाँ। बैंक के कागज़ों में हम मदद करते हैं।","What if it stops working?":"प्लांट बंद हो जाए तो?","Call us. Our own Agra team looks after your plant for five years.":"हमें कॉल कीजिए। पाँच साल तक आपके प्लांट की देखभाल हमारी अपनी आगरा टीम करती है।","Free site visit":"फ्री साइट विज़िट","Let us look at your roof.":"एक बार अपनी छत दिखाइए।","A free visit, on the day you choose.":"फ्री विज़िट, जिस दिन आप चाहें।","How a visit works":"विज़िट कैसे होती है","Pick a day.":"दिन चुनिए।","It takes about a minute.":"बस एक मिनट लगता है।","We confirm on WhatsApp.":"हम WhatsApp पर पक्का करते हैं।","Monday to Saturday, 10 AM to 7 PM.":"सोमवार से शनिवार, सुबह 10 से शाम 7।","We visit.":"हम आते हैं।","We check the space and the shade, then send your quotation on WhatsApp.":"जगह और छाया देखते हैं, फिर कोटेशन WhatsApp पर भेजते हैं।","Rather talk?":"बात करना चाहेंगे?","Open now, till 7 PM":"अभी खुला है, शाम 7 बजे तक","Opens 10 AM today":"आज सुबह 10 बजे खुलेगा","Opens Monday 10 AM":"सोमवार सुबह 10 बजे खुलेगा","Opens 10 AM tomorrow":"कल सुबह 10 बजे खुलेगा","Your monthly electricity bill?":"महीने का बिजली का बिल?","Under ₹1,500":"₹1,500 से कम","₹1,500 to 3,000":"₹1,500 से 3,000","₹3,000 to 6,000":"₹3,000 से 6,000","Above ₹6,000":"₹6,000 से ज़्यादा","Your PIN code?":"आपका पिन कोड?","e.g. 282005":"जैसे 282005","Agra and Mathura PIN codes":"आगरा और मथुरा के पिन कोड","Enter your 6-digit PIN code.":"6 अंकों का पिन कोड डालिए।","We serve Agra and Mathura only for now.":"अभी हम सिर्फ़ आगरा और मथुरा में काम करते हैं।","Agra":"आगरा","Mathura":"मथुरा","Whose house is it?":"घर किसका है?","Own house, own roof":"अपना घर, अपनी छत","Own house, shared roof":"अपना घर, साझी छत","Rented house":"किराए का घर","Flat or apartment":"फ़्लैट या अपार्टमेंट","What is the roof made of?":"छत किसकी बनी है?","RCC":"RCC (लेंटर)","Stone slabs on girders (gatter patthar)":"गाटर पत्थर","Stone slabs (gatter patthar)":"गाटर पत्थर","Tin or asbestos sheet":"टीन या एस्बेस्टस शेड","Not sure":"पता नहीं","Which day suits you?":"कौन सा दिन ठीक रहेगा?","What time?":"कितने बजे?","Morning":"सुबह","Afternoon":"दोपहर","Evening":"शाम","10 AM to 1 PM":"10 से 1 बजे","1 PM to 4 PM":"1 से 4 बजे","4 PM to 7 PM":"4 से 7 बजे","Sun":"रवि","Mon":"सोम","Tue":"मंगल","Wed":"बुध","Thu":"गुरु","Fri":"शुक्र","Sat":"शनि","Jan":"जन","Feb":"फ़र","Mar":"मार्च","Apr":"अप्रैल","May":"मई","Jun":"जून","Jul":"जुलाई","Aug":"अग","Sep":"सितं","Oct":"अक्टू","Nov":"नवं","Dec":"दिसं","Who should we ask for?":"हम किनसे मिलें?","Your name":"आपका नाम","Your WhatsApp number?":"आपका WhatsApp नंबर?","10-digit number":"10 अंकों का नंबर","Visit":"विज़िट","plant":"का प्लांट","Free visit. We never share your number.":"विज़िट फ्री है। आपका नंबर किसी को नहीं दिया जाता।","Next":"आगे","Back":"पीछे","Book my visit":"विज़िट बुक करें","Close":"बंद करें","Done":"हो गया","Choose one":"एक चुनिए","Enter your name":"नाम डालिए","Check the number":"नंबर देखिए","Enter 10 digits":"10 अंक डालिए","Thank you":"धन्यवाद","We will confirm your visit on WhatsApp.":"हम WhatsApp पर आपकी विज़िट पक्की करेंगे।","Press send in WhatsApp. We will confirm your visit there.":"WhatsApp में मैसेज भेज दीजिए। हम वहीं आपकी विज़िट पक्की करेंगे।","Open WhatsApp again":"WhatsApp फिर खोलें","Add to calendar":"कैलेंडर में जोड़ें","Save our number":"हमारा नंबर सेव करें","Hello, I want solar on my roof.":"नमस्ते, मुझे अपनी छत पर सोलर लगवाना है।","Name":"नाम","Monthly bill":"महीने का बिल","PIN code":"पिन कोड","House":"घर","Solar done right.":"सोलर, सही तरीके से।","Call us":"कॉल करें","Visit us":"हमसे मिलें","HIG/B-175, Shastripuram, Agra":"HIG/B-175, शास्त्रीपुरम, आगरा","Monday to Saturday, 10 AM to 7 PM":"सोमवार से शनिवार, सुबह 10 से शाम 7","We work in":"हम यहाँ काम करते हैं","Agra city":"आगरा शहर","Agra outskirts":"आगरा के आसपास","fine":"सब्सिडी: 3&nbsp;kW और उससे बड़े घरेलू प्लांट पर, पात्रता के अनुसार, ₹78,000 केंद्र से और ₹30,000 यूपी से। 2 गुना मज़बूत: एक ही कंक्रीट में 12&nbsp;mm Fischer केमिकल एंकर और 12&nbsp;mm Fischer वेज एंकर का खिंचाव भार, Fischer की लोड टेबल से। जंग: <span class=\"nb\">Pre-GI</span> से 5 गुना तक बेहतर, जैसा JSW ने Magsure के लिए बताया है। नं.&nbsp;1 इन्वर्टर: 2025 में सोलर इन्वर्टर शिपमेंट, S&amp;P Global। 3D डिज़ाइन ऑर्डर के बाद बनता है। प्लांट की तस्वीरें 3D रेंडर हैं। © 2026 ST Green Energy","Spandan Hospital":"स्पंदन हॉस्पिटल","1 of 6: Spandan Hospital":"6 में से 1: स्पंदन हॉस्पिटल","Sample image for Spandan Hospital; the site photo will replace it":"स्पंदन हॉस्पिटल के लिए नमूना तस्वीर; साइट की असली तस्वीर यहाँ आएगी","Symbiosis School":"सिम्बायोसिस स्कूल","2 of 6: Symbiosis School":"6 में से 2: सिम्बायोसिस स्कूल","Sample image for Symbiosis School; the site photo will replace it":"सिम्बायोसिस स्कूल के लिए नमूना तस्वीर; साइट की असली तस्वीर यहाँ आएगी","RCS College":"RCS कॉलेज","3 of 6: RCS College":"6 में से 3: RCS कॉलेज","Sample image for RCS College; the site photo will replace it":"RCS कॉलेज के लिए नमूना तस्वीर; साइट की असली तस्वीर यहाँ आएगी","KM Public School":"KM पब्लिक स्कूल","4 of 6: KM Public School":"6 में से 4: KM पब्लिक स्कूल","Sample image for KM Public School; the site photo will replace it":"KM पब्लिक स्कूल के लिए नमूना तस्वीर; साइट की असली तस्वीर यहाँ आएगी","SB Public School":"SB पब्लिक स्कूल","5 of 6: SB Public School":"6 में से 5: SB पब्लिक स्कूल","Sample image for SB Public School; the site photo will replace it":"SB पब्लिक स्कूल के लिए नमूना तस्वीर; साइट की असली तस्वीर यहाँ आएगी","Royal Public School":"रॉयल पब्लिक स्कूल","6 of 6: Royal Public School":"6 में से 6: रॉयल पब्लिक स्कूल","Sample image for Royal Public School; the site photo will replace it":"रॉयल पब्लिक स्कूल के लिए नमूना तस्वीर; साइट की असली तस्वीर यहाँ आएगी","Drill.":"छेद।","Fill.":"केमिकल।","Bolt.":"बोल्ट।","Done.":"तैयार।","This website":"यह वेबसाइट","Terms and warranty":"शर्तें और वॉरंटी","Privacy":"प्राइवेसी","Skip to the page":"सीधे पेज पर जाएँ"}, LANG = 'en', relang = [], turned = null;      // relang: what draws itself again in the other language
+  function tr(s) { return LANG === 'hi' && HI[s] || s; }
+  function flat(s) { return s.replace(/[\s\u00a0]+/g, ' ').trim(); }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('stg.' + k)); localStorage.setItem('stg.' + k, JSON.stringify(v)); } catch (e) {} return null; }
+  function gather() {                           // every text and every spoken label on the page, with its English kept beside it
+    var o = [], own = '[data-own], script, style, noscript, .ld';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (n) { o.push({ n: n, html: n.innerHTML, k: n.getAttribute('data-t') }); });
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) { var k = flat(n.nodeValue); if (HI[k] && !n.parentNode.closest(own + ', [data-t]')) o.push({ n: n, v: n.nodeValue, k: k }); }
+    ['aria-label', 'alt', 'placeholder'].forEach(function (a) {
+      Array.prototype.forEach.call(document.querySelectorAll('[' + a + ']'), function (n) { var k = flat(n.getAttribute(a)); if (HI[k] && !n.closest(own)) o.push({ n: n, a: a, v: n.getAttribute(a), k: k }); });
+    });
+    return o;
+  }
+  function turn(hi) {
+    if (!turned) { if (!hi) return; turned = gather(); }
+    turned.forEach(function (x) {
+      if (x.html != null) x.n.innerHTML = hi ? HI[x.k] : x.html;
+      else if (x.a) x.n.setAttribute(x.a, hi ? HI[x.k] : x.v);
+      else x.n.nodeValue = hi ? x.v.match(/^\s*/)[0] + HI[x.k] + x.v.match(/\s*$/)[0] : x.v;
+    });
+  }
+  function setLang(l, first) {                  // first: at the start, before anything has been measured
+    if (l === LANG) return; LANG = l; var root = document.documentElement, hi = l === 'hi';
+    var at = first ? null : document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.4), top = 0; at = at && at.closest('section, footer'); if (at) top = at.getBoundingClientRect().top;
+    turn(hi); root.lang = hi ? 'hi-IN' : 'en-IN'; document.title = tr(TITLE);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-lang'), function (b) { b.textContent = hi ? 'English' : 'हिन्दी'; b.lang = hi ? 'en' : 'hi'; b.setAttribute('aria-label', hi ? 'Read this page in English' : 'यह पेज हिन्दी में पढ़ें'); });
+    relang.forEach(function (f) { f(); });
+    if (at) jump(window.scrollY + at.getBoundingClientRect().top - top);      // what he was looking at stays where it is
+    if (!first) store('lang', l);
+  }
+  var TITLE = document.title;
   /* ---------------- labels on the pictures ---------------- */
   // Every point is a share of its picture's width and height, taken from the 3D scene by the camera that made the picture.
   var FIG = {"panels":[{"lines":[[0.8,0.3,0.865,0.0]],"at":[0.985,-0.075],"s":"bl","t":"600 W+","u":"30-year output warranty"}],"structure":[{"lines":[[0.768,0.261,0.865,0.0]],"at":[0.985,-0.075],"s":"bl","t":"JSW Magsure ZAM","u":"25-year design warranty"}],"anchor":[{"lines":[[0.367,0.785,0.43,0.9],[0.633,0.785,0.57,0.9]],"at":[0.5,0.955],"s":"","t":"Fischer chemical","u":"Leak-proof seal"}],"wire":[{"lines":[[0.2725,0.8543,0.47,0.905]],"at":[0.46,0.905],"s":"r","t":"4 sq mm minimum"}]};
@@ -1337,103 +1534,236 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   var figN = {};
   Array.prototype.forEach.call(document.querySelectorAll('[data-fig]'), function (b) { figN[b.getAttribute('data-fig')] = drawFig(b); });
   function vars(n, to) { var o = {}; for (var i = 0; i < n; i++) o['--a' + i] = to; return o; }
+
+  /* ---------------- reels: rows of still pictures that the scroll, a finger or a clock plays ----------------
+     A few pictures over the whole length are fetched first, then the ones between them, so a reel can be shown long before all of it is
+     there. Only the pictures near the one on show are kept unpacked. */
+  var VIA_IMG = !(window.fetch && window.createImageBitmap);
+  var SLOW = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+  function lerp(a, b, f) { return a + (b - a) * f; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function soft(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+  function pad(i, n) { return ('000' + i).slice(-n); }
+
+  // url(i): where picture i is.  o.order: which come first.  o.near: how many stay unpacked on each side.  o.keep: every so many stay for good.
+  // o.round: the last picture is followed by the first.  o.got(i): picture i can be drawn now.  o.fail: nothing could be fetched
+  function Reel(url, n, o) {
+    var file = new Array(n), pic = new Array(n), busy = {}, asked = {}, lost = 0, pos = 0, way = 1, started = false, near = o.near || 10, keep = o.keep || 16;
+    function far(i) { var d = Math.abs(i - pos); return o.round ? Math.min(d, n - d) : d; }
+    function order() {
+      if (o.order) return o.order(SLOW);
+      var out = [], had = {}, s = 16;
+      function add(k) { for (var i = 0; i < n; i += k) if (!had[i]) { had[i] = 1; out.push(i); } }
+      add(n); if (!o.round && !had[n - 1]) { had[n - 1] = 1; out.push(n - 1); }
+      while (s > (SLOW ? 2 : 0) && s >= 1) { add(s); s = s / 2; }
+      return out;
+    }
+    function one(i, done) {
+      if (asked[i]) return done && done(); asked[i] = 1;
+      if (VIA_IMG) return byImg(i, done);
+      fetch(url(i)).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { file[i] = b; if (far(i) < near || i % keep === 0) unpack(i); if (done) done(); }, function () { VIA_IMG = true; byImg(i, done); });
+    }
+    function byImg(i, done) {                     // where fetch is not allowed: ordinary images
+      var im = new Image(); im.decoding = 'async';
+      im.onload = function () { pic[i] = im; if (o.got) o.got(i); if (done) done(); }; im.src = url(i);
+      im.onerror = function () { if (++lost > Math.min(20, n / 2) && !pic.some(Boolean) && o.fail) o.fail(); if (done) done(); };
+    }
+    function unpack(i) {
+      if (pic[i] || busy[i] || !file[i]) return; busy[i] = 1;
+      createImageBitmap(file[i]).then(function (b) { busy[i] = 0; pic[i] = b; if (o.got) o.got(i); }, function () { busy[i] = 0; });
+    }
+    function load() {
+      if (started) return; started = true; var todo = order(), live = 0;
+      (function more() { while (live < 8 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); } })();
+    }
+    function at(p) {                              // the place on show: unpack what comes next, let go of what is far away
+      if (p !== pos) way = p > pos ? 1 : -1; pos = p;
+      var c = Math.round(p), a = way > 0 ? Math.round(near * 0.45) : near, b = way > 0 ? near : Math.round(near * 0.45), i;
+      for (i = 0; i <= near; i++) {
+        if (i <= b) { if (o.round) unpack((c + i) % n); else if (c + i < n) unpack(c + i); }
+        if (i <= a) { if (o.round) unpack(((c - i) % n + n) % n); else if (c - i >= 0) unpack(c - i); }
+      }
+      if (!VIA_IMG) for (i = 0; i < n; i++) if (pic[i] && file[i] && i % keep && far(i) > near + 3) { if (pic[i].close) pic[i].close(); pic[i] = null; }
+    }
+    function pair(p) {                            // the two pictures around p that are there, and how much of the second shows
+      var i = Math.min(Math.floor(p), n - 1), a = i, b = o.round ? (i + 1) % n : Math.min(i + 1, n - 1), s = 0;
+      if (o.round) {
+        while (!pic[a] && s++ < n) a = (a - 1 + n) % n; s = 0; while (!pic[b] && s++ < n) b = (b + 1) % n;
+        if (!pic[a]) return null;
+        return [a, b, p - i, a === i && b === (i + 1) % n];
+      }
+      while (a >= 0 && !pic[a]) a--; while (b < n && !pic[b]) b++;
+      if (a < 0 && b >= n) return null;
+      if (a < 0) a = b; if (b >= n) b = a;
+      return [a, b, b === a ? 0 : (p - a) / (b - a), b - a <= 1];
+    }
+    return { n: n, pic: pic, one: one, load: load, at: at, pair: pair, started: function () { return started; } };
+  }
+
+
+  /* ---------------- rain, drawn by the page itself: four sheets of streaks that fall at their own speeds, and drops that burst where they land. The film and the steel test use it ---------------- */
+  function Rain() {
+    // how many streaks on a picture of 960 x 1200, their shortest and longest, how thick, how clear, and how fast they fall (pixels a second)
+    var SHEETS = [[900, 18, 46, 1.1, 0.15, 1500], [420, 46, 100, 1.3, 0.19, 2300], [120, 90, 170, 2.2, 0.14, 3300], [20, 170, 320, 5, 0.07, 4300]], LEAN = -0.115;
+    var tiles = [], made = 0, bursts = [], flash = { at: 3 + Math.random() * 3, k: 0 };
+    function make(k) {                            // k: canvas pixels for one pixel of that picture
+      made = k; tiles = SHEETS.map(function (s) {
+        var c = document.createElement('canvas'), w = c.width = Math.round(500 * k), h = c.height = Math.round(740 * k), g = c.getContext('2d'), n = Math.round(s[0] * 500 * 740 / (960 * 1200)), i, dx, dy;
+        g.lineCap = 'round'; g.strokeStyle = '#F6F5F1';
+        for (i = 0; i < n; i++) {
+          var x = Math.random() * w, y = Math.random() * h, l = (s[1] + Math.random() * (s[2] - s[1])) * k, a = s[4] * (0.45 + 0.55 * Math.random());
+          for (dx = 0; dx <= w; dx += w) for (dy = -h; dy <= 0; dy += h) {      // what runs over one side comes in on the other
+            for (var p = s[3] > 2 ? 3 : 1; p > 0; p--) { g.globalAlpha = a / (s[3] > 2 ? 2.2 : 1); g.lineWidth = Math.max(0.8, s[3] * k * p / (s[3] > 2 ? 2.2 : 1)); g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx + LEAN * l, y + dy + l); g.stroke(); }
+          }
+        }
+        return { c: c, w: w, h: h, v: s[5] * k };
+      });
+    }
+    function fall(g, W, H, t, level, k) {
+      if (Math.abs(made - k) > 0.01) make(k);
+      g.globalAlpha = Math.min(1, level);
+      tiles.forEach(function (s) {
+        var d = t * s.v, oy = d % s.h, ox = ((LEAN * d) % s.w + s.w) % s.w;
+        for (var y = oy - s.h; y < H; y += s.h) for (var x = ox - s.w; x < W; x += s.w) g.drawImage(s.c, Math.round(x), Math.round(y));
+      });
+      g.globalAlpha = 1;
+    }
+    // land(u): a random place to land and how large it looks there: [x, y, size]
+    function splash(g, t, level, n, land) {
+      g.fillStyle = '#F7F6F2'; g.strokeStyle = '#EDECE6';
+      for (var i = 0; i < n; i++) {
+        var b = bursts[i]; if (!b || t > b.t + b.d || t < b.t - 1) { b = bursts[i] = { t: t + Math.random() * 0.22, d: 0.16 + Math.random() * 0.14, p: null, a: Math.random() }; }
+        if (t < b.t) continue; if (!b.p) b.p = [Math.random(), Math.random(), i];
+        var q = land(b.p), u = (t - b.t) / b.d, s = q[2]; if (!q) continue;
+        g.globalAlpha = level * (1 - u) * 0.62;
+        for (var j = 0; j < 4; j++) { var an = -2.6 + j * 0.7 + b.a * 0.5, r = s * (1.5 + 6.5 * u) * (0.7 + 0.3 * Math.sin(j * 5 + b.a * 9)); g.beginPath(); g.arc(q[0] + r * Math.cos(an), q[1] + r * Math.sin(an) * (1.25 - 0.9 * u), s * (0.95 - 0.45 * u), 0, 6.3); g.fill(); }
+        g.globalAlpha = level * (1 - u) * 0.34; g.lineWidth = Math.max(0.7, s * 0.55); g.beginPath(); g.ellipse(q[0], q[1], s * (2 + 6 * u), s * (0.6 + 1.7 * u), 0, 0, 6.3); g.stroke();
+      }
+      g.globalAlpha = 1;
+    }
+    function sheet(g, W, H, t, level) {           // a far flash of lightning now and then: the picture lights up twice, softly
+      if (t > flash.at + 0.5 || t < flash.at - 20) flash.at = t + 4 + Math.random() * 5;
+      var u = t - flash.at; if (u < 0 || level < 0.8) return;
+      var k = Math.max(Math.exp(-u * 16), u > 0.13 ? 0.75 * Math.exp(-(u - 0.13) * 9) : 0) * 0.13; if (k < 0.01) return;
+      g.globalCompositeOperation = 'lighter'; g.globalAlpha = k; g.fillStyle = '#C9D6E4'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    }
+    return { fall: fall, splash: splash, lightning: sheet };
+  }
+
+
   /* ---------------- the film: one shot, played by the scroll ----------------
-     A row of still pictures. The camera flies from the structure to its front pillar, a Pre-GI pillar slides in beside it, then the weather
-     of some years goes over both. The page knows where the camera stood for each picture, lines the two nearest up on the pillar and blends
-     them, so the move is smooth however slowly the finger goes. Only the pictures near the one on show are kept unpacked. */
+     The camera flies from the structure to its front pillar, a Pre-GI pillar slides in beside it, then the weather of some years goes over
+     both. The page knows where the camera stood for each picture, lines the two nearest up on the pillar and blends them, so the move is
+     smooth however slowly the finger goes. When the finger stops the picture lives on: the rain keeps falling, the clouds keep drifting. */
   var film = (function () {
     var box = el('film'); if (!box) return null;
     var cv = box.querySelector('canvas'), g = cv.getContext('2d', { alpha: false });
-    var M = {"w":760,"h":880,"fly":54,"eye":[0.71438,0.64714],"names":[0.215,0.695,1.0333],"guest":[0.00729,0.35729,0.49271,0.8],"from":0.62,"cam":[[0.12326,-1.11015,-0.32813],[0.12824,-1.03919,-0.2891],[0.13342,-0.97087,-0.24949],[0.1388,-0.90509,-0.20958],[0.1444,-0.84177,-0.1696],[0.15023,-0.78082,-0.12975],[0.15629,-0.72217,-0.09024],[0.16258,-0.66573,-0.0512],[0.16913,-0.61142,-0.0128],[0.17595,-0.55918,0.02486],[0.18303,-0.50893,0.06166],[0.1904,-0.4606,0.09751],[0.19806,-0.41412,0.13234],[0.20603,-0.36942,0.16609],[0.21432,-0.32644,0.19871],[0.22295,-0.28513,0.23015],[0.23192,-0.24541,0.26039],[0.24125,-0.20723,0.28941],[0.25095,-0.17054,0.31718],[0.26105,-0.13528,0.34371],[0.27155,-0.1014,0.36899],[0.28248,-0.06885,0.39303],[0.29384,-0.03757,0.41584],[0.30567,-0.00753,0.43743],[0.31797,0.02132,0.45782],[0.33077,0.04904,0.47703],[0.34409,0.07565,0.49509],[0.35795,0.10121,0.51202],[0.37236,0.12574,0.52786],[0.38736,0.1493,0.54263],[0.40296,0.17191,0.55636],[0.4192,0.19361,0.5691],[0.43609,0.21444,0.58086],[0.45367,0.23443,0.5917],[0.47195,0.25361,0.60164],[0.49098,0.27202,0.61073],[0.51077,0.28967,0.61899],[0.53137,0.30661,0.62646],[0.55279,0.32286,0.63318],[0.57508,0.33845,0.63919],[0.59827,0.3534,0.64451],[0.6224,0.36774,0.6492],[0.6475,0.38149,0.65327],[0.67361,0.39467,0.65676],[0.70077,0.40731,0.65971],[0.72902,0.41943,0.66214],[0.75842,0.43105,0.66409],[0.78899,0.44219,0.66559],[0.82079,0.45287,0.66667],[0.85387,0.46311,0.66735],[0.88828,0.47293,0.66767],[0.92406,0.48234,0.66764],[0.96129,0.49136,0.6673],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0001,0.5,0.66665],[1.0037,0.5,0.66589],[1.0138,0.5,0.66375],[1.0269,0.5,0.66102],[1.0368,0.5,0.65898],[1.04,0.5,0.65834],[1.0414,0.50001,0.65774],[1.0472,0.50005,0.65535],[1.0591,0.50014,0.6504],[1.0781,0.50028,0.64269],[1.1039,0.50046,0.63239],[1.1357,0.50068,0.62003],[1.172,0.50093,0.60637],[1.2106,0.50118,0.59228],[1.249,0.50142,0.5787],[1.2845,0.50164,0.56651],[1.3146,0.50182,0.55645],[1.3373,0.50195,0.549],[1.3517,0.50204,0.54432],[1.3585,0.50207,0.54214],[1.36,0.50208,0.54167],[1.36,0.50208,0.54175],[1.36,0.50208,0.54243],[1.36,0.50208,0.54414],[1.36,0.50208,0.54692],[1.36,0.50208,0.55057],[1.36,0.50208,0.55469],[1.36,0.50208,0.55881],[1.36,0.50208,0.56246],[1.36,0.50208,0.56524],[1.36,0.50208,0.56694],[1.36,0.50208,0.56763],[1.36,0.50208,0.56772],[1.358,0.50201,0.56926],[1.3502,0.50175,0.57524],[1.3444,0.50155,0.57967],[1.3378,0.50132,0.58481],[1.3306,0.50108,0.59038],[1.3235,0.50083,0.59599],[1.3168,0.50059,0.60128],[1.3109,0.50038,0.60593],[1.3062,0.50022,0.60966],[1.3029,0.5001,0.61231],[1.3009,0.50003,0.61387],[1.3001,0.5,0.6145],[1.3,0.5,0.61458],[1.2997,0.49999,0.61464],[1.2983,0.49996,0.61487],[1.2952,0.49989,0.61537],[1.2901,0.49977,0.61622],[1.2828,0.49959,0.61744],[1.2731,0.49936,0.61906],[1.2613,0.49907,0.62107],[1.2475,0.49874,0.62342],[1.232,0.49836,0.62609],[1.2154,0.49794,0.62901],[1.198,0.4975,0.63211],[1.1801,0.49704,0.63532],[1.1624,0.49658,0.63856],[1.1453,0.49612,0.64174],[1.1291,0.49568,0.6448],[1.1142,0.49528,0.64765],[1.1009,0.49491,0.65023],[1.0893,0.49459,0.65249],[1.0798,0.49432,0.65438],[1.0722,0.4941,0.65588],[1.0667,0.49394,0.65699],[1.063,0.49384,0.65773],[1.0609,0.49378,0.65814],[1.0601,0.49375,0.65831],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.0599,0.49376,0.65834],[1.0595,0.4938,0.6584],[1.0585,0.4939,0.65854],[1.0567,0.49409,0.65878],[1.0541,0.49435,0.65913],[1.0506,0.4947,0.6596],[1.0465,0.49513,0.66017],[1.0418,0.49561,0.66082],[1.0366,0.49615,0.66153],[1.0312,0.49671,0.66228],[1.0257,0.49728,0.66304],[1.0204,0.49783,0.66377],[1.0155,0.49835,0.66446],[1.0112,0.49881,0.66508],[1.0074,0.49921,0.66561],[1.0045,0.49952,0.66603],[1.0023,0.49975,0.66633],[1.0009,0.4999,0.66653],[1.0002,0.49997,0.66663],[1.0001,0.5,0.66671],[1.0017,0.50007,0.66726],[1.0062,0.50027,0.66883],[1.0142,0.50061,0.67158],[1.0253,0.50109,0.67541],[1.0388,0.50167,0.67999],[1.0535,0.50228,0.68491],[1.068,0.50288,0.68967],[1.0807,0.50339,0.69382],[1.0905,0.50379,0.69698],[1.0968,0.50404,0.69897],[1.0995,0.50415,0.69985],[1.1,0.50417,0.7]],"t":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.11,0.244,0.378,0.512,0.646,0.78,0.914,1.048,1.182,1.316,1.45,1.5275,1.605,1.6825,1.76,1.8375,1.915,1.9925,2.07,2.1475,2.225,2.3025,2.38,2.4575,2.535,2.6125,2.69,2.7675,2.845,2.9225,3.0,3.0775,3.155,3.2325,3.31,3.3875,3.465,3.5425,3.62,3.6567,3.6933,3.73,3.7667,3.8033,3.84,3.8767,3.9133,3.95,3.9867,4.0233,4.06,4.0908,4.1217,4.1525,4.1833,4.2142,4.245,4.2758,4.3067,4.3375,4.3683,4.3992,4.43,4.4608,4.4917,4.5225,4.5533,4.5842,4.615,4.6458,4.6767,4.7075,4.7383,4.7692,4.8,4.8885,4.9769,5.0654,5.1538,5.2423,5.3308,5.4192,5.5077,5.5962,5.6846,5.7731,5.8615,5.95,6.0385,6.1269,6.2154,6.3038,6.3923,6.4808,6.5692,6.6577,6.7462,6.8346,6.9231,7.0115,7.1,7.1316,7.1632,7.1947,7.2263,7.2579,7.2895,7.3211,7.3526,7.3842,7.4158,7.4474,7.4789,7.5105,7.5421,7.5737,7.6053,7.6368,7.6684,7.7,7.8385,7.9769,8.1154,8.2538,8.3923,8.5308,8.6692,8.8077,8.9462,9.0846,9.2231,9.3615,9.5],"cut":[[106,127],[154,170],[171,174]]}, N = M.cam.length, F = M.fly, K = M.h / M.w, DIR = 'img/pillar/';
-    var file = new Array(N), pic = new Array(N), busy = {}, asked = {}, lost = 0, pos = 0, way = 1, started = false, queued = 0, W = 0, H = 0, viaImg = !(window.fetch && window.createImageBitmap);
+    var M = {"w":760,"h":880,"fly":54,"eye":[0.71438,0.64714],"names":[0.215,0.695,1.0333],"guest":[0.00729,0.35729,0.49271,0.8],"from":0.62,"cam":[[0.12326,-1.11015,-0.32813],[0.12824,-1.03919,-0.2891],[0.13342,-0.97087,-0.24949],[0.1388,-0.90509,-0.20958],[0.1444,-0.84177,-0.1696],[0.15023,-0.78082,-0.12975],[0.15629,-0.72217,-0.09024],[0.16258,-0.66573,-0.0512],[0.16913,-0.61142,-0.0128],[0.17595,-0.55918,0.02486],[0.18303,-0.50893,0.06166],[0.1904,-0.4606,0.09751],[0.19806,-0.41412,0.13234],[0.20603,-0.36942,0.16609],[0.21432,-0.32644,0.19871],[0.22295,-0.28513,0.23015],[0.23192,-0.24541,0.26039],[0.24125,-0.20723,0.28941],[0.25095,-0.17054,0.31718],[0.26105,-0.13528,0.34371],[0.27155,-0.1014,0.36899],[0.28248,-0.06885,0.39303],[0.29384,-0.03757,0.41584],[0.30567,-0.00753,0.43743],[0.31797,0.02132,0.45782],[0.33077,0.04904,0.47703],[0.34409,0.07565,0.49509],[0.35795,0.10121,0.51202],[0.37236,0.12574,0.52786],[0.38736,0.1493,0.54263],[0.40296,0.17191,0.55636],[0.4192,0.19361,0.5691],[0.43609,0.21444,0.58086],[0.45367,0.23443,0.5917],[0.47195,0.25361,0.60164],[0.49098,0.27202,0.61073],[0.51077,0.28967,0.61899],[0.53137,0.30661,0.62646],[0.55279,0.32286,0.63318],[0.57508,0.33845,0.63919],[0.59827,0.3534,0.64451],[0.6224,0.36774,0.6492],[0.6475,0.38149,0.65327],[0.67361,0.39467,0.65676],[0.70077,0.40731,0.65971],[0.72902,0.41943,0.66214],[0.75842,0.43105,0.66409],[0.78899,0.44219,0.66559],[0.82079,0.45287,0.66667],[0.85387,0.46311,0.66735],[0.88828,0.47293,0.66767],[0.92406,0.48234,0.66764],[0.96129,0.49136,0.6673],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0,0.5,0.66667],[1.0001,0.5,0.66665],[1.0037,0.5,0.66589],[1.0138,0.5,0.66375],[1.0269,0.5,0.66102],[1.0368,0.5,0.65898],[1.04,0.5,0.65834],[1.0414,0.50001,0.65774],[1.0472,0.50005,0.65535],[1.0591,0.50014,0.6504],[1.0781,0.50028,0.64269],[1.1039,0.50046,0.63239],[1.1357,0.50068,0.62003],[1.172,0.50093,0.60637],[1.2106,0.50118,0.59228],[1.249,0.50142,0.5787],[1.2845,0.50164,0.56651],[1.3146,0.50182,0.55645],[1.3373,0.50195,0.549],[1.3517,0.50204,0.54432],[1.3585,0.50207,0.54214],[1.36,0.50208,0.54167],[1.36,0.50208,0.54175],[1.36,0.50208,0.54243],[1.36,0.50208,0.54414],[1.36,0.50208,0.54692],[1.36,0.50208,0.55057],[1.36,0.50208,0.55469],[1.36,0.50208,0.55881],[1.36,0.50208,0.56246],[1.36,0.50208,0.56524],[1.36,0.50208,0.56694],[1.36,0.50208,0.56763],[1.36,0.50208,0.56772],[1.358,0.50201,0.56926],[1.3502,0.50175,0.57524],[1.3444,0.50155,0.57967],[1.3378,0.50132,0.58481],[1.3306,0.50108,0.59038],[1.3235,0.50083,0.59599],[1.3168,0.50059,0.60128],[1.3109,0.50038,0.60593],[1.3062,0.50022,0.60966],[1.3029,0.5001,0.61231],[1.3009,0.50003,0.61387],[1.3001,0.5,0.6145],[1.3,0.5,0.61458],[1.2997,0.49999,0.61464],[1.2983,0.49996,0.61487],[1.2952,0.49989,0.61537],[1.2901,0.49977,0.61622],[1.2828,0.49959,0.61744],[1.2731,0.49936,0.61906],[1.2613,0.49907,0.62107],[1.2475,0.49874,0.62342],[1.232,0.49836,0.62609],[1.2154,0.49794,0.62901],[1.198,0.4975,0.63211],[1.1801,0.49704,0.63532],[1.1624,0.49658,0.63856],[1.1453,0.49612,0.64174],[1.1291,0.49568,0.6448],[1.1142,0.49528,0.64765],[1.1009,0.49491,0.65023],[1.0893,0.49459,0.65249],[1.0798,0.49432,0.65438],[1.0722,0.4941,0.65588],[1.0667,0.49394,0.65699],[1.063,0.49384,0.65773],[1.0609,0.49378,0.65814],[1.0601,0.49375,0.65831],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.06,0.49375,0.65833],[1.0599,0.49376,0.65834],[1.0595,0.4938,0.6584],[1.0585,0.4939,0.65854],[1.0567,0.49409,0.65878],[1.0541,0.49435,0.65913],[1.0506,0.4947,0.6596],[1.0465,0.49513,0.66017],[1.0418,0.49561,0.66082],[1.0366,0.49615,0.66153],[1.0312,0.49671,0.66228],[1.0257,0.49728,0.66304],[1.0204,0.49783,0.66377],[1.0155,0.49835,0.66446],[1.0112,0.49881,0.66508],[1.0074,0.49921,0.66561],[1.0045,0.49952,0.66603],[1.0023,0.49975,0.66633],[1.0009,0.4999,0.66653],[1.0002,0.49997,0.66663],[1.0001,0.5,0.66671],[1.0017,0.50007,0.66726],[1.0062,0.50027,0.66883],[1.0142,0.50061,0.67158],[1.0253,0.50109,0.67541],[1.0388,0.50167,0.67999],[1.0535,0.50228,0.68491],[1.068,0.50288,0.68967],[1.0807,0.50339,0.69382],[1.0905,0.50379,0.69698],[1.0968,0.50404,0.69897],[1.0995,0.50415,0.69985],[1.1,0.50417,0.7]],"t":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.11,0.244,0.378,0.512,0.646,0.78,0.914,1.048,1.182,1.316,1.45,1.5275,1.605,1.6825,1.76,1.8375,1.915,1.9925,2.07,2.1475,2.225,2.3025,2.38,2.4575,2.535,2.6125,2.69,2.7675,2.845,2.9225,3.0,3.0775,3.155,3.2325,3.31,3.3875,3.465,3.5425,3.62,3.6567,3.6933,3.73,3.7667,3.8033,3.84,3.8767,3.9133,3.95,3.9867,4.0233,4.06,4.0908,4.1217,4.1525,4.1833,4.2142,4.245,4.2758,4.3067,4.3375,4.3683,4.3992,4.43,4.4608,4.4917,4.5225,4.5533,4.5842,4.615,4.6458,4.6767,4.7075,4.7383,4.7692,4.8,4.8885,4.9769,5.0654,5.1538,5.2423,5.3308,5.4192,5.5077,5.5962,5.6846,5.7731,5.8615,5.95,6.0385,6.1269,6.2154,6.3038,6.3923,6.4808,6.5692,6.6577,6.7462,6.8346,6.9231,7.0115,7.1,7.1316,7.1632,7.1947,7.2263,7.2579,7.2895,7.3211,7.3526,7.3842,7.4158,7.4474,7.4789,7.5105,7.5421,7.5737,7.6053,7.6368,7.6684,7.7,7.8385,7.9769,8.1154,8.2538,8.3923,8.5308,8.6692,8.8077,8.9462,9.0846,9.2231,9.3615,9.5],"cut":[[106,127],[154,170],[171,174]],"rain":[54,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.28,0.79,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.72,0.21,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04,0.54,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.94,0.43,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.28,0.8,0.8,0.33,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ring":[[[0.26719,0.65173],[0.71438,0.64714]],0.21563,[121,162]],"tops":[[[0.20835,0.88731],[0.49544,0.89774],[0.36973,0.94061],[0.03232,0.92535]],[[0.59418,0.90133],[0.92722,0.91342],[0.89197,0.96423],[0.48757,0.94594]]],"roof":[0.91319,0.98181],"loops":[[84,24],[122,24],[153,24]]}, N = M.cam.length, F = M.fly, K = M.h / M.w, DIR = 'img/pillar/', pos = 0, queued = 0, W = 0, H = 0;
     var tags = Array.prototype.slice.call(box.querySelectorAll('.fl-n')), tagW = [[0, 0], [0, 0]], boxW = 0, boxH = 0;      // the two names, their size, and the box they stand in
     var guest = null, come = 0, still = { b: 0, y: 0 }, resting = 0, seen = false;      // the second pillar and how far it has come; the picture on the page that the film starts from
-    function name(i) { return DIR + ('00' + i).slice(-3) + '.webp'; }
-    function lerp(a, b, f) { return a + (b - a) * f; }
-    function soft(a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
-
-    // fetching: a few pictures over the whole length first, then the ones between them, the flight before the rest
-    function order() {
-      var out = [], had = {}, slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+    var reel = Reel(function (i) { return DIR + pad(i, 3) + '.webp'; }, N, { near: 9, keep: 16, order: order, got: again, fail: function () { box.classList.add('is-still'); } }), pic = reel.pic;
+    function order(slow) {                        // the flight before the rest
+      var out = [], had = {};
       function add(a, b, s) { for (var i = a; i < b; i += s) if (!had[i]) { had[i] = 1; out.push(i); } }
       add(F - 1, F + 1, 1); add(N - 1, N, 1); add(0, N, 16); add(0, F, 4); add(0, N, 8); add(0, F, 2); add(0, N, 4);
       if (!slow) { add(0, F, 1); add(0, N, 2); add(0, N, 1); }
       return out;
     }
-    function load() {
-      if (started) return; started = true; first();
-      var todo = order(), live = 0;
-      (function more() {
-        while (live < 10 && todo.length) { live++; one(todo.shift(), function () { live--; more(); }); }
-      })();
-    }
     function first() {                            // its opening picture and the second pillar come early, so the place is never empty
       if (guest) return;
-      one(0, function () {}); guest = new Image(); guest.decoding = 'async'; guest.onload = function () { guest.ok = true; again(pos); }; guest.src = DIR + 'pre-gi.webp';
+      reel.one(0); guest = new Image(); guest.decoding = 'async'; guest.onload = function () { guest.ok = true; again(pos); }; guest.src = DIR + 'pre-gi.webp';
     }
-    function one(i, done) {
-      if (asked[i]) return done(); asked[i] = 1;
-      if (viaImg) return byImg(i, done);
-      fetch(name(i)).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { file[i] = b; if (Math.abs(i - pos) < 10 || i % 16 === 0) unpack(i); done(); }, function () { viaImg = true; byImg(i, done); });
-    }
-    function byImg(i, done) {                     // where fetch is not allowed: ordinary images
-      var im = new Image(); im.decoding = 'async';
-      im.onload = function () { pic[i] = im; again(i); done(); }; im.src = name(i);
-      im.onerror = function () { if (++lost > 20 && !pic.some(Boolean)) box.classList.add('is-still'); done(); };
-    }
-    function unpack(i) {
-      if (pic[i] || busy[i] || !file[i]) return; busy[i] = 1;
-      createImageBitmap(file[i]).then(function (b) { busy[i] = 0; pic[i] = b; again(i); }, function () { busy[i] = 0; });
-    }
-    function keep() {                             // unpack what comes next, let go of what is far away
-      var p = Math.round(pos), a = p - (way > 0 ? 4 : 9), b = p + (way > 0 ? 9 : 4), i;
-      for (i = 0; i <= 9; i++) { if (p + i <= Math.min(b, N - 1)) unpack(p + i); if (p - i >= Math.max(a, 0)) unpack(p - i); }
-      if (!viaImg) for (i = 0; i < N; i++) if (pic[i] && file[i] && i % 16 && (i < p - 12 || i > p + 12)) { if (pic[i].close) pic[i].close(); pic[i] = null; }
-    }
+    function load() { first(); reel.load(); }
     function again(i) { if (W && Math.abs(i - pos) < 17 && !queued) queued = requestAnimationFrame(function () { queued = 0; paint(); }); }
 
-    // drawing. L: how wide the full picture stands on the canvas now, and how far below the middle
-    var L = { b: 0, y: 0 };
-    function put(im, c, cam, alpha) {
-      var w = L.b * cam[0] / c[0], h = w * K;
-      g.globalAlpha = alpha; g.drawImage(im, W / 2 + (c[1] - cam[1]) * cam[0] * L.b - w / 2, H / 2 + L.y + (c[2] - cam[2]) * cam[0] * L.b - h / 2, w, h);
-    }
+    // ---- drawing. L: how wide the full picture stands on the canvas now, and how far below the middle
+    var L = { b: 0, y: 0 }, eye = [1, 0, 0];
+    function X(u) { return W / 2 + (u - eye[1]) * eye[0] * L.b; }
+    function Y(v) { return H / 2 + L.y + (v - eye[2]) * eye[0] * L.b; }
+    function put(c, im, m, alpha) { var w = L.b * eye[0] / m[0], h = w * K; c.globalAlpha = alpha; c.drawImage(im, X(m[1]) - w / 2, Y(m[2]) - h / 2, w, h); }
     function paint() {
       if (!W) return;
-      var i = Math.min(Math.floor(pos), N - 1), a = i, b = Math.min(i + 1, N - 1), f = pos - i;
-      while (a >= 0 && !pic[a]) a--;
-      while (b < N && !pic[b]) b++;
-      if (a < 0 && b >= N) return;
-      if (a < 0) a = b; if (b >= N) b = a;
-      var c0 = M.cam[i], c1 = M.cam[Math.min(i + 1, N - 1)], z = Math.exp(lerp(Math.log(c0[0]), Math.log(c1[0]), f)), cam = [z, lerp(c0[1], c1[1], f), lerp(c0[2], c1[2], f)];
-      if (i < F - 1) { cam[1] = M.eye[0] - lerp((M.eye[0] - c0[1]) * c0[0], (M.eye[0] - c1[1]) * c1[0], f) / z; cam[2] = M.eye[1] - lerp((M.eye[1] - c0[2]) * c0[0], (M.eye[1] - c1[2]) * c1[0], f) / z; }      // in flight the pillar glides, whatever the zoom
+      var i = Math.min(Math.floor(pos), N - 1), f = pos - i, p = reel.pair(pos); if (!p) return;
+      var a = p[0], b = p[1], c0 = M.cam[i], c1 = M.cam[Math.min(i + 1, N - 1)], z = Math.exp(lerp(Math.log(c0[0]), Math.log(c1[0]), f)); eye = [z, lerp(c0[1], c1[1], f), lerp(c0[2], c1[2], f)];
+      if (i < F - 1) { eye[1] = M.eye[0] - lerp((M.eye[0] - c0[1]) * c0[0], (M.eye[0] - c1[1]) * c1[0], f) / z; eye[2] = M.eye[1] - lerp((M.eye[1] - c0[2]) * c0[0], (M.eye[1] - c1[2]) * c1[0], f) / z; }      // in flight the pillar glides, whatever the zoom
       // it starts exactly on the picture that stands on the page, and grows from there to fill its own place
       var m = still.b ? soft(0, 7, pos) : 1, bw = Math.max(W, H / K), low = -(1 - H / (bw * K)) * (0.45 - (Math.max(1, z) - 1) * 0.97) * bw * K;
       L.b = Math.exp(lerp(Math.log(still.b || bw), Math.log(bw), m)); L.y = lerp(still.y, low, m);
       g.globalAlpha = 1; g.fillStyle = 'rgb(242,239,229)'; g.fillRect(0, 0, W, H);      // the page's ivory as the picture format gives it back
-      put(pic[a], M.cam[a], cam, 1);
+      put(g, pic[a], M.cam[a], 1);
       if (come > 0 && pos >= F - 1.01 && pos < F && guest && guest.ok) {      // the second pillar, on its way or in its place
-        var q = M.guest, s = cam[0] * L.b; g.globalAlpha = 1; g.drawImage(guest, W / 2 + (q[0] - (1 - come) * M.from - cam[1]) * s, H / 2 + L.y + (q[1] - cam[2]) * s, q[2] * s, q[3] * s);
+        var q = M.guest, s = eye[0] * L.b; g.globalAlpha = 1; g.drawImage(guest, X(q[0] - (1 - come) * M.from), Y(q[1]), q[2] * s, q[3] * s);
       }
       if (b !== a) {
-        var k = (pos - a) / (b - a);
+        var k = p[2];
         if (M.cut.some(function (c) { return i >= c[0] && i < c[1]; })) k = k < 0.5 ? 0 : 1;      // while the circles open and close: one picture at a time, or their rings show twice
-        else if (b < F && b - a === 1) k = soft(0.28, 0.72, k);                                  // in flight each picture stands clear for a moment
-        if (k > 0.02) put(pic[b], M.cam[b], cam, Math.min(1, k));
+        else if (b < F && p[3]) k = soft(0.28, 0.72, k);                                         // in flight each picture stands clear for a moment
+        if (k > 0.02) put(g, pic[b], M.cam[b], Math.min(1, k));
       }
       g.globalAlpha = 1;
       if (pos < F + 5 || pos > N - 6) { g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgb(2,1,0)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }      // and what it lost, wherever the page shows behind the pillars: no edge then
+      weather();
       if (!seen) { seen = true; cv.style.visibility = 'visible'; }
       if (pos > F - 4) {
-        var y = Math.min(0.9, 0.5 + (L.y + (M.names[2] - cam[2]) * cam[0] * L.b) / H);      // on the block, or as low as the place allows
-        chip(0, M.names[0] - (pos < F ? (1 - come) * M.from : 0) - cam[1], cam[0], y); chip(1, M.names[1] - cam[1], cam[0], y);
+        var y = Math.min(0.9, Y(M.names[2]) / H);      // on the block, or as low as the place allows
+        chip(0, X(M.names[0] - (pos < F ? (1 - come) * M.from : 0)) / W, y); chip(1, X(M.names[1]) / W, y);
       }
     }
-    function chip(i, x, z, y) {                   // a name stands under its pillar, on whole pixels so it reads sharp, and never runs over the side of the picture
+    function chip(i, x, y) {                      // a name stands under its pillar, on whole pixels so it reads sharp, and never runs over the side of the picture
       var n = tags[i], q = tagW[i], d = window.devicePixelRatio || 1;
-      x = Math.max(8, Math.min(boxW - q[0] - 8, (0.5 + x * z * L.b / W) * boxW - q[0] / 2)); y = y * boxH - q[1] / 2;
+      x = Math.max(8, Math.min(boxW - q[0] - 8, x * boxW - q[0] / 2)); y = y * boxH - q[1] / 2;
       n.style.left = n.style.top = '0'; n.style.transform = 'translate(' + Math.round(x * d) / d + 'px,' + Math.round(y * d) / d + 'px)';
     }
+
+    // ---- what goes on by itself
+    var rain = null, now = 0, turn = 0, last = 0, near = false, sky = { k: 0, on: -1, a: 0 }, skies = {}, veil = null, held = 0;
+    function wet() { if (pos < F - 1) return 0; var i = Math.floor(pos) - F + 1, r = M.rain; return lerp(r[i] || 0, r[i + 1] || 0, pos % 1); }
+    function skyAt(i) {                           // the clouds of resting place i: small pictures and the mask that keeps them behind the pillars
+      if (skies[i]) return skies[i];
+      var s = skies[i] = { mask: new Image(), reel: Reel(function (j) { return 'img/sky/' + (i + 1) + pad(j, 2) + '.webp'; }, M.loops[i][1], { near: 30, keep: 1, round: true }) };
+      s.mask.src = 'img/sky/' + (i + 1) + '-mask.webp'; s.reel.load(); s.reel.at(0); return s;
+    }
+    function weather() {
+      var r = REDUCE ? 0 : wet();
+      if (r > 0.01) {
+        if (!rain) rain = Rain();
+        var R = M.ring, open = pos >= R[2][0] && pos <= R[2][1];
+        g.save();
+        if (open) { g.beginPath(); g.rect(0, 0, W, H); R[0].forEach(function (c) { var q = R[1] * eye[0] * L.b; g.moveTo(X(c[0]) + q, Y(c[1])); g.arc(X(c[0]), Y(c[1]), q, 0, 6.2832, true); }); g.clip('evenodd'); }      // it falls behind the glasses
+        rain.fall(g, W, H, now, r, W / 960);
+        rain.splash(g, now, r, 46, function (u) {
+          var s = eye[0] * L.b / 960;
+          if (u[2] < 30) { var q = M.tops[u[2] % 2], a = u[0], b = u[1], x = lerp(lerp(q[0][0], q[1][0], a), lerp(q[3][0], q[2][0], a), b), y = lerp(lerp(q[0][1], q[1][1], a), lerp(q[3][1], q[2][1], a), b); return [X(x), Y(y), s * (0.8 + 0.5 * b)]; }
+          var v = Math.pow(u[1], 0.8), y0 = lerp(M.roof[0], M.roof[1], 0.4); return [X(u[0] * 1.2 - 0.1), Y(y0 + 0.01 + 0.36 * v), s * (0.7 + 1.5 * v)];
+        });
+        rain.lightning(g, W, H, now, r);
+        g.restore();
+      }
+      if (sky.on >= 0 && sky.a > 0.01) {          // the clouds: two of their pictures blended, cut out by the mask, laid over the picture at rest
+        var S = skyAt(sky.on), at = M.loops[sky.on], t = (now * 3) % at[1], pr = S.reel.pair(t);
+        if (pr && S.mask.complete && S.mask.naturalWidth) {
+          if (!veil) veil = document.createElement('canvas'); if (veil.width !== W || veil.height !== H) { veil.width = W; veil.height = H; }
+          var c = veil.getContext('2d'); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
+          put(c, S.reel.pic[pr[0]], M.cam[at[0]], 1); if (pr[2] > 0.01) put(c, S.reel.pic[pr[1]], M.cam[at[0]], pr[2]);
+          c.globalCompositeOperation = 'destination-in'; put(c, S.mask, M.cam[at[0]], 1);
+          g.globalAlpha = sky.a; g.drawImage(veil, 0, 0); g.globalAlpha = 1;
+        }
+      }
+    }
+    function tick(t) {
+      turn = 0; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; now += dt;
+      if (!near || document.hidden || box.parentNode.style.visibility === 'hidden') { last = 0; return; }
+      var i = -1; M.loops.forEach(function (l, k) { if (Math.abs(pos - l[0]) < 7) skyAt(k); if (Math.abs(pos - l[0]) < 0.03) i = k; });
+      held = i >= 0 ? held + dt : 0;
+      if (i >= 0 && sky.a < 0.02) sky.on = i;
+      var want = i >= 0 && i === sky.on && held > 0.2 ? 1 : 0; sky.a = clamp(sky.a + (want ? dt / 0.7 : -dt / 0.16), 0, 1);
+      sky.k = 1 - sky.k; if (sky.k || wet() > 0.01) paint();      // clouds are slow: every second picture is enough for them
+      if (wet() > 0.01 || i >= 0 || sky.a > 0) turn = requestAnimationFrame(tick); else last = 0;
+    }
+    function wake() { if (!turn && !REDUCE && near && W) turn = requestAnimationFrame(tick); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; if (near) wake(); }).observe(box);
+    document.addEventListener('visibilitychange', wake);
+
     function rest() {                             // the page has stopped in mid-flight: settle on the nearest whole picture
       var from = pos, to = Math.round(pos), t0 = 0;
       if (from >= F - 1 || Math.abs(to - from) < 0.02) return;
@@ -1443,24 +1773,316 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       })(performance.now());
     }
     function show(p, c) {
-      p = Math.max(0, Math.min(N - 1, p)); if (p !== pos) way = p > pos ? 1 : -1; pos = p; if (c !== undefined) come = c;
+      pos = clamp(p, 0, N - 1); if (c !== undefined) come = c;
       if (resting < 0) cancelAnimationFrame(-resting); else clearTimeout(resting);
       resting = p < F - 1 ? setTimeout(rest, 170) : 0;
-      keep(); paint();
+      reel.at(pos); if (!turn || wet() < 0.01) paint(); if (pos >= F - 1) wake();
     }
     function size(w, h, sb, sy) {                 // the box on screen, in CSS pixels, and the picture the film starts from: its width and how far below the middle it stands
       var d = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(1, 1180 / (w * d));
       W = Math.max(1, Math.round(w * d * k)); H = Math.max(1, Math.round(h * d * k)); still.b = (sb || 0) * d * k; still.y = (sy || 0) * d * k;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       boxW = w; boxH = h; tagW = tags.map(function (n) { return [n.offsetWidth, n.offsetHeight]; });
-      keep(); paint();
+      reel.at(pos); paint(); wake();
     }
     function at(t) {                              // the picture nearest to a moment of the weather (seconds)
       for (var i = F + 1; i < N; i++) if (M.t[i] >= t) return i - 1 + (t - M.t[i - 1]) / (M.t[i] - M.t[i - 1]);
       return N - 1;
     }
     cv.style.visibility = 'hidden';               // until it has something to show, the picture under it stays in sight
-    return { first: first, load: load, show: show, size: size, at: at, fly: F - 1, last: N - 1 };
+    return { first: first, load: load, show: show, size: size, at: at, stop: function (i) { return M.loops[i][0]; }, fly: F - 1, last: N - 1 };
+  })();
+
+
+  /* ---------------- strips: reels with nothing behind them, drawn on a canvas that lies over (or under) the page ----------------
+     The foot of the pillar being put together, the roof being built up, turned and followed through its day. */
+  function Strip(cv, o) {                         // o.reel; o.base: a picture that lies under every one of the reel; o.w: how wide the pictures are; o.ready: called once something shows
+    var g = cv.getContext('2d'), W = 0, H = 0, p = 0, queued = 0, seen = false, slots = [{ i: -1 }, { i: -1 }], base = null, reel = o.reel;
+    if (o.base) { base = new Image(); base.decoding = 'async'; base.onload = function () { base.ok = true; slots[0].i = slots[1].i = -1; again(); }; }
+    function whole(i, other) {                    // picture i on its base, kept for the next time it is needed
+      if (!base) return reel.pic[i];
+      var s = slots[0].i === i ? slots[0] : slots[1].i === i ? slots[1] : slots[0].i === other ? slots[1] : slots[0];
+      if (s.i !== i) {
+        if (!s.c) s.c = document.createElement('canvas'); if (s.c.width !== W || s.c.height !== H) { s.c.width = W; s.c.height = H; }
+        var c = s.c.getContext('2d'); c.clearRect(0, 0, W, H); if (base.ok) c.drawImage(base, 0, 0, W, H); c.drawImage(reel.pic[i], 0, 0, W, H); s.i = i;
+      }
+      return s.c;
+    }
+    function paint() {
+      if (!W || (base && !base.ok)) return;
+      var q = reel.pair(p); if (!q) return;
+      var k = q[0] === q[1] ? 0 : q[3] ? soft(0.25, 0.75, q[2]) : q[2];
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+      if (k < 0.02 || k > 0.98) g.drawImage(whole(k < 0.5 ? q[0] : q[1], -1), 0, 0, W, H);
+      else {                                      // added up by their shares, so what is clear in both stays clear
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - k; g.drawImage(whole(q[0], q[1]), 0, 0, W, H); g.globalAlpha = k; g.drawImage(whole(q[1], q[0]), 0, 0, W, H);
+        g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      }
+      if (!seen) { seen = true; if (o.ready) o.ready(); }
+    }
+    function again() { if (W && !queued) queued = requestAnimationFrame(function () { queued = 0; paint(); }); }
+    return {
+      last: reel.n - 1, again: again,
+      load: function () { if (base && !base.src) base.src = o.base; reel.load(); },
+      show: function (v) { p = v; reel.at(p); paint(); },
+      use: function (r) { if (r !== reel) { reel = r; slots[0].i = slots[1].i = -1; } },
+      size: function (w, ar) {
+        var d = Math.min(window.devicePixelRatio || 1, 2.5); W = Math.max(1, Math.min(o.w, Math.round(w * d))); H = Math.round(W / ar);
+        if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; slots[0].i = slots[1].i = -1; } paint();
+      }
+    };
+  }
+
+
+  /* ---------------- the foot of the pillar, and the roof that is built up, turned by hand and followed through its day ---------------- */
+  var STRIPS = {};
+  (function () {
+    function cv(n) { return document.querySelector('[data-strip="' + n + '"]'); }
+    function shown(c) { return function () { c.closest('.shot-box').classList.add('has-strip'); }; }      // from now on the canvas stands in for the still picture under it
+    function strip(c, o) {
+      var s; o.ready = shown(c); o.reel = Reel(function (i) { return o.dir + pad(i, 2) + '.webp'; }, o.n, { near: o.near, keep: o.keep, round: o.round, got: function () { if (s) s.again(); } });
+      s = Strip(c, o); s.reel = o.reel; return s;
+    }
+    var a = cv('anchor'), b = cv('build'), d = cv('day');
+    if (a) STRIPS.anchor = strip(a, { dir: 'img/anchor/', n: 64, base: 'img/anchor/slab.webp', w: 1080, near: 10, keep: 12 });
+    if (!b || !d) return;
+    STRIPS.day = strip(d, { dir: 'img/roof/d', n: 13, w: 1120, near: 13, keep: 1 });
+
+    // built up by the scroll; once it stands it turns by itself, and a finger or the mouse can take it round
+    var A = strip(b, { dir: 'img/roof/b', n: 44, w: 960, near: 9, keep: 11 }), S = 60, box = b.closest('.shot-box'), hint = box.querySelector('.hint');
+    var spin = Reel(function (i) { return 'img/roof/s' + pad(i, 2) + '.webp'; }, S, { near: 9, keep: 10, round: true, got: function () { if (turning) A.again(); } });
+    var ang = 0, vel = 0, auto = 0, idle = 0, down = null, free = false, turning = false, raf = 0, last = 0;
+    function mod(x) { return ((x % S) + S) % S; }
+    function put() { A.use(spin); A.show(mod(ang)); }
+    function tick(t) {
+      raf = 0; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
+      if (!free && !down) {                       // the story goes on: back to where the sun picture stands, the short way round
+        var g = Math.round(ang / S) * S, e = g - ang; ang += e * Math.min(1, dt * 11); vel = auto = 0;
+        if (Math.abs(e) < 0.04) { ang = 0; turning = false; last = 0; A.use(A.reel); A.show(A.last); return; }
+        put(); raf = requestAnimationFrame(tick); return;
+      }
+      if (!down) {
+        idle += dt;
+        if (Math.abs(vel) > 0.15) { ang += vel * dt; vel *= Math.exp(-dt * 2.4); idle = 0; }
+        else { vel = 0; auto = clamp(auto + (idle > 0.9 ? dt * 0.9 : 0), 0, 1); ang += auto * auto * 1.5 * dt; }      // 9 degrees a second, coming up to speed gently
+      }
+      if (document.hidden || !near) { last = 0; return; }
+      put(); raf = requestAnimationFrame(tick);
+    }
+    function wake() { if (!raf && (free || down || turning)) { turning = true; raf = requestAnimationFrame(tick); } }
+    var near = false; if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; if (near && free) wake(); }).observe(box);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && free) wake(); });
+    box.addEventListener('pointerdown', function (e) { if (!free || (e.button && e.button > 0)) return; spin.load(); down = { x: e.clientX, id: e.pointerId, t: e.timeStamp }; vel = auto = idle = 0; try { box.setPointerCapture(e.pointerId); } catch (x) {} box.classList.add('is-held'); wake(); });
+    box.addEventListener('pointermove', function (e) {
+      if (!down || e.pointerId !== down.id) return; var dx = e.clientX - down.x, k = S / (box.clientWidth * 1.5), dt = Math.max(8, e.timeStamp - down.t);
+      ang -= dx * k; vel = lerp(vel, -dx * k / dt * 1000, 0.5); down.x = e.clientX; down.t = e.timeStamp; if (Math.abs(dx) > 2 && hint) hint.classList.add('done');
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { box.addEventListener(ev, function (e) { if (!down || e.pointerId !== down.id) return; if (e.timeStamp - down.t > 90) vel = 0; vel = clamp(vel, -70, 70); down = null; idle = 0; box.classList.remove('is-held'); }); });
+    STRIPS.build = { last: A.last, load: A.load, size: function (w, ar) { A.size(w, ar); }, show: function (v) { if (v < A.last - 0.01) { turning = false; ang = 0; free = false; A.use(A.reel); A.show(v); } else if (!turning) A.show(A.last); },
+      free: function (on) {                       // the story stands still on the finished roof: it may be turned
+        if (on === free) return; free = on; box.classList.toggle('is-free', on); idle = 0; auto = 0; if (on && !SLOW) spin.load(); wake();
+      } };
+  })();
+
+
+  /* ---------------- the steel test ----------------
+     What the finger draws on one plate is cut into both. Then time runs: rain falls, the light of the days goes by, the scratch in the
+     Pre-GI plate rusts and runs down, the one in the ZAM plate closes. The plates are pictures of the two steels; the scratch, the rust
+     and the healing are worked out on the graphics chip. With nobody touching it, it shows itself in a loop. */
+  (function () {
+    var sec = el('try'), box = el('tryPlates'), cv = el('tryCv'), rc = el('tryRain'), tip = el('tryTip'), names = el('tryNames'); if (!sec) return;
+    var gl = null; try { gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true }); } catch (e) {}
+    if (!gl || !window.IntersectionObserver) { sec.hidden = true; return; }
+    var VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    var FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
+      'varying vec2 v;uniform sampler2D P,R,D,A;uniform float age,zam,wet,lit,wipe,rad,pr;uniform vec2 px,size;' +
+      'void main(){float asp=size.x/size.y;vec3 c=texture2D(P,v).rgb;float on=1.-smoothstep(-.02,.02,wipe-v.x);' +
+      'vec2 e=px*1.1;float d0=texture2D(D,v).r;float dx=texture2D(D,v+vec2(e.x,0.)).r-texture2D(D,v-vec2(e.x,0.)).r;float dy=texture2D(D,v+vec2(0.,e.y)).r-texture2D(D,v-vec2(0.,e.y)).r;' +
+      'float n=texture2D(R,v*vec2(1.7,1.7/asp)).g,m=texture2D(R,v*vec2(.55,.55/asp)+.37).g;' +
+      'float heal=zam*smoothstep(.16,.92,age+(n-.42)*.5),k=on*(1.-heal),s=dx*.45+dy*.89;' +
+      'float gr=.45+1.05*texture2D(R,v*vec2(7.,7./asp)+.43).g;c=mix(c,c*.60+vec3(.035),d0*k*.85);c+=vec3(1.,.985,.95)*clamp(-s*gr,0.,1.)*.60*k;c*=1.-clamp(s*gr,0.,1.)*.60*k;' +      // the cut: its lower lip catches the light, its upper lip lies in shadow
+      'float fl=zam*on*d0*smoothstep(.08,.42,age)*(1.-smoothstep(.70,1.05,age+(n-.4)*.3));c=mix(c,vec3(.78,.81,.82)*(.88+.3*n),fl*.55);c*=1.-zam*on*d0*heal*.035;' +      // the skin that closes over it
+      'if(zam<.5){vec4 a=texture2D(A,v);float t=age*1.1,has=step(.02,a.g);' +
+      'float n2=texture2D(R,v*vec2(3.3,3.3/asp)+.19).g,m2=texture2D(R,v*vec2(1.15,1.15/asp)+.61).g;' +       // rust: blooms here and there along the cut, ragged, never an even band
+      'float far=t-(1.-a.g)+(m2-.42)*1.9+(n2-.40)*.42-.30;' +
+      'float st=smoothstep(-.62,.12,far+(m-.4)*.5)*has;c=mix(c,c*vec3(.95,.70,.46),st*.66*on);' +
+      'float dr=smoothstep(0.,.14,t-(1.-a.b))*smoothstep(.02,.10,a.b)*a.a;c=mix(c,c*vec3(.86,.47,.22)*(.72+.7*n2),clamp(dr*1.1,0.,1.)*.88*on);' +
+      'float r=max(smoothstep(0.,.20,far)*has,smoothstep(.10,.34,t+(n2-.4)*.4)*smoothstep(.2,.6,d0));' +
+      'vec3 tx=texture2D(R,v*vec2(3.3,3.3/asp)+.19).rgb;float old=smoothstep(.10,.80,far);' +                 // young rust is orange, old rust is brown
+      'vec3 ru=mix(vec3(.560,.305,.135),vec3(.300,.160,.090),old)*(.50+1.15*tx.r);ru*=1.-.42*d0;' +
+      'c*=1.-.20*smoothstep(-.16,.02,far)*has*(1.-r)*on;c=mix(c,ru,clamp(r,0.,1.)*.96*on);}' +
+      'c*=mix(vec3(1.),vec3(.66,.71,.76),wet);c*=lit;c+=vec3(1.,.96,.86)*exp(-pow((v.x-wipe)/.045,2.))*.42*step(.002,wipe)*step(wipe,.998);' +
+      'vec2 q=abs((v-.5)*size)-(size*.5-rad);float sd=length(max(q,0.))+min(max(q.x,q.y),0.)-rad;float al=1.-smoothstep(-1.,.4,sd);' +
+      'float ed=smoothstep(-3.2*pr,-.8*pr,sd),up=(q.x>0.&&q.y>0.?q.y/max(length(q),.001):step(q.x,q.y))*sign(.5-v.y);c=mix(c,c*(1.+.20*up)+.02*max(up,0.),ed*.85);gl_FragColor=vec4(clamp(c,0.,1.)*al,al);}';
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+    var pr, U = {}, tx = {}, MW = 512, MH = 640, AW = 256, AH = 320, ready = 0, near = false, on = false;
+    function tex(name, unit, wrap) { var t = tx[name] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap || gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap || gl.CLAMP_TO_EDGE); return t; }
+    function setup() {
+      pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); var l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+      ['P', 'R', 'D', 'A', 'age', 'zam', 'wet', 'lit', 'wipe', 'rad', 'pr', 'px', 'size'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+      gl.uniform1i(U.P, 0); gl.uniform1i(U.R, 2); gl.uniform1i(U.D, 3); gl.uniform1i(U.A, 4); gl.uniform2f(U.px, 1 / MW, 1 / MH);
+      tex('pregi', 0); tex('zam', 0); tex('rust', 2, gl.REPEAT); tex('depth', 3); tex('time', 4);
+    }
+    try { setup(); } catch (e) { sec.hidden = true; return; }
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = 0; });
+    cv.addEventListener('webglcontextrestored', function () { setup(); fetchAll(); });
+    function pic(src, name, unit) { var im = new Image(); im.decoding = 'async'; im.onload = function () { try { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx[name]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); } catch (e) { sec.hidden = true; return; } if (++ready === 3) { sec.classList.add('is-ready'); draw(); wake(); } }; im.src = src; }
+    function fetchAll() { pic('img/steel-pregi.webp', 'pregi', 0); pic('img/steel-zam.webp', 'zam', 0); pic('img/rust.webp', 'rust', 2); }
+
+    // the cut: drawn on a small canvas that the plates read as depth; pts keeps its path for the rust that runs down from it
+    var mk = document.createElement('canvas'), mc = mk.getContext('2d', { willReadFrequently: true }), pts = [], dirty = true; mk.width = MW; mk.height = MH;
+    function clear() { mc.globalCompositeOperation = 'source-over'; mc.globalAlpha = 1; mc.fillStyle = '#000'; mc.fillRect(0, 0, MW, MH); pts = []; dirty = true; cut = null; }
+    var cut = null;
+    function line(a, b, w, k, dx, dy) { mc.globalAlpha = k; mc.lineWidth = w; mc.beginPath(); mc.moveTo(a[0] + dx, a[1] + dy); mc.lineTo(b[0] + dx, b[1] + dy); mc.stroke(); }
+    function to(u, v) {                           // carry the cut on to this place on the plate
+      var p = [clamp(u, 0.02, 0.98) * MW, clamp(v, 0.02, 0.98) * MH]; if (!cut) { cut = { p: p, w: 0.7, s: Math.random() * 9, l: 0 }; pts.push(p); return; }
+      var q = cut.p, d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < 2) return;
+      mc.globalCompositeOperation = 'lighten'; mc.lineCap = 'round'; mc.strokeStyle = '#fff';
+      var n = Math.ceil(d / 3), a = q, nx = -(p[1] - q[1]) / d, ny = (p[0] - q[0]) / d;
+      for (var i = 1; i <= n; i++) {
+        var b = [lerp(q[0], p[0], i / n), lerp(q[1], p[1], i / n)]; cut.l += d / n;
+        var w = lerp(cut.w, 2.7 - Math.min(1.1, d / 45), 0.12); cut.w = w; w *= (0.8 + 0.4 * Math.random()) * fat;
+        line(a, b, w * 2, 0.26, 0, 0); line(a, b, w * 1.25, 0.72, 0, 0); line(a, b, w * 0.6, 1, 0, 0);
+        if (Math.sin(cut.l * 0.021 + cut.s) > -0.2) line(a, b, fat, 0.5, nx * 5.5 * fat, ny * 5.5 * fat);      // finer lines beside the main one, as a nail or a key leaves them
+        if (Math.sin(cut.l * 0.015 + cut.s * 2) > 0.25) line(a, b, 0.9 * fat, 0.38, -nx * 7.5 * fat, -ny * 7.5 * fat);
+        a = b;
+      }
+      cut.p = p; pts.push(p); dirty = true;
+    }
+    function times() {                            // when the rust reaches every place: soon beside the cut, later further off; and the runs below it
+      var im = mc.getImageData(0, 0, MW, MH).data, N = AW * AH, d = new Float32Array(N), o = new Uint8Array(N * 4), x, y, i, k;
+      for (y = 0; y < AH; y++) for (x = 0; x < AW; x++) { i = (y * 2 * MW + x * 2) * 4; k = Math.max(im[i], im[i + 4], im[i + MW * 4], im[i + MW * 4 + 4]); d[y * AW + x] = k > 150 ? 0 : k > 90 ? 3.5 : 999; }
+      for (y = 1; y < AH; y++) for (x = 1; x < AW - 1; x++) { i = y * AW + x; d[i] = Math.min(d[i], d[i - 1] + 1, d[i - AW] + 1, d[i - AW - 1] + 1.41, d[i - AW + 1] + 1.41); }
+      for (y = AH - 2; y >= 0; y--) for (x = AW - 2; x > 0; x--) { i = y * AW + x; d[i] = Math.min(d[i], d[i + 1] + 1, d[i + AW] + 1, d[i + AW + 1] + 1.41, d[i + AW - 1] + 1.41); }
+      for (i = 0; i < N; i++) if (d[i] < 26) o[i * 4 + 1] = 255 * (1 - (0.04 + 0.94 * Math.pow(d[i] / 26, 0.75)));
+      var len = 0, next = 6 + Math.random() * 12;
+      for (k = 1; k < pts.length; k++) {
+        var a = pts[k - 1], b = pts[k], s = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2; len += s;
+        while (len > next) {
+          var u = 1 - (len - next) / Math.max(s, 1e-3), X = lerp(a[0], b[0], u) / 2, Y = lerp(a[1], b[1], u) / 2, L = (22 + 95 * Math.pow(Math.random(), 1.6)) * AH / 320, w = 1.1 + 2.9 * Math.random() * Math.min(1, L / 60), f = 0.10 + 0.22 * Math.random(), ph = Math.random() * 6;
+          for (y = 0; y < L && Y + y < AH; y++) {
+            var cx = X + 0.9 * Math.sin(y * 0.05 + ph), r = w * (1 - 0.45 * y / L), v = 1 - (f + 0.62 * y / L);
+            for (x = Math.max(0, Math.floor(cx - r - 1)); x <= Math.min(AW - 1, cx + r + 1); x++) {
+              var e = soft(r + 1.2, r * 0.35, Math.abs(x - cx)), j = (Math.floor(Y + y) * AW + x) * 4, al = e * (0.95 - 0.55 * y / L); if (al * 255 > o[j + 3]) { o[j + 3] = al * 255; o[j + 2] = Math.max(o[j + 2], v * 255); }
+            }
+          }
+          next += 7 + 34 * Math.random();
+        }
+      }
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tx.time); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, AW, AH, 0, gl.RGBA, gl.UNSIGNED_BYTE, o);
+    }
+
+    // drawing
+    var W = 0, H = 0, D = 1, gap = 0, pw = 0, fat = 1, age = 0, wipe = 0, wet = 0, lit = 1, rain = null, rg = rc.getContext('2d');
+    function size() {
+      var w = box.clientWidth, h = box.clientHeight; if (!w) return; D = Math.min(window.devicePixelRatio || 1, 2); W = Math.round(w * D); H = Math.round(h * D); gap = Math.round(parseFloat(getComputedStyle(box).getPropertyValue('--gap')) * D) || 0; pw = Math.floor((W - gap) / 2); fat = clamp(400 * D / pw, 1, 2);      // on a small plate a scratch of the same size would be a hair
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; rc.width = Math.round(W / D); rc.height = Math.round(H / D); } draw();
+    }
+    function draw() {
+      if (ready < 3 || !W) return;
+      if (dirty) { dirty = false; gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tx.depth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mk); }
+      gl.clearColor(0, 0, 0, 0); gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.age, age); gl.uniform1f(U.wet, wet); gl.uniform1f(U.lit, lit); gl.uniform1f(U.wipe, wipe); gl.uniform1f(U.rad, 14 * D); gl.uniform1f(U.pr, D); gl.uniform2f(U.size, pw, H);
+      for (var i = 0; i < 2; i++) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, i ? tx.zam : tx.pregi); gl.uniform1f(U.zam, i); gl.viewport(i * (pw + gap), 0, pw, H); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    }
+    function pour(t, k) {
+      var w = rc.width, h = rc.height; rg.clearRect(0, 0, w, h); if (k < 0.01) return; if (!rain) rain = Rain();
+      rg.save(); rg.beginPath(); [0, 1].forEach(function (i) { var x = i * (pw + gap) / D, q = pw / D; if (rg.roundRect) rg.roundRect(x, 0, q, h, 14); else rg.rect(x, 0, q, h); }); rg.clip(); rain.fall(rg, w, h, t, k, clamp(w / 900, 0.5, 0.9)); rg.restore();
+    }
+
+    // time. mode: rest (clean, waiting), hand (being scratched), wait (a moment for another stroke), run (years pass), done, wash (made new again)
+    var mode = 'rest', T = 0, last = 0, raf = 0, clock = 0, mine = false, demo = null;
+    function say(k) { names.classList.toggle('on', k === 2); }
+    function go(m) { mode = m; T = 0; }
+    function begin(user) { clear(); age = wipe = wet = 0; lit = 1; mine = user; say(0); }
+    function tick(t) {
+      raf = 0; if (!on || document.hidden || ready < 3) { last = 0; return; }
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; T += dt; clock += dt;
+      if (mode === 'rest' && T > (mine ? 5 : 1.1)) { begin(false); demo = path(); go('hand'); tip.classList.add('on'); }
+      else if (mode === 'hand' && demo) {
+        var u = Math.min(1, T / 0.85), k = Math.floor(soft(0, 1, u) * (demo.length - 1)); while (demo.i < k) to(demo[++demo.i][0], demo[demo.i][1]);
+        var q = demo[demo.i]; tip.style.transform = 'translate(' + (q[0] * pw / D).toFixed(1) + 'px,' + (q[1] * H / D).toFixed(1) + 'px)';
+        if (u >= 1) { demo = null; cut = null; tip.classList.remove('on'); go('wait'); }
+      } else if (mode === 'wait' && T > (mine ? 0.75 : 0.45)) { times(); say(1); go('run'); }
+      else if (mode === 'run') {
+        age = soft(0, 1, T / 5.2) * 0.35 + 0.65 * Math.min(1, T / 5.2); wet = soft(0.25, 0.9, T) * (1 - soft(2.9, 3.7, T)); lit = 1 + 0.085 * Math.sin(T * 5.4) * soft(0, 0.6, T) * (1 - soft(4.4, 5.2, T));
+        if (T >= 3.6) say(2); if (T >= 5.2) { age = 1; lit = 1; go('done'); }
+      } else if (mode === 'done' && T > (mine ? 6.5 : 3)) go('wash');
+      else if (mode === 'wash') { wipe = soft(0, 1, T / 0.9) * 1.1; if (T >= 0.9) { begin(false); go('rest'); T = 0.4; } }
+      draw(); pour(clock, wet);
+      raf = requestAnimationFrame(tick);
+    }
+    function wake() { if (!raf && on && ready >= 3) { if (REDUCE) { if (mode === 'rest') { begin(false); path().forEach(function (p) { to(p[0], p[1]); }); cut = null; times(); age = 1; say(2); go('done'); draw(); } return; } raf = requestAnimationFrame(tick); } }
+    function path() {                             // the line it draws when it shows itself: never quite the same
+      var o = [], a = [0.20 + 0.08 * Math.random(), 0.50 + 0.10 * Math.random()], b = [0.76 + 0.08 * Math.random(), 0.26 + 0.10 * Math.random()], h = 0.05 + 0.05 * Math.random(), s = Math.random() < 0.5 ? 1 : -1; if (Math.random() < 0.4) { var c = a[1]; a[1] = b[1]; b[1] = c; }
+      for (var i = 0; i <= 44; i++) { var u = i / 44; o.push([lerp(a[0], b[0], u), lerp(a[1], b[1], u) + s * h * Math.sin(u * 3.14) + 0.006 * Math.sin(u * 21)]); } o.i = -1; return o;
+    }
+    function at(e) { var r = box.getBoundingClientRect(), x = (e.clientX - r.left) * D, i = x > pw + gap / 2 ? 1 : 0; return [(x - i * (pw + gap)) / pw, (e.clientY - r.top) * D / H]; }
+    var held = null, from = null;
+    function let_go(e) {
+      if (held !== e.pointerId) return; held = null; if (from) { from = null; return; } cut = null;
+      if (pts.length < 4) { begin(false); go('rest'); T = 0; } else if (REDUCE) { times(); age = 1; say(2); draw(); go('done'); } else go('wait');
+    }
+    box.addEventListener('pointerdown', function (e) { if (ready < 3 || held !== null || (e.button && e.button > 0)) return; held = e.pointerId; from = e; });
+    box.addEventListener('pointermove', function (e) {
+      if (held !== e.pointerId) return;
+      if (from) {
+        if (Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) < (e.pointerType === 'touch' ? 7 : 3)) return;
+        try { box.setPointerCapture(held); } catch (x) {}
+        if (mode !== 'wait' || !mine) begin(true); demo = null; tip.classList.remove('on'); cut = null; go('hand'); var a = at(from); from = null; to(a[0], a[1]); wake();
+      }
+      (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).concat(e).forEach(function (x) { var p = at(x); to(p[0], p[1]); }); if (REDUCE) draw();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { box.addEventListener(ev, let_go); });
+    new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; }) && !near) { near = true; fetchAll(); size(); } }, { rootMargin: '90% 0px' }).observe(sec);
+    new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; if (on) { size(); wake(); } }, { threshold: 0.35 }).observe(box);
+    window.addEventListener('resize', size); document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
+    clear();
+    window.__try = { hold: function (a, w) { on = false; begin(false); path().forEach(function (p) { to(p[0], p[1]); }); times(); age = a; wet = w || 0; draw(); say(2); } };
+  })();
+
+
+  /* ---------------- signs of life on the story's pictures: light runs over the panels, current through the wires, the inverter wakes up.
+     Each one runs only while its picture is on show; ALIVE[name](true or false) starts and stops it ---------------- */
+  var ALIVE = {};
+  (function () {
+    var b = document.querySelector('[data-live="panels"]');
+    if (b) ALIVE.panels = function (on) { b.classList.toggle('on', on); };
+  })();
+  (function () {                                // the wires: soft pulses that travel down from the panels and come out as a glow on the bare copper
+    var cv = document.querySelector('[data-live="wire"]'); if (!cv) return;
+    // on a picture of 1200 x 900: where a wire enters it, where its cover ends, the tip of its copper, and how thick it looks there
+    var WIRES = [{ p: [[760, -20], [320, 511], [238, 609]], r: [22, 35, 18], at: 0 }, { p: [[1230, 90], [432, 692], [293, 796]], r: [29, 38, 20], at: 0.21 }];
+    var g = cv.getContext('2d'), raf = 0, on = false, k = 0, amp = 0, last = 0, clock = 0, spot = document.createElement('canvas'), q = spot.getContext('2d');
+    spot.width = spot.height = 64; var gr = q.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,205,110,1)'); gr.addColorStop(0.35, 'rgba(255,170,52,.55)'); gr.addColorStop(1, 'rgba(255,140,20,0)'); q.fillStyle = gr; q.fillRect(0, 0, 64, 64);
+    function at(w, u) { var s = u <= 1 ? 0 : 1, v = s ? Math.min(1, (u - 1) / 0.18) : u, a = w.p[s], b = w.p[s + 1]; return [lerp(a[0], b[0], v), lerp(a[1], b[1], v), lerp(w.r[s], w.r[s + 1], v)]; }
+    function size() { var w = Math.round(cv.clientWidth * Math.min(1.5, window.devicePixelRatio || 1)); if (w && cv.width !== w) { cv.width = w; cv.height = Math.round(w * 0.75); k = w / 1200; } }
+    function dot(x, y, r, a) { g.globalAlpha = a; g.drawImage(spot, (x - r) * k, (y - r) * k, 2 * r * k, 2 * r * k); }
+    function draw(t) {
+      raf = 0; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t; clock += dt; amp = clamp(amp + (on ? dt * 1.8 : -dt * 3), 0, 1); size();
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height); if (!on && amp <= 0) { last = 0; return; }
+      g.globalCompositeOperation = 'lighter';
+      WIRES.forEach(function (w) {
+        var tip = 0;
+        for (var n = 0; n < 2; n++) {
+          var c = (clock * 0.44 + w.at + n * 0.72) % 1.44;
+          for (var i = 0; i < 20; i++) { var u = c - i * 0.0115; if (u < 0 || u > 1.18) continue; var p = at(w, u), f = 1 - i / 20; dot(p[0], p[1], p[2] * (u > 1 ? 1.55 : 1.3), amp * f * f * (u > 1 ? 0.34 : 0.25)); }
+          tip += Math.exp(-Math.pow((c - 1.2) / 0.085, 2));
+        }
+        var e = w.p[2]; dot(e[0], e[1], 46, amp * Math.min(1, tip) * 0.8); dot(e[0], e[1], 100, amp * Math.min(1, tip) * 0.35);
+      });
+      g.globalAlpha = 1; raf = requestAnimationFrame(draw);
+    }
+    ALIVE.wire = function (v) { on = v; if (v && !raf) raf = requestAnimationFrame(draw); };
+  })();
+  (function () {                                // the inverter: its light turns green, its display counts up to what the plant is making and then follows the sun
+    var b = document.querySelector('[data-live="inverter"]'); if (!b) return;
+    var out = b.querySelector('b'), on = false, raf = 0, t0 = 0, shown = '';
+    function draw(t) {
+      raf = 0; if (!on) return; if (!t0) t0 = t; var s = (t - t0) / 1000, v = 2.94 * soft(0.5, 2.6, s) + (s > 2.6 ? 0.03 * Math.sin(s * 0.9) + 0.02 * Math.sin(s * 2.3) : 0), say = v.toFixed(2);
+      if (say !== shown) out.textContent = shown = say; raf = requestAnimationFrame(draw);
+    }
+    ALIVE.inverter = function (v) { if (v === on) return; on = v; b.classList.toggle('on', v); t0 = 0; if (v && !raf) raf = requestAnimationFrame(draw); };
   })();
   /* ---------------- booking form: one component, used in the page and in the popup ----------------
      Four short steps: bill and PIN code, house and roof, day and time, name and WhatsApp number.
@@ -1484,47 +2106,51 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   var I_BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   var I_TICK = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  var I_DATE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1M8 3.500v4M16 3.500v4M4 10.500h16M12 13v4.500M9.700 15.250h4.600"/></svg>';
+  var I_CARD = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11.500a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7M3.500 19.500c.6-3.400 3.200-5 6.500-5c1.600 0 3 .4 4.100 1.100M18 14v6M15 17h6"/></svg>';
+
   var TOUCH = window.matchMedia('(pointer: coarse)');
   function BookingForm(host, id, after) {      // after: called each time the form has been drawn
-    var s = { step: 1, bill: -1, pin: '', wa: '', house: -1, roof: -1, day: 0, time: 0, name: '' }, days = nextDays(), popup = id === 'fm';
+    var s = { step: 1, bill: -1, pin: '', wa: '', house: -1, roof: -1, day: 0, time: 0, name: '', plan: null }, days = nextDays(), popup = id === 'fm';
     function $(q) { return host.querySelector(q); }
-    function slot() { var d = days[s.day]; return DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + ', ' + TIMES[s.time][0].toLowerCase(); }
+    function slot() { var d = days[s.day], t = tr(TIMES[s.time][0]); return tr(DOW[d.getDay()]) + ' ' + d.getDate() + ' ' + tr(MON[d.getMonth()]) + ', ' + t.toLowerCase(); }
     function ask(key, label, inner) {           // one question: its line (what is missing shows at the end of it) and what answers it
       return '<div class="fm-f' + (label.indexOf('<label') ? '" role="group" aria-labelledby="' + id + key + 'Q' : ' has-in') + '"><p class="fm-q">' + label + '<em id="' + id + key + 'Msg" aria-live="polite"></em></p>' + inner + '</div>';
     }
     function group(key, label, items, cls) {
-      return ask(key, '<span id="' + id + key + 'Q">' + label + '</span>', '<div class="fm-opts ' + cls + '">' + items.map(function (it, i) {
+      return ask(key, '<span id="' + id + key + 'Q">' + tr(label) + '</span>', '<div class="fm-opts ' + cls + '">' + items.map(function (it, i) {
         return '<button type="button" class="fm-opt" data-k="' + key + '" data-v="' + i + '" aria-pressed="' + (s[key] === i) + '">' + it + '</button>'; }).join('') + '</div>');
     }
-    function sum() { return '<p class="fm-sum"><span>Visit</span><b>' + slot() + '</b><small>' + TIMES[s.time][1] + '</small></p>'; }
+    function sum() { return '<p class="fm-sum"><span>' + tr('Visit') + '</span><b>' + slot() + '</b><small>' + tr(TIMES[s.time][1]) + (s.plan ? ', ' + s.plan.kw + ' kW ' + tr('plant') : '') + '</small></p>'; }
     function steps() {
       var o = [
-        group('bill', 'Your monthly electricity bill?', BILLS, 'c2') +
-          ask('Pin', '<label for="' + id + 'Pin">Your PIN code?</label>', '<input class="fm-in" id="' + id + 'Pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="postal-code" enterkeyhint="next" placeholder="e.g. 282005" value="' + esc(s.pin) + '">' +
+        group('bill', 'Your monthly electricity bill?', BILLS.map(tr), 'c2') +
+          ask('Pin', '<label for="' + id + 'Pin">' + tr('Your PIN code?') + '</label>', '<input class="fm-in" id="' + id + 'Pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="postal-code" enterkeyhint="next" placeholder="' + tr('e.g. 282005') + '" value="' + esc(s.pin) + '">' +
             '<p class="fm-msg" id="' + id + 'PinArea" aria-live="polite"></p>'),
-        group('house', 'Whose house is it?', HOUSES, 'c2 two') + group('roof', 'What is the roof made of?', ROOFS_SHOWN, 'c2 two'),
-        group('day', 'Which day suits you?', days.map(function (d) { return '<small>' + DOW[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + MON[d.getMonth()] + '</small>'; }), 'c5') +
-          group('time', 'What time?', TIMES.map(function (t) { return '<b>' + t[0] + '</b><small>' + t[1] + '</small>'; }), 'c3'),
-        ask('Name', '<label for="' + id + 'Name">Who should we ask for?</label>', '<input class="fm-in" id="' + id + 'Name" placeholder="Your name" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="' + esc(s.name) + '">') +
-          ask('Wa', '<label for="' + id + 'Wa">Your WhatsApp number?</label>', '<div class="fm-tel"><span>+91</span><input class="fm-in" id="' + id + 'Wa" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" enterkeyhint="done" placeholder="10-digit number" value="' + esc(s.wa) + '"></div>') +
-          sum() + '<p class="fm-note">Free visit. We never share your number.</p>'
+        group('house', 'Whose house is it?', HOUSES.map(tr), 'c2 two') + group('roof', 'What is the roof made of?', ROOFS_SHOWN.map(tr), 'c2 two'),
+        group('day', 'Which day suits you?', days.map(function (d) { return '<small>' + tr(DOW[d.getDay()]) + '</small><b>' + d.getDate() + '</b><small>' + tr(MON[d.getMonth()]) + '</small>'; }), 'c5') +
+          group('time', 'What time?', TIMES.map(function (t) { return '<b>' + tr(t[0]) + '</b><small>' + tr(t[1]) + '</small>'; }), 'c3'),
+        ask('Name', '<label for="' + id + 'Name">' + tr('Who should we ask for?') + '</label>', '<input class="fm-in" id="' + id + 'Name" placeholder="' + tr('Your name') + '" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="' + esc(s.name) + '">') +
+          ask('Wa', '<label for="' + id + 'Wa">' + tr('Your WhatsApp number?') + '</label>', '<div class="fm-tel"><span>+91</span><input class="fm-in" id="' + id + 'Wa" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" enterkeyhint="done" placeholder="' + tr('10-digit number') + '" value="' + esc(s.wa) + '"></div>') +
+          sum() + '<p class="fm-note">' + tr('Free visit. We never share your number.') + '</p>'
       ];
-      if (s.step > STEPS) o.push('<span class="fm-tick">' + I_TICK + '</span><h3>Thank you, ' + esc(s.name.split(' ')[0]) + '.</h3>' +
-        '<p class="fm-say">' + (CONFIG.FORM_ENDPOINT ? 'We will confirm your visit on WhatsApp.' : 'Press send in WhatsApp. We will confirm your visit there.') + '</p>' + sum());
+      if (s.step > STEPS) o.push('<span class="fm-tick">' + I_TICK + '</span><h3>' + tr('Thank you') + ', ' + esc(s.name.split(' ')[0]) + '.</h3>' +
+        '<p class="fm-say">' + tr(CONFIG.FORM_ENDPOINT ? 'We will confirm your visit on WhatsApp.' : 'Press send in WhatsApp. We will confirm your visit there.') + '</p>' + sum() +
+        '<p class="fm-more"><a href="' + esc(diary()) + '" target="_blank" rel="noopener">' + I_DATE + '<span>' + tr('Add to calendar') + '</span></a><a href="st-green-energy.vcf">' + I_CARD + '<span>' + tr('Save our number') + '</span></a></p>');
       return o;
     }
     function render(dir) {
       var now = s.step, done = now > STEPS, go;
-      if (now < STEPS || (now === STEPS && CONFIG.FORM_ENDPOINT)) go = '<button type="button" class="bt bt-solid fm-go" data-next>' + (now < STEPS ? 'Next' : 'Book my visit') + I_NEXT + '</button>';
-      else if (!done) go = '<a class="bt bt-solid fm-go" href="#" target="_blank" rel="noopener" data-next>Book my visit' + I_NEXT + '</a>';
-      else if (!CONFIG.FORM_ENDPOINT) go = '<a class="bt bt-solid fm-go" href="' + esc(chat()) + '" target="_blank" rel="noopener">Open WhatsApp again</a>';
-      else go = popup ? '<button type="button" class="bt bt-solid fm-go" data-close>Close</button>' : '';
+      if (now < STEPS || (now === STEPS && CONFIG.FORM_ENDPOINT)) go = '<button type="button" class="bt bt-solid fm-go" data-next>' + tr(now < STEPS ? 'Next' : 'Book my visit') + I_NEXT + '</button>';
+      else if (!done) go = '<a class="bt bt-solid fm-go" href="#" target="_blank" rel="noopener" data-next>' + tr('Book my visit') + I_NEXT + '</a>';
+      else if (!CONFIG.FORM_ENDPOINT) go = '<a class="bt bt-solid fm-go" href="' + esc(chat()) + '" target="_blank" rel="noopener">' + tr('Open WhatsApp again') + '</a>';
+      else go = popup ? '<button type="button" class="bt bt-solid fm-go" data-close>' + tr('Close') + '</button>' : '';
       var had = host.contains(document.activeElement);
       host.innerHTML = '<div class="fm" tabindex="-1" style="--dir:' + (dir < 0 ? -1 : 1) + '">' +
         '<div class="fm-top"><div class="fm-bar" aria-hidden="true">' + [1, 2, 3, 4].map(function (k) { return '<i' + (k < now || (k === now && !(dir > 0)) ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
-          '<span class="fm-count">' + (done ? 'Done' : 'Step ' + now + ' of ' + STEPS) + '</span></div>' +
+          '<span class="fm-count">' + (done ? tr('Done') : LANG === 'hi' ? now + ' / ' + STEPS : 'Step ' + now + ' of ' + STEPS) + '</span></div>' +
         '<div class="fm-body">' + steps().map(function (b, i) { return '<div class="fm-step' + (i > 3 ? ' fm-done' : '') + (i + 1 === now ? ' on' : '') + '">' + b + '</div>'; }).join('') + '</div>' +
-        '<div class="fm-foot">' + (now > 1 && !done ? '<button type="button" class="bt fm-back" data-back aria-label="Back to step ' + (now - 1) + '">' + I_BACK + 'Back</button>' : '') + go + '</div></div>';
+        '<div class="fm-foot">' + (now > 1 && !done ? '<button type="button" class="bt fm-back" data-back aria-label="' + tr('Back') + ', ' + (now - 1) + ' / ' + STEPS + '">' + I_BACK + tr('Back') + '</button>' : '') + go + '</div></div>';
       if (dir > 0 && !done) {                     // the line of the step just reached fills after the step is on screen
         var seg = host.querySelectorAll('.fm-bar i')[now - 1];
         requestAnimationFrame(function () { requestAnimationFrame(function () { seg.classList.add('on'); }); });
@@ -1533,12 +2159,12 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       if (had) $('.fm').focus({ preventScroll: true });      // the keyboard stays where the visitor is working, without opening the on-screen one
       if (after) after();
     }
-    function msg(key, text) { var m = $('#' + id + key + 'Msg'); if (m) m.textContent = text || ''; }
+    function msg(key, text) { var m = $('#' + id + key + 'Msg'); if (m) m.textContent = text ? tr(text) : ''; }
     function area(short) {                      // the line under the PIN code: do we serve it
       var m = $('#' + id + 'PinArea'), p = $('#' + id + 'Pin'), a = pinArea(s.pin), no = short || a === false;
       p.classList.toggle('err', !!short || a === false);
       m.className = 'fm-msg' + (no ? ' no' : a ? ' ok' : '');
-      m.textContent = a === false ? 'We serve Agra and Mathura only for now.' : a ? 'We serve ' + s.pin + ', ' + a + '.' : short ? 'Enter your 6-digit PIN code.' : 'Agra and Mathura PIN codes';
+      m.textContent = a === false ? tr('We serve Agra and Mathura only for now.') : a ? (LANG === 'hi' ? s.pin + ', ' + tr(a) + ': यहाँ हम काम करते हैं।' : 'We serve ' + s.pin + ', ' + a + '.') : tr(short ? 'Enter your 6-digit PIN code.' : 'Agra and Mathura PIN codes');
     }
     function check() {                          // true when the step on screen is complete; otherwise it says what is missing
       var ok = true;
@@ -1562,14 +2188,19 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       s.step += 1; render(1); return true;
     }
     function chat() {                           // the booking as a WhatsApp message to us
-      return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent([CONFIG.HELLO, '', 'Free site visit: ' + slot() + ' (' + TIMES[s.time][1] + ')', 'Name: ' + s.name.trim(), 'Monthly bill: ' + BILLS[s.bill],
-        'PIN code: ' + s.pin + ' (' + pinArea(s.pin) + ')', 'House: ' + HOUSES[s.house], 'Roof: ' + ROOFS[s.roof]].join('\n'));
+      var P = s.plan, L = function (k, v) { return tr(k) + ': ' + v; };
+      return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent([tr(CONFIG.HELLO), '', L('Free site visit', slot() + ' (' + tr(TIMES[s.time][1]) + ')'), L('Name', s.name.trim()), L('Monthly bill', P ? '₹' + P.bill.toLocaleString('en-IN') : tr(BILLS[s.bill]))]
+        .concat(P ? [L('Plant size', P.kw + ' kW' + (P.use === 'Home' ? '' : ', ' + tr(P.use)))] : [], [L('PIN code', s.pin + ' (' + tr(pinArea(s.pin)) + ')'), L('House', tr(HOUSES[s.house])), L('Roof', tr(ROOFS[s.roof]))]).join('\n'));
+    }
+    function diary() {                          // the visit, for the visitor's own Google Calendar
+      var d = days[s.day], p2 = function (n) { return (n < 10 ? '0' : '') + n; }, day = '' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()), h = [[10, 13], [13, 16], [16, 19]][s.time];
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('ST Green Energy: ' + tr('Free site visit')) + '&dates=' + day + 'T' + h[0] + '0000/' + day + 'T' + h[1] + '0000&ctz=Asia/Kolkata&details=' + encodeURIComponent(tr('Call') + ': 97626 69501');
     }
     function send() {
       var d = days[s.day], pad = function (n) { return (n < 10 ? '0' : '') + n; };
       var lead = { name: s.name, whatsapp: '91' + s.wa, pin: s.pin, area: pinArea(s.pin), bill: BILLS[s.bill], house: HOUSES[s.house] || '', roof: ROOFS[s.roof] || '',
         visit_date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), visit_slot: TIMES[s.time][0] + ' (' + TIMES[s.time][2] + ')',
-        source: popup ? 'popup' : 'form', page: location.href, at: new Date().toISOString() };
+        bill_exact: s.plan ? s.plan.bill : '', plant_kw: s.plan ? s.plan.kw : '', use: s.plan ? s.plan.use : '', language: LANG, source: popup ? 'popup' : 'form', page: location.href, at: new Date().toISOString() };
       try { fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); } catch (e) {}
     }
     host.addEventListener('click', function (e) {
@@ -1577,7 +2208,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       if (o && host.contains(o)) {
         var k = o.getAttribute('data-k'); s[k] = +o.getAttribute('data-v');
         Array.prototype.forEach.call(o.parentNode.children, function (x) { x.setAttribute('aria-pressed', String(x === o)); });
-        msg(k, '');
+        msg(k, ''); if (k === 'bill' && s.plan && s.plan.band !== s.bill) s.plan = null;      // another bill than the calculator's: its result no longer holds
         return;
       }
       var n = e.target.closest('[data-next]');
@@ -1601,7 +2232,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     });
     render(0);
     return {
-      prefill: function (o) { if (o.step === 1 || s.step > STEPS) s.step = 1; if (o.bill != null) s.bill = o.bill; if (o.pin) s.pin = o.pin; render(0); },
+      prefill: function (o) { if (o.step === 1 || s.step > STEPS) s.step = 1; if (o.bill != null) s.bill = o.bill; if (o.pin) s.pin = o.pin; if (o.plan) s.plan = o.plan; render(0); },
+      carry: function (p) { if (!p || s.step > STEPS) return; s.plan = p; s.bill = p.band; render(0); },      // the calculator's bill is this form's answer too
+      again: function () { render(0); },
       back: back,
       reset: function () { if (s.step > STEPS) { s.step = 1; render(0); } },
       get: function () { return { step: Math.min(s.step, STEPS), bill: s.bill, pin: s.pin, wa: s.wa, house: s.house, roof: s.roof, day: s.day, time: s.time, name: s.name }; },
@@ -1610,6 +2243,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   }
   var formInline = BookingForm(el('bookInline'), 'fi');
   var formModal = BookingForm(el('bookModal'), 'fm', function () { room(); });
+  relang.push(function () { formInline.again(); formModal.again(); });
 
 
   /* ---------------- popup: the same form, as a sheet from the bottom on phones and a dialog on wide screens ----------------
@@ -1633,6 +2267,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   window.addEventListener('popstate', function () { if (!held) return; held = false; if (formModal.back()) hold(); else closeModal(); });
 
   function openModal(pre) {
+    window.dispatchEvent(new Event('stg:stop'));
     clearTimeout(closing);
     lastFocus = document.activeElement;
     modal.hidden = false;
@@ -1709,11 +2344,12 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
         subsidy: kind !== 'home' ? 0 : (best.kw >= 3 ? 108000 : 90000) };
     }
 
-    var S = { kind: 'home', type: 'shop', bill: 3000 };
+    var S = { kind: 'home', type: 'shop', bill: 3000 }, used = false, last = null;      // used: the visitor has set it to his own bill
+    var BIZ = { shop: 'Shop, office or hotel', school: 'School or college', hosp: 'Hospital or clinic', mill: 'Factory or workshop' };
     var range = el('calcRange'), bill = el('calcBill'), type = el('calcType'), picks = el('calcPicks'), grid = el('cxGrid'), shown = {};
     function num(n) { return Math.round(n).toLocaleString('en-IN'); }
     function rs(n) { return '₹' + num(n); }
-    function lakh(x) { return x >= 1e7 ? '₹' + (x / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' crore' : (x >= 1e5 ? '₹' + (x / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh' : rs(x)); }
+    function lakh(x) { return x >= 1e7 ? '₹' + (x / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' ' + tr('crore') : (x >= 1e5 ? '₹' + (x / 1e5).toFixed(1).replace(/\.0$/, '') + ' ' + tr('lakh') : rs(x)); }
     function roll(id, to, fmt) {                  // numbers run to their new value instead of jumping
       var node = el(id), from = shown[id] == null ? to : shown[id], t0 = performance.now();
       shown[id] = to; cancelAnimationFrame(node._raf);
@@ -1721,7 +2357,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       (function step(now) { var p = Math.min(1, (now - t0) / 320), e = 1 - Math.pow(1 - p, 3); node.textContent = fmt(from + (to - from) * e); if (p < 1) node._raf = requestAnimationFrame(step); })(t0);
     }
     function show() {
-      var R = RANGE[S.kind], B = Math.max(R.min, Math.min(R.max, S.bill)), r = plantFor(B, S.kind, S.type), home = S.kind === 'home';
+      var R = RANGE[S.kind], B = Math.max(R.min, Math.min(R.max, S.bill)), r = plantFor(B, S.kind, S.type), home = S.kind === 'home'; last = r; last.bill = B;
       roll('cxSize', r.kw, function (x) { return String(Math.round(x)); });
       roll('cxMonth', r.monthly, function (x) { return rs(Math.round(x / 10) * 10); });
       roll('cxYear', r.yearly, function (x) { return rs(Math.round(x / 10) * 10); });
@@ -1732,6 +2368,14 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       if (grid.childElementCount !== n) { grid.innerHTML = new Array(n + 1).join('<i></i>'); grid.style.setProperty('--cols', Math.ceil(n / (n > 16 ? 3 : 2)) || 1); }
       range.style.setProperty('--p', ((B - R.min) / (R.max - R.min) * 100).toFixed(1) + '%');
       Array.prototype.forEach.call(picks.children, function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-v') === B)); });
+    }
+    function plan() {                             // what the forms carry along, once the visitor has put in his own bill
+      return used ? { bill: last.bill, kw: last.kw, monthly: last.monthly, use: S.kind === 'home' ? 'Home' : BIZ[S.type], band: last.bill < 1500 ? 0 : last.bill <= 3000 ? 1 : last.bill <= 6000 ? 2 : 3 } : null;
+    }
+    function mine() { used = true; store('calc', { kind: S.kind, type: S.type, bill: last.bill }); formInline.carry(plan()); formModal.carry(plan()); }
+    function link() {                             // this very result, for somebody else to open
+      var real = /^https?:$/.test(location.protocol) && !/claude|localhost|^127\./.test(location.hostname);
+      return (real ? location.origin + '/' : 'https://stgreenenergy.in/') + '?bill=' + last.bill + (S.kind === 'home' ? '' : '&for=' + S.type) + (LANG === 'hi' ? '&lang=hi' : '') + '#calc';
     }
     function setKind(kind, keepBill) {
       var R = RANGE[kind]; S.kind = kind;
@@ -1749,28 +2393,36 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       if (!typing) { S.bill = B; bill.value = num(B); }
       show();
     }
-    el('calcHome').addEventListener('change', function () { setKind('home'); });
-    el('calcBiz').addEventListener('change', function () { setKind('biz'); });
-    type.addEventListener('change', function () { S.type = type.value; show(); });
-    range.addEventListener('input', function () { setBill(+range.value); });
+    el('calcHome').addEventListener('change', function () { setKind('home'); if (used) mine(); });
+    el('calcBiz').addEventListener('change', function () { setKind('biz'); if (used) mine(); });
+    type.addEventListener('change', function () { S.type = type.value; show(); mine(); });
+    range.addEventListener('input', function () { setBill(+range.value); }); range.addEventListener('change', mine);
     bill.addEventListener('input', function () { var d = bill.value.replace(/\D/g, '').slice(0, 7); bill.value = d ? num(+d) : ''; setBill(+d, true); });
-    bill.addEventListener('blur', function () { setBill(S.bill); });
+    bill.addEventListener('blur', function () { setBill(S.bill); }); bill.addEventListener('change', function () { setBill(S.bill); mine(); });
     bill.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bill.blur(); } });
-    picks.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setBill(+b.getAttribute('data-v')); });
+    picks.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { setBill(+b.getAttribute('data-v')); mine(); } });
     el('calcForm').addEventListener('submit', function (e) { e.preventDefault(); });
-    el('calcBook').addEventListener('click', function () {
-      var B = S.bill, band = B < 1500 ? 0 : (B <= 3000 ? 1 : (B <= 6000 ? 2 : 3));
-      openModal({ step: 1, bill: band, pin: '' });
+    el('calcBook').addEventListener('click', function () { mine(); openModal({ step: 1, bill: plan().band, plan: plan() }); });
+    el('calcSend').addEventListener('click', function () {       // on WhatsApp, to whoever decides at home
+      var home = S.kind === 'home';
+      this.href = 'https://wa.me/?text=' + encodeURIComponent([tr(home ? 'Solar for our roof:' : 'Solar for our building:'), '', tr('Our bill now') + ': ' + rs(last.bill) + ' ' + tr('a month'), tr('Plant size') + ': ' + last.kw + ' kW',
+        tr('We keep') + ': ' + rs(last.monthly) + ' ' + tr('every month')].concat(home ? [tr('Subsidy') + ': ' + rs(last.subsidy)] : [], ['', link()]).join('\n'));
     });
     setKind('home');
+    (function () {                                // a result somebody sent, or the one this visitor left here last time
+      var q = /[?&]bill=(\d{3,7})/.exec(location.search), f = /[?&]for=(shop|school|hosp|mill)/.exec(location.search), o = q ? { bill: +q[1], kind: f ? 'biz' : 'home', type: f ? f[1] : 'shop' } : store('calc');
+      if (!o || !+o.bill) return; if (T[o.type] && o.type !== 'home') { S.type = o.type; type.value = o.type; } S.bill = +o.bill; setKind(o.kind === 'biz' ? 'biz' : 'home', true); used = true; formInline.carry(plan()); formModal.carry(plan());
+    })();
+    relang.push(show);
     return {
+      plan: plan,
       get: function () { return { kind: S.kind, type: S.type, bill: S.bill }; },
       set: function (o) { if (!o) return; if (T[o.type] && o.type !== 'home') { S.type = o.type; type.value = o.type; } S.bill = +o.bill || S.bill; setKind(o.kind === 'biz' ? 'biz' : 'home', true); },
       plantFor: plantFor
     };
   })();
   /* ---------------- office hours: open now, by the clock in India ---------------- */
-  (function openNow() {
+  (function () {
     var o = el('openNow'); if (!o) return;
     var now = new Date(), ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
     var d = ist.getDay(), h = ist.getHours() + ist.getMinutes() / 60, open = d !== 0 && h >= 10 && h < 19, txt;
@@ -1778,7 +2430,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     else if (d !== 0 && h < 10) txt = 'Opens 10 AM today';
     else if (d === 6 || d === 0) txt = 'Opens Monday 10 AM';
     else txt = 'Opens 10 AM tomorrow';
-    o.classList.toggle('off', !open); o.lastElementChild.textContent = txt;
+    o.classList.toggle('off', !open);
+    function say() { o.lastElementChild.textContent = tr(txt); }
+    say(); relang.push(say);
   })();
 
   /* ---------------- our work: the site photos move on by themselves; a swipe, a drag, the arrows or a name moves them too ----------------
@@ -1932,7 +2586,11 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     }, { rootMargin: '10% 0px' });
     film1.observe(el('system'));
     film1.observe(el('story'));
-  } else { warm(); if (film) film.load(); }
+    if (STRIPS.build) {                           // the roof's pictures: well before the visitor gets there, and after the film's
+      var roof1 = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { roof1.disconnect(); if (!REDUCE) STRIPS.build.load(); STRIPS.day.load(); } }, { rootMargin: '120% 0px' });
+      roof1.observe(el('design'));
+    }
+  } else { warm(); if (film) film.load(); for (var sn in STRIPS) STRIPS[sn].load(); }
   /* ---------------- what a visitor has typed comes back if the page is updated while it is open ---------------- */
   var hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) {
@@ -1942,6 +2600,13 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     if (hot.ready) hot.ready(function (d) { if (!d) return; calc.set(d.calc); formInline.set(d.form); formModal.set(d.popup); });
   }
 
+
+  // the language: what a link asks for, what this visitor chose last time, or what his phone is set to. Then the switch in the header and the footer
+  (function () {
+    var q = /[?&]lang=(hi|en)/.exec(location.search), l = q ? q[1] : store('lang') || (/^hi/i.test(navigator.language || '') ? 'hi' : 'en');
+    if (l === 'hi') setLang('hi', true);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-lang'), function (b) { b.addEventListener('click', function () { setLang(LANG === 'hi' ? 'en' : 'hi'); }); });
+  })();
   /* ---------------- motion ---------------- */
   if (!window.gsap || !window.ScrollTrigger) { return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -1953,6 +2618,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     window.__lenis = lenis;
   }
   function goTo(y) { if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: REDUCE ? 'auto' : 'smooth' }); }
+  function jump(y) { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }
   document.querySelectorAll('[data-go]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault();
@@ -1964,10 +2630,15 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   if (!REDUCE) gsap.to('.hr-sun i', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '.hr', start: 'top top', end: 'bottom top', scrub: true } });
 
   // the system: the statement reads itself in as it comes up the screen, then the five parts follow
-  var syLine = el('syLine');
+  var syLine = el('syLine'), syText = syLine.textContent, syRun = null;
+  function readIn() {
+    var s = LANG === 'hi' ? HI[flat(syText)] : syText; if (REDUCE) { syLine.textContent = s; return; }
+    if (syRun) { syRun.scrollTrigger.kill(); syRun.kill(); }
+    syLine.innerHTML = s.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
+    syRun = gsap.fromTo(syLine.children, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: syLine, start: 'top 88%', end: 'top 42%', scrub: 0.4 } });
+  }
+  readIn(); relang.push(readIn);
   if (!REDUCE) {
-    syLine.innerHTML = syLine.textContent.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
-    gsap.fromTo(syLine.children, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: syLine, start: 'top 88%', end: 'top 42%', scrub: 0.4 } });
     gsap.from('#syList li', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '#syList', start: 'top 86%', once: true } });
   }
 
@@ -1979,9 +2650,10 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       chs: list(root, '.ch').map(function (ch) {
         return { el: ch, steady: ch.hasAttribute('data-steady'), copy: ch.querySelector('.ch-copy'), words: list(ch, '.ch-copy > *'),
           shots: list(ch, '.shot').map(function (s) {
-            var b = s.querySelector('.shot-box'), z = (s.getAttribute('data-zoom') || '').split(' ').map(Number);
-            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), frames: list(b, '.fr'), rise: list(b, '[data-rise]'), say: list(b, '.say > *'),
-              film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap'), list(s, '.fl-n')) : null, clock: s.querySelector('.clock'), zoom: z.length === 3 ? z : null,
+            var b = s.querySelector('.shot-box'), z = (s.getAttribute('data-zoom') || '').split(' ').map(Number), k = b.querySelector('[data-strip]'), sn = k ? k.getAttribute('data-strip') : '';
+            if (REDUCE && k && sn !== 'day') { k.parentNode.removeChild(k); k = null; }      // less motion: the finished picture stands there from the start
+            return { el: s, box: b, n: figN[b.getAttribute('data-fig')] || 0, over: list(b, '.over'), lift: b.querySelector('.lift'), strip: k ? STRIPS[sn] : null, sname: sn, hint: b.querySelector('.hint'), rise: list(b, '[data-rise]'), say: list(b, '.say:not(.beat) > *'), beat: list(b, '.beat > *'),
+              film: s.classList.contains('fl') ? list(s, '.fl-w span').concat(s.querySelector('.cap'), list(s, '.fl-n')) : null, clock: s.querySelector('.clock'), live: (b.querySelector('[data-live]') || { getAttribute: function () {} }).getAttribute('data-live'), zoom: z.length === 3 ? z : null,
               ar: +b.getAttribute('data-ar'), arS: +b.getAttribute('data-ar-s') || 0, bleed: +b.getAttribute('data-bleed') || 0, top: +b.getAttribute('data-top') || 0, ar0: b.style.getPropertyValue('--ar') };
           }) };
       }) };
@@ -1999,6 +2671,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
           s.el.style.setProperty('--bw', bw + 'px'); s.el.style.setProperty('--bh', bh + 'px'); film.size(bw, bh, i && c.shots[i - 1].w, i && c.shots[i - 1].y); return;
         }
         bw = Math.floor(Math.min(w * (swap ? s.bleed || 0.92 : 1), h / (1 + s.top) * ar)); s.el.classList.toggle('is-inset', bw < w - 1); s.w = bw; s.y = Math.round(bw / ar * s.top / 2);
+        if (s.strip) s.strip.size(bw, ar);
         s.box.style.setProperty('--bw', bw + 'px'); s.box.style.setProperty('--bx', bw > w ? Math.round((w - bw) / 2) + 'px' : '0px'); s.box.style.setProperty('--by', s.y + 'px');
       });
     });
@@ -2006,10 +2679,11 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   function setClock(c, v) {                       // the day's clock: v is 0 at 9 AM and 1 at 3 PM
     var m = Math.round((540 + v * 360) / 5) * 5, h = Math.floor(m / 60), mm = m % 60;
     c.style.setProperty('--day', v.toFixed(4));
-    c.querySelector('output').firstChild.nodeValue = (h > 12 ? h - 12 : h) + ':' + (mm < 10 ? '0' : '') + mm + (h < 12 ? ' AM' : ' PM');
+    var say = (h > 12 ? h - 12 : h) + ':' + (mm < 10 ? '0' : '') + mm + (h < 12 ? ' AM' : ' PM'), bar = c.querySelector('[role=slider]');
+    c.querySelector('output').firstChild.nodeValue = say; bar.setAttribute('aria-valuenow', Math.round(v * 12)); bar.setAttribute('aria-valuetext', say);
   }
   function play(S, swap) {                        // builds one story's timeline; returns what undoes it
-    var root = S.root, tl = gsap.timeline({ defaults: { ease: 'power2.out' } }), t = 0.2, marks = [], rests = [];
+    var root = S.root, tl = gsap.timeline({ defaults: { ease: 'power2.out' } }), t = 0.2, marks = [], rests = [], zones = [], trig;
     function lines(n, to, d) { var o = vars(n, to); o.duration = d; o.ease = 'none'; return o; }
     root.classList.add('is-live'); root.classList.toggle('is-swap', swap);
     function leave(s, at) {                       // the picture on show goes: the camera moves in on one spot of it, or it simply steps back
@@ -2038,7 +2712,8 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
         if (s.rise.length) gsap.set(s.rise, { autoAlpha: 0, y: REDUCE ? 0 : 46 });
         if (s.say.length) gsap.set(s.say, { autoAlpha: 0, y: 16 });
         if (s.lift) gsap.set(s.lift, { autoAlpha: 0 });
-        s.frames.forEach(function (f, i) { if (i) gsap.set(f, { autoAlpha: 0 }); });
+        if (s.strip) gsap.set(s.box, { '--end': 0 }); if (s.beat.length) gsap.set(s.beat, { autoAlpha: 0, y: REDUCE ? 0 : 14 });
+        if (s.hint) gsap.set(s.hint, { autoAlpha: 0 });
       });
       if (ci) {
         var p = S.chs[ci - 1], last = p.shots[p.shots.length - 1];
@@ -2059,7 +2734,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       marks.push(t);
       if (!ci && c.shots[0].over.length) t += 0.4;      // a story that opens on a covered picture shows it for a moment first
       c.shots.forEach(function (s, si) {
-        var day = { v: 0.5 }, tick = function () { setClock(s.clock, day.v); };
+        var came = t, day = { v: 0.5 }, tick = function () { setClock(s.clock, day.v); if (s.strip) s.strip.show(day.v * s.strip.last); };
         if (si) {                                 // the next picture of the same part
           var q = c.shots[si - 1];
           if (s.film) {                           // the film starts on this very picture: its label goes, the picture stays under it until the camera is on its way
@@ -2073,23 +2748,31 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
           tl.set(s.lift, { autoAlpha: 1 }, t + 0.1).to(s.over[0], { autoAlpha: 0, duration: 0.5, ease: 'none' }, t + 0.16)
             .to(s.lift, { yPercent: REDUCE ? 0 : -15, duration: 0.95, ease: 'power1.inOut' }, t + 0.12).to(s.lift, { autoAlpha: 0, duration: 0.42, ease: 'none' }, t + 0.66);
           t += 0.95;
-        } else if (s.over.length) {
-          tl.to(s.over, { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, t + 0.12);
-          if (s.clock) tl.to(day, { v: 0, duration: 0.5, ease: 'power1.inOut', onUpdate: tick }, t + 0.12);              // the clock runs back from noon to the morning
-          t += 0.55;
         }
         if (s.film) { t = roll(s, t); return; }
-        if (s.frames.length > 1) {                // the day plays: each frame fades in over the one before
-          var each = 0.24, span = each * (s.frames.length - 1);
-          s.frames.forEach(function (f, i) { if (i) tl.to(f, { autoAlpha: 1, duration: each, ease: 'none' }, t + 0.1 + (i - 1) * each); });
-          if (s.clock) tl.to(day, { v: 1, duration: span, ease: 'none', onUpdate: tick }, t + 0.1);
-          t += span + 0.1;
+        if (s.sname === 'anchor' && s.strip) {    // drilled, filled, the rods set, the pillar on them: then the still picture takes over, sharper, with its label
+          var an = { p: 0 }; tl.to(an, { p: s.strip.last, duration: 3.6, ease: 'none', onUpdate: function () { s.strip.show(an.p); } }, t + 0.05).to(s.box, { '--end': 1, duration: 0.14, ease: 'none' }, t + 3.66);
+          [[0, 21], [23, 40], [42, 50], [56, 63]].forEach(function (f, i) {      // one word for what is being done, from picture to picture
+            var a = t + 0.05 + f[0] / 63 * 3.6, z = t + 0.05 + f[1] / 63 * 3.6; tl.to(s.beat[i], { autoAlpha: 1, y: 0, duration: 0.2 }, a).to(s.beat[i], { autoAlpha: 0, y: -10, duration: 0.14, ease: 'power2.in' }, z);
+          }); t += 3.86;
+        }
+        if (s.sname === 'build') {                // the plant goes up on the roof while the roof turns; then it stands there to be turned by hand
+          if (s.strip) {
+            var bu = { p: 0 }; tl.to(bu, { p: s.strip.last, duration: 2.9, ease: 'none', onUpdate: function () { s.strip.show(bu.p); } }, t + 0.05); t += 2.95;
+            zones.push({ a: t, b: t + 1.25, on: s.strip.free }); tl.to(s.hint, { autoAlpha: 1, duration: 0.25, ease: 'none' }, t + 0.05).to(s.hint, { autoAlpha: 0, duration: 0.2, ease: 'none' }, t + 1.2);
+          }
+          t += 0.6;
+        }
+        if (s.clock) {                            // the clock runs back from noon to the morning, then the day goes by; S.sun: where in the scroll the day lies, for the finger on the clock
+          tl.to(day, { v: 0, duration: 0.55, ease: 'power1.inOut', onUpdate: tick }, t + 0.1); t += 0.7; S.sun = { a: t, d: 3 };
+          tl.to(day, { v: 1, duration: 3, ease: 'none', onUpdate: tick }, t); t += 3;
         }
         if (s.rise.length) { tl.to(s.rise, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.14 }, t + 0.05); t += 0.4; }
         if (s.say.length) { tl.to(s.say, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.1 }, t + 0.02); t += 0.35; }
         for (var i = 0; i < s.n; i++) { var o = {}; o['--a' + i] = 1; o.duration = 0.42; tl.to(s.box, o, t + 0.05 + i * 0.16); }
-        if (!si) rests.push(s.frames.length > 1 ? marks[ci] + 1 : t + 0.5);      // where a link to this part stops: its first picture, label drawn
-        t += 0.9 + (s.n ? 0.25 : 0) + (c.shots.length === 1 ? 0.35 : 0);
+        if (!si) rests.push(t + 0.5);             // where a link to this part stops: its first picture, label drawn
+        t += 0.9 + (s.n ? 0.25 : 0) + (c.shots.length === 1 ? 0.35 : 0) + (s.live === 'wire' || s.live === 'inverter' ? 0.35 : 0);
+        if (s.live && !REDUCE) zones.push({ a: came - 0.3, b: t + 0.3, on: ALIVE[s.live] });
       });
       var bar = S.rail[ci] && S.rail[ci].querySelector('b');
       if (bar) { gsap.set(bar, { scaleX: 0 }); tl.to(bar, { scaleX: 1, duration: t - t0, ease: 'none' }, t0); }
@@ -2098,7 +2781,7 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       var f = { p: REDUCE ? film.fly : 0, c: REDUCE ? 1 : 0 }, w1 = s.film[0], w2 = s.film[1], cap = s.film[2], pre = s.film[3], our = s.film[4];
       gsap.set([w1, w2], { autoAlpha: 0, y: 14 }); gsap.set([cap, pre, our], { autoAlpha: 0 }); gsap.set(s.box, { '--melt': REDUCE ? 1 : 0 });
       function draw() { film.show(f.p, f.c); }
-      function to(m, d) { tl.to(f, { p: film.at(m), duration: d, ease: 'sine.inOut', onUpdate: draw }, t); t += d; }
+      function to(m, d, stop) { tl.to(f, { p: stop ? film.stop(m) : film.at(m), duration: d, ease: 'sine.inOut', onUpdate: draw }, t); t += d; }      // a moment of the weather, or one of its resting places
       if (!REDUCE) {
         tl.to(f, { p: film.fly, duration: 2.2, ease: 'sine.inOut', onUpdate: draw }, t).to(s.box, { '--melt': 1, duration: 0.45, ease: 'none' }, t + 0.08);      // from the structure to its own front pillar
         t += 2.2;
@@ -2107,20 +2790,24 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
       if (!REDUCE) { tl.to(f, { c: 1, duration: 0.95, ease: 'power2.out', onUpdate: draw }, t + 0.1); t += 0.85; }      // the other pillar comes in beside it
       tl.to(pre, { autoAlpha: 1, duration: 0.24, ease: 'none' }, t); t += 0.42;
       tl.to([w1, cap], { autoAlpha: 1, y: 0, duration: 0.34 }, t + 0.1);
-      t += 0.1; to(3.0, 1.8); t += 0.16;          // rain on both: one rusts from its edge
+      t += 0.1; to(2.12, 1.2); t += 0.34;         // rain on both: one rusts from its edge
+      to(0, 0.85, true); t += 0.18;               // the sky clears
       tl.to(w1, { autoAlpha: 0, y: -12, duration: 0.2, ease: 'power2.in' }, t + 0.22).to(w2, { autoAlpha: 1, y: 0, duration: 0.32 }, t + 0.46);
-      to(4.62, 1.55); t += 0.22;                  // the same scratch on both, and the camera goes in on it
-      to(7.0, 1.6); t += 0.5;                     // one rusts, one closes
+      to(1, 1.55, true); t += 0.22;                  // the same scratch on both, and the camera goes in on it
+      to(2, 1.6, true); t += 0.5;                     // one rusts, one closes
       to(99, 1.1); t += 0.5;                      // back out: years later
       return t;
     }
     tl.to({}, { duration: 0.3 }, t);
     var W0 = window.innerWidth, H0 = window.innerHeight;
     function size() { root.style.setProperty('--len', Math.round(tl.duration() * 0.42 * H0) + 'px'); }      // how much scrolling the story takes: 0.42 of a screen per second of the timeline
-    size(); fit(S, swap);
-    var trig = ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: tl,
-      onUpdate: function (self) { var now = self.progress * tl.duration(), k = 0; marks.forEach(function (m, i) { if (now >= m - 0.5) k = i; }); S.rail.forEach(function (li, i) { li.classList.toggle('on', i === k); }); } });
+    size(); fit(S, swap); S.refit = function () { fit(S, swap); };
+    if (zones.length) tl.eventCallback('onUpdate', function () { var n = tl.time(); zones.forEach(function (z) { var v = n >= z.a && n <= z.b; if (v !== z.v) z.on(z.v = v); }); });
+    trig = ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: tl,
+      onUpdate: function (self) { var now = self.progress * tl.duration(), k = 0; marks.forEach(function (m, i) { if (now >= m - 0.5) k = i; }); S.rail.forEach(function (li, i) { li.classList.toggle('on', i === k); }); if (k && root.id === 'story' && STRIPS.anchor && !REDUCE) STRIPS.anchor.load(); } });
     S.go = function (i) { goTo(Math.round(trig.start + (trig.end - trig.start) * (rests[i] / tl.duration()))); };
+    S.seek = function (time) { jump(trig.start + (trig.end - trig.start) * time / tl.duration()); };
+    S.span = function () { return { a: trig.start, b: trig.end, v: (trig.end - trig.start) / tl.duration() }; };      // where the story lies on the page, and how much page one second of it is
     function onResize() {                         // a phone's address bar sliding away is not a new layout; a turned phone or a resized window is
       if (Math.abs(window.innerWidth - W0) > 40 || Math.abs(window.innerHeight - H0) > 160) { W0 = window.innerWidth; H0 = window.innerHeight; size(); }
       fit(S, swap);
@@ -2129,9 +2816,9 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (S.go) fit(S, swap); });
     return function () {
       window.removeEventListener('resize', onResize);
-      root.classList.remove('is-live', 'is-swap'); root.style.removeProperty('--len'); root.style.removeProperty('--cph'); S.go = null;
+      root.classList.remove('is-live', 'is-swap'); root.style.removeProperty('--len'); root.style.removeProperty('--cph'); S.go = S.seek = S.span = S.sun = S.refit = null; zones.forEach(function (z) { z.on(false); });
       S.rail.forEach(function (li) { li.classList.remove('on'); });
-      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by', '--melt'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
+      S.chs.forEach(function (c) { c.shots.forEach(function (s) { ['--bw', '--bh', '--bx', '--by', '--melt', '--end'].forEach(function (v) { s.box.style.removeProperty(v); s.el.style.removeProperty(v); }); if (s.arS) s.box.style.setProperty('--ar', s.ar0); if (s.clock) setClock(s.clock, 0.5); }); });
     };
   }
   // the words stand beside the picture on wide screens and on low ones (a phone held sideways), and under it everywhere else
@@ -2139,6 +2826,18 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
   mm.add({ all: 'all', swap: '(max-width: 599px), (max-width: 900px) and (min-height: 541px)' }, function (ctx) {
     var undo = STORIES.map(function (S) { return play(S, ctx.conditions.swap); });
     return function () { undo.forEach(function (f) { f(); }); };
+  });
+  relang.push(function () { STORIES.forEach(function (S) { if (S.refit) S.refit(); }); ScrollTrigger.refresh(); });      // the words have another length now
+  // the sun can be taken along its line by finger, mouse or arrow keys: the page follows, so the scroll and the sun never disagree
+  STORIES.forEach(function (S) {
+    S.chs.forEach(function (c) { c.shots.forEach(function (s) {
+      if (!s.clock) return; var bar = s.clock.querySelector('[role=slider]'), on = false;
+      function to(x) { var r = bar.getBoundingClientRect(), v = clamp((x - r.left - 7) / (r.width - 14), 0, 1); if (S.sun) S.seek(S.sun.a + S.sun.d * v); }
+      bar.addEventListener('pointerdown', function (e) { if (!S.sun) return; on = true; try { bar.setPointerCapture(e.pointerId); } catch (x) {} s.clock.classList.add('is-held'); to(e.clientX); e.preventDefault(); });
+      bar.addEventListener('pointermove', function (e) { if (on) to(e.clientX); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { bar.addEventListener(ev, function () { on = false; s.clock.classList.remove('is-held'); }); });
+      bar.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d || !S.sun) return; e.preventDefault(); S.seek(S.sun.a + S.sun.d * clamp((+bar.getAttribute('aria-valuenow') + d) / 12, 0.001, 0.999)); });
+    }); });
   });
   // the part links (in the list above the first story and on the rails) go to that part
   Array.prototype.forEach.call(document.querySelectorAll('[data-ch]'), function (a) {
@@ -2161,12 +2860,49 @@ Array.prototype.forEach.call(document.querySelectorAll('#gallery img'), function
     gsap.to(o, { v: +n.getAttribute('data-count'), duration: 1.5, ease: 'power2.out', onUpdate: function () { n.textContent = Math.round(o.v); }, scrollTrigger: { trigger: n, start: 'top 90%', once: true } });
   });
 
+  // the Play button: the story runs by itself, like a film. A wheel, a finger, a key or the button stops it.
+  // A link that ends in ?play starts it on its own and plays it round and round: for the screen in the office, or a visit at a client's home
+  (function () {
+    var b = el('stPlay'), S = STORIES[0], raf = 0, last = 0, y = 0, rest = 0, loop = /[?&]play\b/.test(location.search); if (!b || !S) return; if (REDUCE) { b.hidden = true; el('stRail').classList.remove('has-play'); return; }
+    var lock = null;
+    function awake(on) { try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { if (raf) lock = l; else l.release(); }, function () {}); else if (lock) { lock.release(); lock = null; } } catch (e) {} }      // the screen does not go dark while it plays
+    function set(on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.lastElementChild.textContent = tr(on ? 'Pause' : 'Play'); }
+    relang.push(function () { set(!!raf); }); set(false);
+    function stop() { if (!raf) return; cancelAnimationFrame(raf); raf = 0; set(false); awake(false); if (lenis) lenis.start(); }
+    function step(t) {
+      var g = S.span && S.span(); if (!g) return stop();
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t; y += g.v * dt * 0.95;      // one second of the story takes about one second
+      if (y >= g.b - 1) {
+        jump(g.b); if (!loop) return stop();
+        rest += dt; if (rest > 3) { rest = 0; y = g.a + 1; }                                       // it stands on the last picture for three seconds, then starts over
+      } else jump(y);
+      raf = requestAnimationFrame(step);
+    }
+    function run() {
+      var g = S.span && S.span(); if (!g || raf) return;
+      y = window.scrollY; if (y < g.a || y > g.b - window.innerHeight * 0.4) y = g.a + 1;
+      last = rest = 0; set(true); raf = requestAnimationFrame(step); awake(true);
+    }
+    b.addEventListener('click', function () { if (raf) stop(); else run(); });
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (raf && !(e.target.closest && e.target.closest('#stPlay'))) stop(); }, { passive: true, capture: true }); });
+    window.addEventListener('stg:stop', stop); document.addEventListener('visibilitychange', function () { if (document.hidden && !loop) stop(); });
+    if (loop) window.addEventListener('load', function () { setTimeout(function () { if (film) film.load(); if (STRIPS.anchor) STRIPS.anchor.load(); if (lenis) lenis.resize(); run(); }, 1800); });
+    window.__play = { run: run, stop: stop };
+  })();
+
+
   // sections come up a little as they enter the screen, once
   gsap.utils.toArray('.ev-head, .ev-list li, .ap-lead, .ap-sub, .cx-head, .cx-card, .wk-head, .wk-stats > div, .gl, .fq-head, .qa, .bk-head, .bk-form, .bk-steps li, .bk-talk').forEach(function (n) {
     gsap.from(n, { y: 50, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 88%', once: true } });
   });
 
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  window.addEventListener('load', function () {
+    ScrollTrigger.refresh();
+    // a link to a part of the page (…/#calc): the stories have made the page longer since the browser looked for it
+    var t = /^#[a-z]+$/.test(location.hash) && el(location.hash.slice(1)), moved = false; if (!t || !t.closest('main')) return;
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true }); });
+    [80, 500, 1100].forEach(function (ms) { setTimeout(function () { if (moved) return; if (lenis) lenis.resize(); jump(Math.round(t.getBoundingClientRect().top + window.scrollY)); }, ms); });
+  });
 })();
 </script>
 </body>
